@@ -1,18 +1,5 @@
 [
   {
-    "route": "m/zodiac@share",
-    "viewport": "393x852",
-    "file": "m-zodiac-share-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
     "route": "m/caiyun@share",
     "viewport": "393x852",
     "file": "m-caiyun-share-393x852.png",
@@ -24,15 +11,13 @@
     "errors": []
   },
   {
-    "route": "m/zodiac@share",
-    "viewport": "430x932",
-    "file": "m-zodiac-share-430x932.png",
+    "route": "m/shiye@share",
+    "viewport": "393x852",
+    "file": "m-shiye-share-393x852.png",
     "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": [
-        "chip"
-      ]
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
     },
     "errors": []
   },
@@ -40,6 +25,17 @@
     "route": "m/caiyun@share",
     "viewport": "430x932",
     "file": "m-caiyun-share-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/shiye@share",
+    "viewport": "430x932",
+    "file": "m-shiye-share-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

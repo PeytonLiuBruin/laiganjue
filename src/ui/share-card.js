@@ -92,6 +92,24 @@ export function keyRows(line, maxWidth, mBody, mPoem) {
   return [{ t: head, poem: true }, ...wrapText(tail, maxWidth, mBody).map((t) => ({ t, poem: false, cont: true }))];
 }
 
+/**
+ * 签名行（第 78 轮）：财运、事业「财运签 · 上签「聚沙成塔」：一粒一粒不嫌少，沙聚成塔水成河」，
+ * 签名「财运签 · 上签「聚沙成塔」」单独一行深墨粗字，签句按签诗规则另起（七言两句一行，放不下拆两行），
+ * 签句不是诗时按灰字折行（cont，不多空 16）。不是签名行返回 null。
+ */
+export function signRows(line, maxWidth, mBody, mPoem) {
+  const s = String(line).trim();
+  const m = s.match(/^([㐀-鿿]{1,4}签\s*·\s*[㐀-鿿]签「[^」]{1,8}」)[：:]\s*(.+)$/);
+  if (!m) return null;
+  // 签名放不下时在「·」处断开（「财运签」与「上签「聚沙成塔」」各一行），不截成省略号
+  const heads = (mPoem(m[1]) <= maxWidth ? [m[1]] : m[1].split(/\s*·\s*/))
+    .map((t) => clampLines(wrapText(t, maxWidth, mPoem), 1, mPoem, maxWidth)[0])
+    .map((t) => ({ t, poem: true }));
+  const verse = poemRows(m[2], maxWidth, mPoem);
+  if (verse) return [...heads, ...verse.map((t) => ({ t, poem: true }))];
+  return [...heads, ...wrapText(m[2], maxWidth, mBody).map((t) => ({ t, poem: false, cont: true }))];
+}
+
 const STAR_RUN = /([★☆]+)/;
 /**
  * 星级行（第 77 轮）：星座、生肖「爱情 ★★★☆☆  事业 ★★★★☆」整行都是「标签 + 星串」时算星级行，
@@ -111,6 +129,8 @@ export function layoutBody(lines, maxWidth, mBody, mPoem, max = 9) {
       if (mPoem(one) <= maxWidth) return [{ t: one, poem: true }];
       return one.split(/\s{2,}/).map((t) => ({ t, poem: true }));
     }
+    const sg = signRows(l, maxWidth, mBody, mPoem);
+    if (sg) return sg;
     const p = poemRows(l, maxWidth, mPoem);
     if (p) return p.map((t) => ({ t, poem: true }));
     return keyRows(l, maxWidth, mBody, mPoem) || wrapText(l, maxWidth, mBody).map((t) => ({ t, poem: false }));
