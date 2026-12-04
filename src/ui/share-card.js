@@ -41,7 +41,29 @@ export function wrapText(text, maxWidth, measure) {
     line = tok.trimStart();
   }
   if (line.trim()) out.push(line.trimEnd());
-  return out;
+  return noWidow(out);
+}
+
+// 行尾不放的开括号（避尾）
+const NO_END = new Set('「『（《〈【(“‘'.split(''));
+const HAN_CH = /[㐀-鿿]/;
+/**
+ * 末行孤字（第 81 轮）：生肖「今日一句」折出「了」。」一行只剩一个字带两个标点。
+ * 末行除标点外只剩 1 个汉字时，从上一行末尾挪一个汉字下来（上一行因此以开括号收尾时连括号一起挪），
+ * 上一行至少留 4 个字。挪下来的字比原来少，宽度不会超。
+ */
+function noWidow(rows) {
+  if (rows.length < 2) return rows;
+  const last = [...rows[rows.length - 1]], core = last.filter((c) => !NO_START.has(c) && !/\s/.test(c));
+  if (core.length !== 1 || !HAN_CH.test(core[0])) return rows;
+  const prev = [...rows[rows.length - 2]];
+  let k = prev.length;
+  while (k > 0 && NO_END.has(prev[k - 1])) k--; // 上一行本来就以开括号收尾的，括号一起挪
+  if (!HAN_CH.test(prev[k - 1] || '')) return rows;
+  k--;
+  while (k > 0 && NO_END.has(prev[k - 1])) k--;
+  if (k < 4) return rows;
+  return [...rows.slice(0, -2), prev.slice(0, k).join('').trimEnd(), prev.slice(k).join('') + last.join('')];
 }
 
 /**
@@ -143,19 +165,39 @@ function starRows(line, maxWidth, mPoem) {
 
 /** 正文排版：签诗与结论行标 poem（深墨粗字），其余按宽度折行，总共最多 max 行，超出的最后一行以「…」收尾。 */
 export function layoutBody(lines, maxWidth, mBody, mPoem, max = 9) {
-  const items = lines.flatMap((l) => {
+  const items = lines.flatMap((l, src) => {
     if (isStarRow(l)) return starRows(l, maxWidth, mPoem).map((t) => ({ t, poem: true }));
     const sg = signRows(l, maxWidth, mBody, mPoem);
     if (sg) return sg;
     const p = poemRows(l, maxWidth, mPoem);
     if (p) return p.map((t) => ({ t, poem: true }));
-    return keyRows(l, maxWidth, mBody, mPoem) || wrapText(l, maxWidth, mBody).map((t) => ({ t, poem: false }));
+    return keyRows(l, maxWidth, mBody, mPoem) || wrapText(l, maxWidth, mBody).map((t) => ({ t, poem: false, src }));
   });
-  if (items.length <= max) return items;
-  const kept = items.slice(0, max), { tail, ...last } = kept[max - 1];
+  if (items.length <= max) return items.map(({ src, ...it }) => it);
+  const cut = sentenceCut(items.slice(0, max));
+  if (cut) return cut;
+  const kept = items.slice(0, max).map(({ src, ...it }) => it), { tail, ...last } = kept[max - 1];
   const m = last.poem ? mPoem : mBody;
   kept[max - 1] = { ...last, t: clampLines([last.t, ''], 1, m, maxWidth)[0] };
   return kept;
+}
+
+/**
+ * 超出行数时优先停在句号上（第 81 轮）：生肖卡「冲太岁」建议原来截成「…出行多留…」半句话。
+ * 最后一段是普通解读、且最后两行里有「。！？」时，停在最后一个句末标点，后面的行去掉、不加省略号。
+ * 找不到句末就返回 null，照旧以「…」收尾。
+ */
+function sentenceCut(kept) {
+  const n = kept.length, src = kept[n - 1].src;
+  if (src === undefined) return null;
+  for (let i = n - 1; i >= Math.max(0, n - 2) && kept[i].src === src; i--) {
+    const at = Math.max(...['。', '！', '？'].map((p) => kept[i].t.lastIndexOf(p)));
+    if (at < 0) continue;
+    const out = kept.slice(0, i + 1).map(({ src: _s, ...it }) => it);
+    out[i] = { ...out[i], t: kept[i].t.slice(0, at + 1) };
+    return out;
+  }
+  return null;
 }
 
 /** 两行之间要不要多空 16：诗句或结论行结束、转到普通解读时空一下，结论行自己折下来的关键词不空。 */

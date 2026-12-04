@@ -1,8 +1,21 @@
 [
   {
-    "route": "m/yinyuan@share",
+    "route": "m/zodiac@tab1-share",
     "viewport": "393x852",
-    "file": "m-yinyuan-share-393x852.png",
+    "file": "m-zodiac-tab1-share-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/yinyuan@tab1-share",
+    "viewport": "393x852",
+    "file": "m-yinyuan-tab1-share-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -11,9 +24,44 @@
     "errors": []
   },
   {
-    "route": "m/yinyuan@share",
+    "route": "m/crystal@share",
+    "viewport": "393x852",
+    "file": "m-crystal-share-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/jiaobei@share",
+    "viewport": "393x852",
+    "file": "m-jiaobei-share-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/zodiac@tab1-share",
     "viewport": "430x932",
-    "file": "m-yinyuan-share-430x932.png",
+    "file": "m-zodiac-tab1-share-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/yinyuan@tab1-share",
+    "viewport": "430x932",
+    "file": "m-yinyuan-tab1-share-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
@@ -22,20 +70,20 @@
     "errors": []
   },
   {
-    "route": "m/fengshui@share",
-    "viewport": "393x852",
-    "file": "m-fengshui-share-393x852.png",
+    "route": "m/crystal@share",
+    "viewport": "430x932",
+    "file": "m-crystal-share-430x932.png",
     "overflow": {
-      "scrollW": 393,
-      "w": 393,
+      "scrollW": 430,
+      "w": 430,
       "bad": []
     },
     "errors": []
   },
   {
-    "route": "m/fengshui@share",
+    "route": "m/jiaobei@share",
     "viewport": "430x932",
-    "file": "m-fengshui-share-430x932.png",
+    "file": "m-jiaobei-share-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

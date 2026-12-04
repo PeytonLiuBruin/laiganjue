@@ -52,8 +52,9 @@ for (const vp of VIEWPORTS) {
     const chipM = /^chip(\d)(?:-(.+))?$/.exec(action || '');
     if (chipM) { await page.locator('.view-module .chips .chip').nth(Number(chipM[1])).click().catch(() => {}); await page.waitForTimeout(1500); action = chipM[2]; }
     // m/shiye@tab1：切到第 2 个标签（事业页的青云梯、财运页的财库）再截图，文件名带 -tab1
-    const tabMatch = /^tab(\d)$/.exec(action || '');
-    if (tabMatch) { await page.locator('.view-module .tabs .tab').nth(Number(tabMatch[1])).click().catch(() => {}); await page.waitForTimeout(2500); }
+    // m/yinyuan@tab1-share：先切标签再执行后面的动作（合婚、东方生肖的分享卡，第 81 轮），文件名带 -tab1
+    const tabMatch = /^tab(\d)(?:-(.+))?$/.exec(action || '');
+    if (tabMatch) { await page.locator('.view-module .tabs .tab').nth(Number(tabMatch[1])).click().catch(() => {}); await page.waitForTimeout(2500); action = tabMatch[2]; }
     if (action === 'paywall') { await page.evaluate(() => { window.__lgj.openPaywall({ reason: '今天的免费深度解读已用完，开通 Pro 不限次数' }); }); await page.waitForTimeout(900); }
     // home@paywall-priced：换上只在截图里用的假商店，价格同 Products.storekit 中国区档位，看取到价格后的方案格（第 61 轮）
     if (action === 'paywall-priced') {
@@ -129,7 +130,7 @@ for (const vp of VIEWPORTS) {
       await page.waitForSelector('.sheet.open .share-card-img[data-art]', { timeout: 4_000 }).catch(() => {});
       await page.waitForTimeout(700);
       const src = await page.evaluate(() => document.querySelector('.sheet.open .share-card-img')?.src || '');
-      if (vp.name === VIEWPORTS[0].name && src.startsWith('data:image/png')) await writeFile(path.join(out, `${route.replace(/\//g, '-')}-card.png`), Buffer.from(src.split(',')[1], 'base64'));
+      if (vp.name === VIEWPORTS[0].name && src.startsWith('data:image/png')) await writeFile(path.join(out, `${route.replace(/\//g, '-')}${tabMatch ? '-tab' + tabMatch[1] : ''}-card.png`), Buffer.from(src.split(',')[1], 'base64'));
     }
     // readfull：整页长图前回到顶部，否则 sticky 顶栏会被画在当时的滚动位置、压住舞台
     if (action === 'readfull') { await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(300); }
