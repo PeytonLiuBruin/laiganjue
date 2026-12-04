@@ -2270,3 +2270,31 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 80 轮 · 2026-12-04 14:54 UTC 起（PST 06:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 c3fe89a（第 79 轮从 worktree 推送），主目录 HEAD 停在 3c52073，落后 5 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟约 2.7。本轮沿用干净的 worktree `/Users/simpenguin/lgj-wt72`（HEAD c3fe89a，已是最新），没有跑模拟器，测试、构建、截图都 nohup 后台跑，截图全部关 WebGL。
+
+完成的待办（1 项）：
+- ✅「姻缘分享卡「今日桃花」行和罗盘卦符」：
+  - `share-card.js` 的 `isStarRow` 认「标签 星串 · 短评」（短评 6 字以内），姻缘五档「今日桃花 ★★★☆☆ · 平和相守」现在整行深墨粗字、金色胖星，和星座卡一致。新增 `starRows`，太窄时先在两组之间断，还放不下就把短评另起一行，星串不拆。原计划短评用灰字，实际整行深墨读起来更顺，就没有拆颜色。
+  - `tidySub` 在卡片副标题里去掉 ☰ 到 ☷ 卦符，罗盘卡写成「朝向 0 度 · 子山 · 正北（坎）」，「只分享文字」仍是原文。
+- 新测试 `tests/toon-share-love-stars.test.mjs` 3 项，`toon-share-tidy.test.mjs` 的副标题用例跟着改。visual-direction.md 第 3 节加一行。TODO 新加「合婚、水晶、生肖、筊杯分享卡复查」。
+
+改动文件：`src/ui/share-card.js`，`tests/toon-share-love-stars.test.mjs`（新），`tests/toon-share-tidy.test.mjs`，`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 601 项全部通过，`npm run build` 通过。
+- 截图全部 `--no-webgl`：姻缘、风水分享抽屉，393×852 与 430×932，`iphone-shots.mjs` 报告 4 张页面宽度都等于视口、无报错。过目：姻缘卡「今日桃花 ★★★☆☆ · 平和相守」一行深墨粗字，三颗金星两颗奶油星，和下面灰字解读层次分明。罗盘卡副标题「朝向 0 度 · 子山 · 正北（坎）」没有小横线，间距均匀。仓库里同名 6 张图换成本轮版本。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定。
+- 主目录因为这些未提交改动一直没法 pull，落后远端几个提交，Peyton 处理完那几处改动后 `git pull` 一下即可。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：做新加的「合婚、水晶、生肖、筊杯分享卡复查」，一次拍一种，挑最显旧的一处改掉。Mac 负载低且 Peyton 同意时再跑 AppUITests。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

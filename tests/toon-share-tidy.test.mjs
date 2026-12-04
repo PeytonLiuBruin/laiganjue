@@ -24,7 +24,8 @@ test('超过 12 字的括注仍逐字折行，不会整段出框', () => {
 });
 
 test('罗盘副标题「0°」在卡片上写成「0 度」', () => {
-  assert.equal(tidySub('朝向 0° · 子山 · 正北（坎 ☵）'), '朝向 0 度 · 子山 · 正北（坎 ☵）');
+  assert.equal(tidySub('朝向 0° · 子山 · 正北（坎 ☵）'), '朝向 0 度 · 子山 · 正北（坎）');
+  assert.equal(tidySub('坐南朝北 ☲ 离宅'), '坐南朝北 离宅');
   assert.equal(tidySub('朝向 275° · 庚山'), '朝向 275 度 · 庚山');
   assert.equal(tidySub('上签「聚沙成塔」'), '上签「聚沙成塔」');
   assert.equal(tidySub(''), '');

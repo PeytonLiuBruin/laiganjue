@@ -1,16 +1,5 @@
 [
   {
-    "route": "m/fengshui@share",
-    "viewport": "393x852",
-    "file": "m-fengshui-share-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
     "route": "m/yinyuan@share",
     "viewport": "393x852",
     "file": "m-yinyuan-share-393x852.png",
@@ -22,9 +11,9 @@
     "errors": []
   },
   {
-    "route": "m/fengshui@share",
+    "route": "m/yinyuan@share",
     "viewport": "430x932",
-    "file": "m-fengshui-share-430x932.png",
+    "file": "m-yinyuan-share-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
@@ -33,9 +22,20 @@
     "errors": []
   },
   {
-    "route": "m/yinyuan@share",
+    "route": "m/fengshui@share",
+    "viewport": "393x852",
+    "file": "m-fengshui-share-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/fengshui@share",
     "viewport": "430x932",
-    "file": "m-yinyuan-share-430x932.png",
+    "file": "m-fengshui-share-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

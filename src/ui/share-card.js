@@ -48,7 +48,8 @@ export function wrapText(text, maxWidth, measure) {
  * 副标题整理（第 79 轮）：「朝向 0°」的 ° 在苹方里是全角字宽、右边空出半格，和后面的「 · 」连成一大段空白，
  * 卡片上改写成「0 度」。只改画在卡片上的字，「只分享文字」仍是原文。
  */
-export const tidySub = (s) => String(s || '').replace(/(\d)\s*°/g, '$1 度');
+// 第 80 轮：卦符 ☰ 到 ☷ 在苹方里画得像两条短横，卡片上只留卦名「（坎）」，「只分享文字」仍是原文
+export const tidySub = (s) => String(s || '').replace(/(\d)\s*°/g, '$1 度').replace(/\s*[\u2630-\u2637]/g, '');
 
 /** 正文行数上限：超出的最后一行以「…」收尾。 */
 export function clampLines(lines, max, measure, maxWidth) {
@@ -121,21 +122,29 @@ const STAR_RUN = /([★☆]+)/;
 /**
  * 星级行（第 77 轮）：星座、生肖「爱情 ★★★☆☆  事业 ★★★★☆」整行都是「标签 + 星串」时算星级行，
  * 标签深墨粗字，星串画成金色描边胖星（见 drawStarText），和配图、页面里的 kit.stars() 一套画法。
+ * 第 80 轮：姻缘「今日桃花 ★★★☆☆ · 平和相守」这种「标签 + 星串 · 短评」（短评 6 字以内）也算星级行。
  */
+const STAR_ROW = /^(?:[^★☆\s]{1,4}\s*[★☆]{3,}\s*)+(?:·\s*[^★☆·\s]{1,6})?$/;
 export function isStarRow(line) {
   const s = String(line).trim();
-  return /[★☆]{3,}/.test(s) && /^(?:[^★☆\s]{1,4}\s*[★☆]{3,}\s*)+$/.test(s);
+  return /[★☆]{3,}/.test(s) && STAR_ROW.test(s);
+}
+
+/** 星级行放不下时先在两组之间断开，还放不下再把「· 短评」单独放一行，星串始终不拆。 */
+function starRows(line, maxWidth, mPoem) {
+  const one = line.trim();
+  if (mPoem(one) <= maxWidth) return [one];
+  return one.split(/\s{2,}/).flatMap((t) => {
+    if (mPoem(t) <= maxWidth) return [t];
+    const m = t.match(/^(.*[★☆])\s*·\s*(.+)$/);
+    return m ? [m[1], m[2]] : [t];
+  });
 }
 
 /** 正文排版：签诗与结论行标 poem（深墨粗字），其余按宽度折行，总共最多 max 行，超出的最后一行以「…」收尾。 */
 export function layoutBody(lines, maxWidth, mBody, mPoem, max = 9) {
   const items = lines.flatMap((l) => {
-    if (isStarRow(l)) {
-      // 放不下时在两组之间断开，不把一串星拆到两行
-      const one = l.trim();
-      if (mPoem(one) <= maxWidth) return [{ t: one, poem: true }];
-      return one.split(/\s{2,}/).map((t) => ({ t, poem: true }));
-    }
+    if (isStarRow(l)) return starRows(l, maxWidth, mPoem).map((t) => ({ t, poem: true }));
     const sg = signRows(l, maxWidth, mBody, mPoem);
     if (sg) return sg;
     const p = poemRows(l, maxWidth, mPoem);
