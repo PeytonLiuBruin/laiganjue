@@ -45,3 +45,11 @@ test('风水罗盘页读数圆体 900，方位字距不超过 .06em，转向按�
   assert.match(css, /\.m-fengshui \.fs-turn \.btn \{[^}]*border: 2px solid[^}]*box-shadow: 0 3px 0/);
   assert.match(css, /\.m-fengshui \.fs-cell \{[^}]*border: 2px solid[^}]*box-shadow: 0 3px 0/);
 });
+
+test('首页通栏玩法卡：图标左侧，标题与手势胶囊同一行，简介不留末行孤字（第 82 轮）', () => {
+  assert.match(css, /\.tile-sub \{ text-wrap: pretty; \}/);
+  assert.match(css, /\.tile\.wide \{[^}]*display: grid;[^}]*grid-template-columns: auto minmax\(0, 1fr\) auto;/);
+  assert.match(css, /\.tile\.wide \.tile-head,\n\.tile\.wide > \.col \{ display: contents; \}/);
+  assert.match(css, /\.tile\.wide \.tile-gest \{ grid-column: 3; grid-row: 1;/);
+  assert.match(css, /\.tile\.wide \.tile-sub \{ grid-column: 2 \/ span 2; grid-row: 2; \}/);
+});

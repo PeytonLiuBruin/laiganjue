@@ -13,7 +13,7 @@ export const REGIONS = [
 
 export const MODULE_LIST = [
   { id: 'yinyuan', title: '姻缘', glyph: '缘', region: 'life', gestures: ['shake', 'tap'], subtitle: '正缘何时来、另一半什么样；两人生辰一牵，合婚见分晓' },
-  { id: 'shiye', title: '事业', glyph: '仕', region: 'life', gestures: ['shake', 'tap'], subtitle: '今日贵人在哪、几点面谈最顺；生辰一排，看你的事业格局与贵人属相' },
+  { id: 'shiye', title: '事业', glyph: '仕', region: 'life', gestures: ['shake', 'tap'], subtitle: '今日贵人在哪、几点面谈最顺；生辰一排，看你的事业格局' },
   { id: 'caiyun', title: '财运', glyph: '财', region: 'life', gestures: ['shake', 'tap'], subtitle: '摇一摇摇钱树，今日财神在哪、吉时几点；生辰一算，看你的财库' },
   { id: 'jiaobei', title: '筊杯', glyph: '筊', region: 'east', gestures: ['toss', 'flick'], subtitle: '向上一甩，圣杯笑杯阴杯见分晓' },
   { id: 'qian', title: '灵签', glyph: '签', region: 'east', gestures: ['shake'], subtitle: '摇动签筒，一支灵签跃然而出' },

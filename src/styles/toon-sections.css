@@ -229,3 +229,23 @@
 .stars .off .star-shine { display: none; }
 :is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula'], :root:not([data-theme])) .stars .star-edge { fill: #0d0a16; }
 :is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula'], :root:not([data-theme])) .stars .off .star-body { fill: rgba(255, 255, 255, 0.14); stroke: var(--line-strong); }
+
+/* —— 首页通栏玩法卡（第 82 轮）：财运、御神签、落球盘这种一行一张的卡，原来「摇一摇」小胶囊挤在图标正下方，
+   和双列卡放在右上角不一致，图标下面也显得堵。改成三列网格：图标左侧垂直居中，标题与胶囊同一行、胶囊靠右，
+   简介占满标题下方整行。双列卡简介加 text-wrap: pretty，避免「看你的事业格局与贵人属 / 相」这种末行孤字 —— */
+.tile-sub { text-wrap: pretty; }
+.tile.wide {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  row-gap: 6px;
+  align-items: center;
+  align-content: center;
+}
+.tile.wide .tile-head,
+.tile.wide > .col { display: contents; }
+.tile.wide .ritual-art { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+.tile.wide .tile-title { grid-column: 2; grid-row: 1; }
+.tile.wide .tile-gest { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
+.tile.wide .tile-sub { grid-column: 2 / span 2; grid-row: 2; }

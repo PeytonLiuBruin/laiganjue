@@ -1,94 +1,14 @@
-[
-  {
-    "route": "m/zodiac@tab1-share",
-    "viewport": "393x852",
-    "file": "m-zodiac-tab1-share-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/yinyuan@tab1-share",
-    "viewport": "393x852",
-    "file": "m-yinyuan-tab1-share-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/crystal@share",
-    "viewport": "393x852",
-    "file": "m-crystal-share-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/jiaobei@share",
-    "viewport": "393x852",
-    "file": "m-jiaobei-share-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@tab1-share",
-    "viewport": "430x932",
-    "file": "m-zodiac-tab1-share-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/yinyuan@tab1-share",
-    "viewport": "430x932",
-    "file": "m-yinyuan-tab1-share-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/crystal@share",
-    "viewport": "430x932",
-    "file": "m-crystal-share-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/jiaobei@share",
-    "viewport": "430x932",
-    "file": "m-jiaobei-share-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  }
-]
+{
+  "round": 82,
+  "note": "第 82 轮 --no-webgl 截图，iphone-shots.mjs 报告每张页面宽度等于视口、无报错",
+  "files": [
+    "home-393x852.png",
+    "home-430x932.png",
+    "home-full-393x852.png",
+    "home-full-430x932.png",
+    "ink-home-bottom-393x852.png",
+    "ink-home-bottom-430x932.png",
+    "m-caiyun-393x852.png",
+    "m-caiyun-430x932.png"
+  ]
+}
