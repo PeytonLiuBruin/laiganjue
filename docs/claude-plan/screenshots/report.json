@@ -1,8 +1,8 @@
 [
   {
-    "route": "m/caiyun@share",
+    "route": "m/fengshui@share",
     "viewport": "393x852",
-    "file": "m-caiyun-share-393x852.png",
+    "file": "m-fengshui-share-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -11,9 +11,9 @@
     "errors": []
   },
   {
-    "route": "m/shiye@share",
+    "route": "m/yinyuan@share",
     "viewport": "393x852",
-    "file": "m-shiye-share-393x852.png",
+    "file": "m-yinyuan-share-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -22,9 +22,9 @@
     "errors": []
   },
   {
-    "route": "m/caiyun@share",
+    "route": "m/fengshui@share",
     "viewport": "430x932",
-    "file": "m-caiyun-share-430x932.png",
+    "file": "m-fengshui-share-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
@@ -33,9 +33,9 @@
     "errors": []
   },
   {
-    "route": "m/shiye@share",
+    "route": "m/yinyuan@share",
     "viewport": "430x932",
-    "file": "m-shiye-share-430x932.png",
+    "file": "m-yinyuan-share-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

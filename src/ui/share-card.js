@@ -26,9 +26,10 @@ export function parseShare(text) {
 /**
  * 按宽度折行。measure(s) 返回像素宽。中文逐字折，连续的英文单词与数字尽量不拆，行首不放标点。
  * 用空格隔开的短词（黄历宜忌「修饰垣墙 平治道涂」、四柱「乙亥 壬午」）2 到 5 字整词不拆（第 76 轮）。
+ * 12 字以内的全角括注（姻缘「（天喜临门 · 夫妻宫逢冲）」）整段不拆，放不下就整段换到下一行，不留「逢冲）」孤字（第 79 轮）。
  */
 export function wrapText(text, maxWidth, measure) {
-  const tokens = String(text).match(/[A-Za-z0-9'’.\-]+\s*|(?<=^|[\s：:])[㐀-鿿]{2,5}(?=\s|$)\s*|\s+|./gu) || [];
+  const tokens = String(text).match(/[A-Za-z0-9'’.\-]+\s*|(?<=^|[\s：:])[㐀-鿿]{2,5}(?=\s|$)\s*|（[^（）\n]{1,12}）|\s+|./gu) || [];
   const out = [];
   let line = '';
   for (const tok of tokens) {
@@ -42,6 +43,12 @@ export function wrapText(text, maxWidth, measure) {
   if (line.trim()) out.push(line.trimEnd());
   return out;
 }
+
+/**
+ * 副标题整理（第 79 轮）：「朝向 0°」的 ° 在苹方里是全角字宽、右边空出半格，和后面的「 · 」连成一大段空白，
+ * 卡片上改写成「0 度」。只改画在卡片上的字，「只分享文字」仍是原文。
+ */
+export const tidySub = (s) => String(s || '').replace(/(\d)\s*°/g, '$1 度');
 
 /** 正文行数上限：超出的最后一行以「…」收尾。 */
 export function clampLines(lines, max, measure, maxWidth) {
@@ -175,6 +182,11 @@ function roundRect(g, x, y, w, hh, r) {
 }
 
 const font = (size, weight = 700) => `${weight} ${size}px ${FONT}`;
+/**
+ * 背景淡金星点（第 79 轮）：原来右上两颗压在日期「2026」上，挪到日期上方和白卡右上角外侧，
+ * 都不进品牌行文字区（y 76 到 138）和白卡（y ≥ 196）。
+ */
+export const BG_DOTS = (H) => [[944, 36, 12], [1012, 170, 8], [110, H - 120, 10], [70, H - 70, 6], [1010, H - 150, 9]];
 
 /** 五角胖星路径：外径 r、内径 r*.5，尖头朝上。 */
 function starPath(g, cx, cy, r) {
@@ -240,7 +252,8 @@ export function drawShareCard({ heading, sub = '', lines = [], image = null, wat
   const measureWith = (f) => (s) => { g.font = f; return g.measureText(s).width; };
   const mHead = measureWith(font(64, 800)), mSub = measureWith(font(40, 700)), mBody = measureWith(font(38, 500));
   const headLines = clampLines(wrapText(heading, inner, mHead), 2, mHead, inner);
-  const subLines = sub ? clampLines(wrapText(sub, inner, mSub), 2, mSub, inner) : [];
+  const subText = tidySub(sub);
+  const subLines = subText ? clampLines(wrapText(subText, inner, mSub), 2, mSub, inner) : [];
   const mPoem = measureWith(font(42, 800));
   const bodyLines = layoutBody(lines, inner, mBody, mPoem, 9);
   // 每行高度：诗句 64、解读 60，诗句结束转到解读时多空 16
@@ -256,7 +269,7 @@ export function drawShareCard({ heading, sub = '', lines = [], image = null, wat
   bg.addColorStop(0, C.cream); bg.addColorStop(1, '#dff1ff');
   g.fillStyle = bg; g.fillRect(0, 0, CARD_W, H);
   g.fillStyle = 'rgba(255,201,60,.35)';
-  for (const [x, y, r] of [[930, 90, 14], [990, 150, 8], [110, H - 120, 10], [70, H - 70, 6], [1010, H - 150, 9]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+  for (const [x, y, r] of BG_DOTS(H)) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
 
   // 顶部品牌行
   g.font = font(44, 800);
