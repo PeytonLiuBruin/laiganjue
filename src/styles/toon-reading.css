@@ -604,3 +604,38 @@
 .m-zodiac .result .result-sections { gap: 18px; }
 .m-tarot .result .result-sections > .result-section,
 .m-zodiac .result .result-sections > .result-section { padding-block: 0; }
+
+/* —— 第 90 轮：所有玩法抽屉的分段间距统一成 18px ——
+   refinement.css 给每个 .result-section 上下各 16px 内边距（原来配分段之间的细线），components.css 再给 12px 间距。
+   第 86、87 轮分段改成描边厚边卡以后，卡与卡之间按分段种类空出 12、28 或 44px：两张纯文字卡之间 12px，
+   纯文字卡和里面自带小卡的分段之间 28px，两个自带小卡的分段之间 44px（黄历、姻缘、财运、事业、六爻最明显），
+   一屏里忽紧忽松，像几页拼起来的。第 89 轮只改了塔罗和星座，这里推到全部玩法：
+   分段本身去掉上下内边距（纯文字卡自己的 12px 14px 14px 内边距特异度更高，不受影响），分段之间统一 18px。 */
+.result .result-sections { gap: 18px; }
+.result .result-sections > .result-section { padding-block: 0; }
+
+/* —— 第 90 轮：财运、事业、姻缘抽屉里的文字分段也进卡 ——
+   「今日财运」「今日事业」「今日桃花」「夫妻宫」「配偶星」「宜忌」等分段的正文外面多包了一层 .cy-sec / .sy-sec / .yy-sec，
+   第 86 轮「只有文字才套卡」的判断把它们当成自带结构的分段跳过了，结果夹在两张卡之间是没有底的裸字，
+   星级后面的分数、「今日一事」是 12 到 13px 的浅灰细字。外层只有文字（没有列表、表格、图形）时整段进同一种描边厚边卡，
+   粗体深墨，分数与「今日一事」改深一档的圆体。求财吉时那段带十二时辰小卡，不套卡。
+   黄历「冲煞方位」下面是罗盘图，不套卡，只把正文从浅灰改深墨。 */
+/* :has 不能嵌套，「没有列表和图形」放在外层的 :not(:has()) 里判断 */
+.result .result-sections > .result-section:has(> .result-section-text > :is(.cy-sec, .sy-sec, .yy-sec):only-child):not(:has(ul, ol, table, canvas, svg:not(.stars svg))) {
+  padding: 12px 14px 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+}
+.result .result-sections :is(.cy-sec, .sy-sec, .yy-sec) b { font-weight: 800; color: var(--text); }
+.result .result-sections :is(.cy-sheet-stars, .sy-sheet-stars, .yy-sheet-stars) em {
+  font: 800 13px/1.4 var(--font-round, var(--font-sans));
+  letter-spacing: .02em;
+  color: var(--text-2);
+}
+.result .result-sections :is(.cy-faint, .sy-faint, .yy-tip, .yy-notes) {
+  font: 700 13px/1.7 var(--font-round, var(--font-sans));
+  color: var(--text-2);
+}
+.m-almanac .result .al-chong-text { color: var(--text); }

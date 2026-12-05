@@ -1,8 +1,8 @@
 [
   {
-    "route": "m/runes@sheet",
+    "route": "m/caiyun@sheet2",
     "viewport": "393x852",
-    "file": "m-runes-sheet-393x852.png",
+    "file": "m-caiyun-sheet2-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -11,9 +11,9 @@
     "errors": []
   },
   {
-    "route": "m/almanac@sheet",
+    "route": "m/shiye@sheet2",
     "viewport": "393x852",
-    "file": "m-almanac-sheet-393x852.png",
+    "file": "m-shiye-sheet2-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -22,9 +22,9 @@
     "errors": []
   },
   {
-    "route": "m/liuyao@sheet",
+    "route": "m/yinyuan@sheet",
     "viewport": "393x852",
-    "file": "m-liuyao-sheet-393x852.png",
+    "file": "m-yinyuan-sheet-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -33,42 +33,9 @@
     "errors": []
   },
   {
-    "route": "m/runes@sheet",
-    "viewport": "430x932",
-    "file": "m-runes-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/almanac@sheet",
-    "viewport": "430x932",
-    "file": "m-almanac-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/liuyao@sheet",
-    "viewport": "430x932",
-    "file": "m-liuyao-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/runes@sheet",
+    "route": "m/almanac@sheet2",
     "viewport": "393x852",
-    "file": "ink-m-runes-sheet-393x852.png",
+    "file": "m-almanac-sheet2-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -77,9 +44,20 @@
     "errors": []
   },
   {
-    "route": "m/runes@sheet",
+    "route": "m/liuyao@sheet2",
+    "viewport": "393x852",
+    "file": "m-liuyao-sheet2-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/caiyun@sheet2",
     "viewport": "430x932",
-    "file": "ink-m-runes-sheet-430x932.png",
+    "file": "m-caiyun-sheet2-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
@@ -88,80 +66,90 @@
     "errors": []
   },
   {
-    "route": "m/tarot@sheet",
-    "viewport": "393x852",
-    "file": "m-tarot-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@sheet",
-    "viewport": "393x852",
-    "file": "m-zodiac-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@sheet2",
-    "viewport": "393x852",
-    "file": "m-zodiac-sheet2-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/tarot@sheet",
+    "route": "m/shiye@sheet2",
     "viewport": "430x932",
-    "file": "m-tarot-sheet-430x932.png",
+    "file": "m-shiye-sheet2-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": [
-        "chip"
-      ]
+      "bad": []
     },
     "errors": []
   },
   {
-    "route": "m/zodiac@sheet",
+    "route": "m/yinyuan@sheet",
     "viewport": "430x932",
-    "file": "m-zodiac-sheet-430x932.png",
+    "file": "m-yinyuan-sheet-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": [
-        "chip"
-      ]
+      "bad": []
     },
     "errors": []
   },
   {
-    "route": "m/zodiac@sheet2",
+    "route": "m/almanac@sheet2",
     "viewport": "430x932",
-    "file": "m-zodiac-sheet2-430x932.png",
+    "file": "m-almanac-sheet2-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": [
-        "chip"
-      ]
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/liuyao@sheet2",
+    "viewport": "430x932",
+    "file": "m-liuyao-sheet2-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/caiyun@sheet2",
+    "viewport": "393x852",
+    "file": "ink-m-caiyun-sheet2-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/yinyuan@sheet",
+    "viewport": "393x852",
+    "file": "ink-m-yinyuan-sheet-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/caiyun@sheet2",
+    "viewport": "430x932",
+    "file": "ink-m-caiyun-sheet2-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/yinyuan@sheet",
+    "viewport": "430x932",
+    "file": "ink-m-yinyuan-sheet-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
     },
     "errors": []
   }
