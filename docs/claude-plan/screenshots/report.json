@@ -1,63 +1,8 @@
 [
   {
-    "route": "m/crystal",
+    "route": "m/bazi@sheet2",
     "viewport": "393x852",
-    "file": "m-crystal-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/crystal@readfull",
-    "viewport": "393x852",
-    "file": "m-crystal-readfull-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/crystal",
-    "viewport": "430x932",
-    "file": "m-crystal-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/crystal@readfull",
-    "viewport": "430x932",
-    "file": "m-crystal-readfull-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/qian@sheet",
-    "viewport": "393x852",
-    "file": "m-qian-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/qian@sheet2",
-    "viewport": "393x852",
-    "file": "m-qian-sheet2-393x852.png",
+    "file": "m-bazi-sheet2-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -77,35 +22,20 @@
     "errors": []
   },
   {
-    "route": "m/wheel@sheet",
+    "route": "m/runes@sheet",
     "viewport": "393x852",
-    "file": "m-wheel-sheet-393x852.png",
+    "file": "m-runes-sheet-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
-      "bad": [
-        "chip",
-        "wh-halo",
-        "wh-rotor"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/qian@sheet",
-    "viewport": "430x932",
-    "file": "m-qian-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
       "bad": []
     },
     "errors": []
   },
   {
-    "route": "m/qian@sheet2",
+    "route": "m/bazi@sheet2",
     "viewport": "430x932",
-    "file": "m-qian-sheet2-430x932.png",
+    "file": "m-bazi-sheet2-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
@@ -125,22 +55,20 @@
     "errors": []
   },
   {
-    "route": "m/wheel@sheet",
+    "route": "m/runes@sheet",
     "viewport": "430x932",
-    "file": "m-wheel-sheet-430x932.png",
+    "file": "m-runes-sheet-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": [
-        "chip"
-      ]
+      "bad": []
     },
     "errors": []
   },
   {
-    "route": "m/qian@sheet",
+    "route": "m/bazi@sheet2",
     "viewport": "393x852",
-    "file": "ink-m-qian-sheet-393x852.png",
+    "file": "ink-m-bazi-sheet2-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -149,9 +77,31 @@
     "errors": []
   },
   {
-    "route": "m/qian@sheet",
+    "route": "m/runes@sheet",
+    "viewport": "393x852",
+    "file": "ink-m-runes-sheet-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/bazi@sheet2",
     "viewport": "430x932",
-    "file": "ink-m-qian-sheet-430x932.png",
+    "file": "ink-m-bazi-sheet2-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/runes@sheet",
+    "viewport": "430x932",
+    "file": "ink-m-runes-sheet-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

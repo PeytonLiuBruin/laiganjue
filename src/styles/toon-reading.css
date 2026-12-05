@@ -396,3 +396,67 @@
   font-size: 15px;
   line-height: 1.8;
 }
+
+/* 第 87 轮：第 86 轮的分段卡只套到纯文字分段，自带结构的分段还是没有底的裸字。
+   八字「十神分布」「五行调候」是一行小胶囊加一段灰字，折行后第二行顶到胶囊下面，
+   六爻「象曰」是虚线下面一行宋体，「动爻」开头的总说是裸字，卢恩「解曰」是宋体标题配灰色正文，
+   在一屏卡片中间最显旧。四处都放进同一种描边厚边卡（不透明底、2px 描边、圆角 16px、3px 厚边），
+   正文深墨色，胶囊单独一列，折行时文字和自己那一列对齐。
+   选择器都带上 .result，特异度高于模块样式和后引入的 toon-sections.css。 */
+.m-bazi .result .bz-lines,
+.m-liuyao .result .ly-xiang,
+.m-liuyao .result .ly-mv-rule,
+.m-runes .result .rn-sec {
+  padding: 12px 14px 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+  color: var(--text);
+  font: 500 15px/1.75 var(--font-sans);
+  letter-spacing: .02em;
+}
+/* 十神分布：胶囊一列取最宽那枚的宽度，说明一列占满剩下的宽度 */
+.m-bazi .result .bz-lines:has(.bz-ss-k) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 10px;
+  align-items: start;
+}
+.m-bazi .result .bz-lines:has(.bz-ss-k) > p { display: contents; }
+.m-bazi .result .bz-lines .bz-ss-k { margin: 2px 0 0; }
+.m-bazi .result .bz-lines:not(:has(.bz-ss-k)) { gap: 8px; }
+/* 六爻「象曰」：卦象两枚小卡下面单独一张卡，不再是虚线下的一行宋体 */
+.m-liuyao .result .ly-xiang {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin-top: 14px;
+  text-align: left;
+}
+.m-liuyao .result .ly-xiang .ly-xiang-k { margin: 2px 0 0; }
+.m-liuyao .result .ly-gist {
+  font: 800 16px/1.7 var(--font-round, var(--font-sans));
+  letter-spacing: .03em;
+  color: var(--text);
+}
+/* 六爻「动爻」：开头的总说也进卡，标题粗字单独一行 */
+.m-liuyao .result .ly-mv-rule b {
+  display: block;
+  margin: 0 0 2px;
+  font: 900 16px/1.6 var(--font-round, var(--font-sans));
+}
+/* 卢恩「解曰」：符石在左，名字改圆体粗字，关键词主色圆体，正文深墨色 */
+.m-runes .result .rn-sec { display: flex; gap: 12px; align-items: flex-start; }
+.m-runes .result .rn-sec-head b {
+  font: 900 18px/1.4 var(--font-round, var(--font-sans));
+  letter-spacing: .04em;
+  color: var(--text);
+}
+.m-runes .result .rn-sec-kw {
+  font: 800 14px/1.6 var(--font-round, var(--font-sans));
+  letter-spacing: .06em;
+}
+.m-runes .result .rn-sec-text { color: var(--text); font-size: 15px; line-height: 1.75; }
+.m-runes .result .rn-sec-hint { color: var(--text-2); font-weight: 700; }
