@@ -46,13 +46,22 @@ export function drawCompass(p,s){
   p.line([[-5,11,-128],[0,12,-118],[5,11,-128]],'#e8463c',2.6);
 }
 
+// 第 85 轮：2D 回退水晶球原来是浅蓝半透明圆配 1.2px 细边，压在浅蓝天空上几乎看不见。
+// 改成不透明薰衣草紫球体：右下一块硬边暗段（卡通两段明暗），左上一块硬边白高光，外圈 3px 深紫描边。
+export const BALL_2D = {
+  light: '#e4dcff', mid: '#b8a4ff', shade: '#8d72ee', outline: '#2b2240', outlineWidth: 3,
+  highlight: 'rgba(255,255,255,.92)', spark: '#ffffff',
+};
 function glass(p,center,radius,s,time){
   const {c}=p,pt=p.project(center),r=radius*pt[3],progress=clamp(s.progress||0),clearing=s.revealMix ?? (s.revealed?1:0);
   p.glow(center,radius*1.28,p.palette.glass,.09+progress*.14);
   c.save();c.beginPath();c.arc(pt[0],pt[1],r,0,TAU);c.clip();
-  const base=c.createRadialGradient(pt[0]-r*.30,pt[1]-r*.42,r*.04,pt[0],pt[1]+r*.08,r*1.06);
-  base.addColorStop(0,'rgba(255,255,255,.32)');base.addColorStop(.46,rgba(p.palette.glass,.14));base.addColorStop(.83,rgba(p.palette.glass,.34));base.addColorStop(1,rgba(p.palette.glass,.70));
-  c.fillStyle=base;c.fillRect(pt[0]-r,pt[1]-r,r*2,r*2);
+  // 底色不透明：暗段铺满，再叠一个往左上偏的亮圆，交界是硬边月牙
+  c.fillStyle=BALL_2D.shade;c.beginPath();c.arc(pt[0],pt[1],r,0,TAU);c.fill();
+  c.fillStyle=BALL_2D.mid;c.beginPath();c.arc(pt[0]-r*.13,pt[1]-r*.15,r*.93,0,TAU);c.fill();
+  const base=c.createRadialGradient(pt[0]-r*.30,pt[1]-r*.42,r*.04,pt[0]-r*.1,pt[1]-r*.08,r*.86);
+  base.addColorStop(0,BALL_2D.light);base.addColorStop(.62,rgba(BALL_2D.light,.55));base.addColorStop(1,rgba(BALL_2D.light,0));
+  c.fillStyle=base;c.beginPath();c.arc(pt[0]-r*.13,pt[1]-r*.15,r*.93,0,TAU);c.fill();
   // Cloud centres occupy a volume. Their size, order and light change with depth.
   const clouds=Array.from({length:20},(_,i)=>{
     const a=i*2.399+time*(.13+progress*.34),z=Math.sin(a*.63+i)*radius*.51;
@@ -64,13 +73,15 @@ function glass(p,center,radius,s,time){
     const world=add(center,[Math.cos(a)*rr,Math.sin(a)*rr,Math.sqrt(Math.max(0,radius*radius-rr*rr))*.45]);
     p.glow(world,(i%4?1.8:3)+progress, '#ffffff',(.3+progress*.45)*(1-clearing*.7));
   }
-  c.globalAlpha=.55;
-  c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.5*pt[3];
-  c.beginPath();c.ellipse(pt[0]-r*.28+Math.sin(time*.3)*2,pt[1]-r*.46,r*.29,r*.09,-.55,0,TAU);c.stroke();
-  const flare=c.createRadialGradient(pt[0]-r*.38,pt[1]-r*.53,0,pt[0]-r*.38,pt[1]-r*.53,r*.32);flare.addColorStop(0,'rgba(255,255,255,.85)');flare.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=flare;c.fillRect(pt[0]-r,pt[1]-r,r*2,r*2);
+  // 硬边高光：一块斜椭圆加一个小圆点，不用渐变光斑
+  c.globalAlpha=1;
+  c.fillStyle=BALL_2D.highlight;
+  c.beginPath();c.ellipse(pt[0]-r*.36+Math.sin(time*.3)*2,pt[1]-r*.48,r*.24,r*.10,-.62,0,TAU);c.fill();
+  c.fillStyle=BALL_2D.spark;
+  c.beginPath();c.arc(pt[0]-r*.12,pt[1]-r*.66,r*.055,0,TAU);c.fill();
   c.restore();
-  c.strokeStyle=rgba(p.palette.glass,.52);c.lineWidth=1.2;c.beginPath();c.arc(pt[0],pt[1],r,0,TAU);c.stroke();
-  c.strokeStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(pt[0],pt[1],r-2,-2.8,-.6);c.stroke();
+  c.strokeStyle=BALL_2D.outline;c.lineWidth=Math.max(BALL_2D.outlineWidth,BALL_2D.outlineWidth*pt[3]);
+  c.beginPath();c.arc(pt[0],pt[1],r,0,TAU);c.stroke();
 }
 export function drawBall(p,s,time){
   // 第 43 轮：底座和 3D 版（第 21 轮）一样改哑光紫配金边，原来跟着皮肤的青铜色，卡通化后是一块发亮的橙色
