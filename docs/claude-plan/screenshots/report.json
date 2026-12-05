@@ -86,5 +86,83 @@
       "bad": []
     },
     "errors": []
+  },
+  {
+    "route": "m/tarot@sheet",
+    "viewport": "393x852",
+    "file": "m-tarot-sheet-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/zodiac@sheet",
+    "viewport": "393x852",
+    "file": "m-zodiac-sheet-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/zodiac@sheet2",
+    "viewport": "393x852",
+    "file": "m-zodiac-sheet2-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/tarot@sheet",
+    "viewport": "430x932",
+    "file": "m-tarot-sheet-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/zodiac@sheet",
+    "viewport": "430x932",
+    "file": "m-zodiac-sheet-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/zodiac@sheet2",
+    "viewport": "430x932",
+    "file": "m-zodiac-sheet2-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
   }
 ]

@@ -501,3 +501,106 @@
   background: var(--surface-strong);
   letter-spacing: .08em;
 }
+
+/* —— 第 89 轮：塔罗「指引」与星座运势分段进描边厚边卡 ——
+   塔罗牌图右边的牌名是常规宋体、英文名宋体小型大写、正文灰色细字，大牌「爱情 / 事业 / 建议」是细线下的灰字，
+   星座每段是标签胶囊、一行星星、一句正文，没有底卡，幸运色与关键词是灰色小字，分段之间空白很大。
+   都放进第 86、87 轮同一种卡（不透明底、2px 描边、圆角 16px、3px 厚边），牌名圆体 900，正文深墨色，
+   星座的幸运色和关键词改描边小胶囊。 */
+.m-tarot .result .tr-read,
+.m-tarot .result .tr-read-more,
+.m-zodiac .result .zd-sec {
+  padding: 12px 14px 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+  color: var(--text);
+}
+/* 塔罗：牌图在左，牌名圆体粗字，英文名圆体小字，关键词主色圆体，正文深墨 */
+.m-tarot .result .tr-read { gap: 14px; }
+.m-tarot .result .tr-read-name {
+  font: 900 19px/1.35 var(--font-round, var(--font-sans));
+  letter-spacing: .04em;
+  color: var(--text);
+}
+.m-tarot .result .tr-read-en {
+  font: 700 11px/1.4 var(--font-round, var(--font-sans));
+  letter-spacing: .06em;
+  text-transform: none;
+  color: var(--text-2);
+}
+.m-tarot .result .tr-read-kw {
+  margin-top: 4px;
+  font: 800 14px/1.6 var(--font-round, var(--font-sans));
+  letter-spacing: .06em;
+}
+.m-tarot .result .tr-read-text {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.m-tarot .result .tr-read-meta {
+  color: var(--text-2);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+/* 大牌分项：每项小标签胶囊在左，说明深墨 */
+.m-tarot .result .tr-read-more {
+  margin-top: 0;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.m-tarot .result .tr-read-more > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.m-tarot .result .tr-read-more b {
+  margin: 2px 0 0;
+  padding: 0 8px;
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font: 800 12px/1.6 var(--font-round, var(--font-sans));
+  letter-spacing: .04em;
+}
+/* 星座：星星和正文在卡内，幸运色与关键词改小胶囊 */
+.m-zodiac .result .zd-sec {
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.m-zodiac .result .zd-sec b { font-weight: 800; }
+.m-zodiac .result .zd-sheet-stars .stars { font-size: 16px; }
+.m-zodiac .result .zd-advice { color: var(--text); font-weight: 700; }
+/* 「今日」一句是白话小建议（如「花五分钟把相册里的废图删掉」），不是诗，和第 88 轮白话断语一样改圆体 */
+.m-zodiac .result .zd-quote {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 800;
+  color: var(--text);
+}
+.m-zodiac .result .zd-sec .zd-lucky,
+.m-zodiac .result .zd-sec .zd-kw {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px 10px;
+  border: 2px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 2px 0 var(--edge-color);
+  color: var(--text);
+  font: 800 13px/1.5 var(--font-round, var(--font-sans));
+  letter-spacing: .02em;
+}
+.m-zodiac .result .zd-sec .zd-lucky { gap: 6px; }
+.m-zodiac .result .zd-swatch { width: 16px; height: 16px; border: 2px solid var(--line-strong); }
+/* 分段之间原来是 refinement.css 给每段上下各 16px 内边距再加 12px 间距，进卡以后卡与卡之间空出 44px，
+   像断开的几页。这两个玩法的分段去掉上下内边距，卡与卡之间留 18px */
+.m-tarot .result .result-sections,
+.m-zodiac .result .result-sections { gap: 18px; }
+.m-tarot .result .result-sections > .result-section,
+.m-zodiac .result .result-sections > .result-section { padding-block: 0; }
