@@ -1,27 +1,5 @@
 [
   {
-    "route": "m/bazi@sheet2",
-    "viewport": "393x852",
-    "file": "m-bazi-sheet2-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/liuyao@sheet2",
-    "viewport": "393x852",
-    "file": "m-liuyao-sheet2-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
     "route": "m/runes@sheet",
     "viewport": "393x852",
     "file": "m-runes-sheet-393x852.png",
@@ -33,23 +11,23 @@
     "errors": []
   },
   {
-    "route": "m/bazi@sheet2",
-    "viewport": "430x932",
-    "file": "m-bazi-sheet2-430x932.png",
+    "route": "m/almanac@sheet",
+    "viewport": "393x852",
+    "file": "m-almanac-sheet-393x852.png",
     "overflow": {
-      "scrollW": 430,
-      "w": 430,
+      "scrollW": 393,
+      "w": 393,
       "bad": []
     },
     "errors": []
   },
   {
-    "route": "m/liuyao@sheet2",
-    "viewport": "430x932",
-    "file": "m-liuyao-sheet2-430x932.png",
+    "route": "m/liuyao@sheet",
+    "viewport": "393x852",
+    "file": "m-liuyao-sheet-393x852.png",
     "overflow": {
-      "scrollW": 430,
-      "w": 430,
+      "scrollW": 393,
+      "w": 393,
       "bad": []
     },
     "errors": []
@@ -66,12 +44,23 @@
     "errors": []
   },
   {
-    "route": "m/bazi@sheet2",
-    "viewport": "393x852",
-    "file": "ink-m-bazi-sheet2-393x852.png",
+    "route": "m/almanac@sheet",
+    "viewport": "430x932",
+    "file": "m-almanac-sheet-430x932.png",
     "overflow": {
-      "scrollW": 393,
-      "w": 393,
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/liuyao@sheet",
+    "viewport": "430x932",
+    "file": "m-liuyao-sheet-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
       "bad": []
     },
     "errors": []
@@ -83,17 +72,6 @@
     "overflow": {
       "scrollW": 393,
       "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/bazi@sheet2",
-    "viewport": "430x932",
-    "file": "ink-m-bazi-sheet2-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
       "bad": []
     },
     "errors": []
