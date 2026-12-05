@@ -369,3 +369,30 @@
   letter-spacing: .04em;
 }
 .m-almanac .al-pick:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge-color); }
+
+/* 第 86 轮：抽屉里的文字分段改成标签在上、正文在下的描边厚边卡。
+   灵签「签语」「解曰」等分段原来是左边 5em 一列标签、右边一段没有底的灰字，
+   iPhone 上正文只剩三分之二宽、一行十四五个字，左侧一大片空白，像网页正文。
+   改为每段一张不透明白卡（深色皮肤用不透明的 --surface-strong），2px 描边、圆角 16px、3px 厚边，
+   标签胶囊放在卡片左上，正文占满卡宽、深墨色。正文里带小卡或图形的分段（如灵签六项分述、六爻卦象）不再套一层卡，
+   只改成标签在上。 */
+.result .result-sections > .result-section:is(.stack, :not(.stack)) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.result .result-sections > .result-section:not(:has(> .result-section-text > :not(p, span, b, strong, em, br, .rs-plain))) {
+  /* 正文只有文字和段落也算纯文字，几段 p 外面包一层时给外层加 .rs-plain（如六爻「白话」） */
+  padding: 12px 14px 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+}
+.result .result-section-text :is(p):first-child { margin-top: 0; }
+.result .result-section-text :is(p):last-child { margin-bottom: 0; }
+.result .result-section-text .rs-plain > p + p { margin-top: 8px; }
+.result .result-sections > .result-section > .result-section-text {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.8;
+}

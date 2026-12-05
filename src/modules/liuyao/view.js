@@ -192,7 +192,7 @@ export function mount(container, ctx) {
     const sections = [];
     if (q) sections.push({ label: '所问', text: q });
     sections.push({ label: '卦象', node: h('div', null, hexPair(reading), h('div', { class: 'ly-xiang' }, h('span', { class: 'ly-xiang-k' }, '象曰'), ben.xiang)), stack: true });
-    sections.push({ label: '白话', node: h('div', null, h('div', { class: 'ly-gist' }, focus.gist), h('div', null, focus.meaning)) });
+    sections.push({ label: '白话', node: h('div', { class: 'rs-plain' }, h('p', { class: 'ly-gist' }, focus.gist), h('p', null, focus.meaning)) });
     sections.push({ label: '动爻', node: movingNode(reading) });
     if (bian) {
       sections.push({
