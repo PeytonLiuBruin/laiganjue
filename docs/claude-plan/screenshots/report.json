@@ -1,8 +1,8 @@
 [
   {
-    "route": "m/almanac@readfull",
+    "route": "m/fengshui@readfull",
     "viewport": "393x852",
-    "file": "m-almanac-readfull-393x852.png",
+    "file": "m-fengshui-readfull-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -11,9 +11,9 @@
     "errors": []
   },
   {
-    "route": "m/almanac",
+    "route": "m/crystal@readfull",
     "viewport": "393x852",
-    "file": "m-almanac-393x852.png",
+    "file": "m-crystal-readfull-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -22,49 +22,91 @@
     "errors": []
   },
   {
-    "route": "m/almanac@readfull",
-    "viewport": "430x932",
-    "file": "m-almanac-readfull-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/almanac",
-    "viewport": "430x932",
-    "file": "m-almanac-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/almanac@readfull",
+    "route": "m/runes@chip2-readfull",
     "viewport": "393x852",
-    "file": "ink-m-almanac-readfull-393x852.png",
+    "file": "m-runes-chip2-readfull-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
       "bad": []
     },
-    "errors": [],
-    "theme": "ink"
+    "errors": []
   },
   {
-    "route": "m/almanac@readfull",
+    "route": "m/caiyun@readfull",
+    "viewport": "393x852",
+    "file": "m-caiyun-readfull-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/fengshui@readfull",
     "viewport": "430x932",
-    "file": "ink-m-almanac-readfull-430x932.png",
+    "file": "m-fengshui-readfull-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
       "bad": []
     },
-    "errors": [],
-    "theme": "ink"
+    "errors": []
+  },
+  {
+    "route": "m/crystal@readfull",
+    "viewport": "430x932",
+    "file": "m-crystal-readfull-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/runes@chip2-readfull",
+    "viewport": "430x932",
+    "file": "m-runes-chip2-readfull-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/caiyun@readfull",
+    "viewport": "430x932",
+    "file": "m-caiyun-readfull-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/crystal@readfull",
+    "viewport": "393x852",
+    "file": "ink-m-crystal-readfull-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/crystal@readfull",
+    "viewport": "430x932",
+    "file": "ink-m-crystal-readfull-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
   }
 ]

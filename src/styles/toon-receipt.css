@@ -41,3 +41,35 @@
 @media (max-width: 360px) {
   :is(.m-yinyuan .yy-quick, .m-caiyun .cy-quick, .m-shiye .sy-quick, .m-zodiac .zd-quick) { padding-inline: 10px; }
 }
+
+/* 第 84 轮：结果条文字本身也放进卡片。
+   风水、水晶球、卢恩等页出结果后，按钮下方是一道 1px 细线加一段没有底的眉标、大标题、灰字，
+   上面是厚边舞台和厚边按钮，这一段像网页正文贴在背景上。改成和速览卡同一套：
+   不透明白底（深色皮肤用不透明的 --surface-strong）、2px 描边、圆角 20px、4px 厚边，
+   去掉上方细线，眉标做成主色浅底小胶囊。 */
+.ritual-receipt {
+  margin-top: 18px;
+  padding-top: 0;
+  border-top: 0;
+}
+.ritual-receipt-copy {
+  padding: 14px 18px 16px;
+  border: 2px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface-strong);
+  box-shadow: 0 4px 0 var(--edge-color);
+}
+.ritual-receipt-copy > .ritual-kicker {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border: 2px solid color-mix(in srgb, var(--accent-text) 40%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-strong));
+}
+.ritual-receipt-copy > h2 { margin-bottom: 6px; }
+.ritual-receipt-copy > p { margin: 0; line-height: 1.7; }
+@media (max-width: 360px) {
+  .ritual-receipt-copy { padding: 12px 14px 14px; }
+}
