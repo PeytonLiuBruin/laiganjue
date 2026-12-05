@@ -231,3 +231,72 @@
   border: 2px solid var(--accent);
   box-shadow: 0 3px 0 var(--accent-3, var(--edge-color));
 }
+
+/* 第 83 轮：黄历纸面下半截（冲煞四格、纳音与彭祖百忌、吉神方位、时辰地支、每日一言）还是旧版细印：
+   9.5px 字距 .2em 半透明名目、宋体方位与地支、宋体古语，和上半截的宜忌胶囊放在同一张纸上一新一旧。
+   名目改圆体 700、字距收到 .04em、不再半透明，数值改圆体 800。
+   吉神方位六格改奶白底、2px 金褐描边加 2px 厚边的小卡，方位字圆体 900 金褐。
+   时辰地支改圆体 900，每日一言改圆体 700，纸面颜色不动。 */
+.m-almanac .al-grid .al-cell i,
+.m-almanac .al-fine .al-fine-row i {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 1;
+  color: #6a5528;
+}
+.m-almanac .al-grid .al-cell b {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.m-almanac .al-fine .al-fine-row b {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 700;
+}
+.m-almanac .al-pos {
+  gap: 8px;
+  padding: 10px 0;
+  border-top-width: 2px;
+  border-bottom-width: 2px;
+}
+.m-almanac .al-pos .al-pos-item {
+  padding: 5px 2px 4px;
+  border: 2px solid color-mix(in srgb, var(--al-gold) 45%, transparent);
+  border-radius: 10px;
+  background: rgba(255, 252, 240, 0.78);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--al-gold) 40%, transparent);
+}
+.m-almanac .al-pos .al-pos-item:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.m-almanac .al-pos .al-pos-item i {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 1;
+  color: #6a5528;
+}
+.m-almanac .al-pos .al-pos-item b {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.m-almanac .al-hours .al-hour b {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 900;
+}
+.m-almanac .al-quote {
+  border-top: 2px dashed var(--al-shade-2);
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.m-almanac .al-quote small {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+}
