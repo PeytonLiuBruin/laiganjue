@@ -295,6 +295,7 @@ export function hint(gesture, text) {
  * resultCard({
  *   kicker:'一平一凸', title:'圣杯', titleGold:true, badge:'吉', sub:'神明允诺', seal:'允',
  *   verse:'诗句\n诗句', sections:[{label:'解曰', text:'...'}, {label:'宜', node: el, stack:true}], footer:'仅供娱乐'
+ *   versePlain:true 表示诗句框里是白话（流年提示等），不是诗，用圆体（第 91 轮）
  *   stack 不填时：标签超过 4 个字宽自动上下排；填 false 则强制左右排（模块需自行放宽标签列）
  * })
  */
@@ -302,7 +303,7 @@ export function hint(gesture, text) {
 const LABEL_COLUMN_CHARS = 4;
 export const labelWidth = (label) => [...String(label)].reduce((w, ch) => w + (/[\u2E80-\uFFEF]/.test(ch) && ch !== '·' ? 1 : 0.5), 0);
 
-export function resultCard({ kicker, title, titleGold = true, badge, sub, seal: sealText, verse, sections = [], footer, cls = '' } = {}) {
+export function resultCard({ kicker, title, titleGold = true, badge, sub, seal: sealText, verse, versePlain = false, sections = [], footer, cls = '' } = {}) {
   const el = h(
     'div',
     { class: ['result', cls] },
@@ -311,7 +312,7 @@ export function resultCard({ kicker, title, titleGold = true, badge, sub, seal: 
     badge ? h('div', { class: 'result-badge-wrap' }, h('span', { class: 'result-badge' }, badge)) : null,
     title ? h('div', { class: ['result-title', titleGold && 'gold'] }, title) : null,
     sub ? h('div', { class: 'result-sub' }, sub) : null,
-    verse ? h('div', { class: 'result-verse' }, ...String(verse).split('\n').flatMap((line, i) => (i ? [h('br'), line] : [line]))) : null,
+    verse ? h('div', { class: ['result-verse', versePlain && 'plain'] }, ...String(verse).split('\n').flatMap((line, i) => (i ? [h('br'), line] : [line]))) : null,
     sections.length
       ? h(
           'div',

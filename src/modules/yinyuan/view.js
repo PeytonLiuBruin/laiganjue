@@ -181,7 +181,7 @@ export function mount(container, ctx) {
       p.years.map((y) => h('li', { class: [y.tags.length && 'on', (y.tags.includes('hongLuan') || y.tags.includes('tianXi')) && 'hot'] }, h('b', null, String(y.year)), h('span', null, `${y.ganZhi} · ${y.animal}`), h('i', null, y.note || '平年'))),
     );
     const sections = [
-      { label: UI.sections.today, node: h('div', { class: 'yy-sec' }, h('span', { class: 'yy-sheet-stars' }, stars(p.daily.stars), h('em', null, `${p.daily.index}`)), h('p', null, p.daily.text), h('p', { class: 'yy-tip' }, `${UI.sections.tip}：${p.daily.tip}`)) },
+      { label: UI.sections.today, node: h('div', { class: 'yy-sec' }, h('span', { class: 'yy-sheet-stars' }, stars(p.daily.stars), h('em', null, `${p.daily.index} 分 · ${p.daily.title}`)), h('p', null, p.daily.text), h('p', { class: 'yy-tip' }, `${UI.sections.tip}：${p.daily.tip}`)) },
       { label: UI.sections.palace, node: h('div', { class: 'yy-sec' }, h('p', null, h('b', null, `${p.palace} · ${p.palaceText.title}。`), p.palaceText.text)) },
       { label: UI.sections.star, node: h('div', { class: 'yy-sec' }, h('p', null, h('b', null, `${p.star.text.title}。`), p.star.text.text)) },
       { label: UI.sections.years, node: h('div', { class: 'yy-sec' }, yearList, notes.length ? h('ul', { class: 'yy-notes yy-notes-list' }, notes.map((n) => h('li', null, h('b', null, n.short), h('span', null, n.text)))) : h('p', { class: 'yy-notes' }, UI.noHighlight)), stack: true },
@@ -194,6 +194,7 @@ export function mount(container, ctx) {
       badge: p.daily.title,
       seal: p.daily.seal,
       verse: p.nextLove ? `${p.nextLove.year} ${p.nextLove.ganZhi}年\n${p.nextLove.note}` : '缘分在日子里，不在年份里',
+      versePlain: true,
       sections,
       footer: UI.footer,
     });

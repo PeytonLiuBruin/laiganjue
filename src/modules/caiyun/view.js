@@ -169,7 +169,7 @@ export function mount(container, ctx) {
       {
         label: UI.sections.today,
         node: h('div', { class: 'cy-sec' },
-          h('span', { class: 'cy-sheet-stars' }, stars(t.stars), h('em', null, `${t.index} · ${t.level.title}`)),
+          h('span', { class: 'cy-sheet-stars' }, stars(t.stars), h('em', null, `${t.index} 分 · ${t.level.title}`)),
           h('p', null, t.level.text),
           t.relation ? h('p', null, h('b', null, `${t.relation.title}。`), t.relation.text) : h('p', { class: 'cy-faint' }, UI.profileMissing),
           t.notes.length ? h('p', { class: 'cy-faint' }, t.notes.join(' ')) : null,
@@ -280,6 +280,7 @@ export function mount(container, ctx) {
       badge: w.treasuryText.title,
       seal: w.type.name.slice(0, 1),
       verse: w.nextYear ? `${w.nextYear.year} ${w.nextYear.ganZhi}年\n${w.nextYear.note}` : '财在日积月累里',
+      versePlain: true,
       sections,
       footer: UI.footer,
     });

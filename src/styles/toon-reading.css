@@ -639,3 +639,31 @@
   color: var(--text-2);
 }
 .m-almanac .result .al-chong-text { color: var(--text); }
+
+
+/* —— 第 91 轮：白话诗句框改圆体，六爻「象曰」标签改描边胶囊 ——
+   姻缘、财运、事业「生辰档案」抽屉顶部的诗句框写的是流年提示（如「2030 庚戌年 / 天喜临门 · 夫妻宫逢冲」），
+   不是诗，还是宋体，和第 88 轮的规则不一致。resultCard 传 versePlain 时加 .plain，改圆体 800 深墨。
+   六爻「象曰」卡左上的标签是没有描边的浅粉平涂块，其他分段标签是 2px 描边加 2px 厚边的胶囊，并排看像两套。 */
+.result .result-verse.plain {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.75;
+  letter-spacing: .04em;
+  color: var(--text);
+}
+.result .result-verse.plain::first-line { color: var(--accent-text); font-weight: 900; }
+.m-liuyao .result .ly-xiang .ly-xiang-k {
+  padding: 1px 8px;
+  border: 2px solid color-mix(in srgb, var(--accent-text) 50%, transparent);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent-text) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--sheet-bg, var(--surface)));
+  white-space: nowrap;
+}
+/* 财运、事业档案抽屉「财运类型」「事业格局」卡里的第二段建议原来单独用宋体，夹在圆体粗字和黑体正文之间像换了一本书，改回正文字体加粗一档 */
+.result :is(.cy-advice, .sy-advice) {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--text);
+}

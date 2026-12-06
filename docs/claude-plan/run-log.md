@@ -2579,3 +2579,31 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 91 轮 · 2026-12-05 23:54 UTC 起（PST 15:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 2079d33（第 90 轮从 worktree 推送），主目录 HEAD 仍停在 3c52073、落后 16 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟约 3.5。沿用 worktree `/Users/simpenguin/lgj-wt72`（HEAD 2079d33，已是远端最新），没有跑模拟器，截图全部关 WebGL、后台跑。
+
+完成的待办（3 项）：
+- ✅「姻缘抽屉顶部流年框仍是宋体」：`resultCard` 加 `versePlain` 参数，诗句框加 `.plain` 后改圆体 800 深墨、第一行主色。姻缘正缘、财运财库、事业格局三个档案抽屉的流年提示都是白话，三处一起改。姻缘星级后孤零零的「48」改成「48 分 · 静水流深」，财运、事业同样补上「分」。
+- ✅「六爻象曰标签是无描边平涂块」：改成和分段标签同款的 2px 描边加厚边胶囊。
+- ✅「财运、事业档案卡里的建议段单独用宋体」（本轮截图发现、当轮修好）：`.cy-advice / .sy-advice` 改回正文字体 600 深墨。
+- 新测试 `tests/toon-verse-plain.test.mjs` 6 项。TODO 两项打勾、一项新增并打勾，另新增一项 P2（财运「财星」分段文字松散、末字单独成行）。visual-direction.md 第 3 节加一行。
+
+改动文件：`src/ui/kit.js`，`src/modules/yinyuan/view.js`，`src/modules/caiyun/view.js`，`src/modules/shiye/view.js`，`src/styles/toon-reading.css`，`tests/toon-verse-plain.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 646 项全部通过，`npm run build` 通过。
+- 截图全部 `--no-webgl`：姻缘正缘抽屉、六爻抽屉下半、财运财库抽屉、事业格局抽屉（宣纸），姻缘与六爻（玄墨），393×852 与 430×932 共 12 张，`iphone-shots.mjs` 报告页面宽度都等于视口、无报错。过目：流年框圆体后和下面的卡是一套，年份主色、提示深墨，「48 分 · 静水流深」一眼能读懂，象曰标签与白话、动爻标签同款，玄墨下胶囊描边清楚，没有溢出或截字。仓库里上一轮 14 张截图已用 git rm 换成本轮 12 张。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定。
+- 主目录因为这些未提交改动一直没法 pull，落后远端多个提交。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：做新加的「财运财星分段文字松散」，再用 `--no-webgl` 拍事业、财运今日抽屉与分享卡，看「分」字加上后分享卡是否也要同步。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

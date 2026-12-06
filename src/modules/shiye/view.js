@@ -169,7 +169,7 @@ export function mount(container, ctx) {
       {
         label: UI.sections.today,
         node: h('div', { class: 'sy-sec' },
-          h('span', { class: 'sy-sheet-stars' }, stars(t.stars), h('em', null, `${t.index} · ${t.level.title}`)),
+          h('span', { class: 'sy-sheet-stars' }, stars(t.stars), h('em', null, `${t.index} 分 · ${t.level.title}`)),
           h('p', null, t.level.text),
           t.relation ? h('p', null, h('b', null, `${t.relation.title}。`), t.relation.text) : h('p', { class: 'sy-faint' }, UI.profileMissing),
           t.notes.length ? h('p', { class: 'sy-faint' }, t.notes.join(' ')) : null,
@@ -277,6 +277,7 @@ export function mount(container, ctx) {
       badge: w.guiText.title,
       seal: w.type.name.slice(0, 1),
       verse: w.nextYear ? `${w.nextYear.year} ${w.nextYear.ganZhi}年\n${w.nextYear.note}` : '功在日日不辍',
+      versePlain: true,
       sections,
       footer: UI.footer,
     });
