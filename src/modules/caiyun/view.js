@@ -267,7 +267,7 @@ export function mount(container, ctx) {
     const yearList = h('ul', { class: 'cy-years' }, w.years.map((y) => h('li', { class: [y.tags.length && 'on', y.tags.some((t) => t === 'zhengcai' || t === 'piancai' || t === 'treasury') && 'hot'] }, h('b', null, String(y.year)), h('span', null, `${y.ganZhi} · ${y.animal}`), h('i', null, y.note || '平年'))));
     const sections = [
       { label: UI.chartSections.type, node: h('div', { class: 'cy-sec' }, h('p', null, h('b', null, `${w.type.title}。`), w.type.text), h('p', { class: 'cy-advice' }, w.type.advice), h('p', { class: 'cy-faint' }, `适合的路子：${w.type.suits}`)) },
-      { label: UI.chartSections.stars, text: `${starsText(w)} 你的财星五行为${w.wealthEl}。` },
+      { label: UI.chartSections.stars, node: h('div', { class: 'cy-sec' }, h('p', null, h('b', null, starsText(w))), h('p', { class: 'cy-faint' }, UI.starsElement.replace('{el}', w.wealthEl))) },
       { label: UI.chartSections.treasury, node: h('div', { class: 'cy-sec' }, h('p', null, h('b', null, `${w.treasuryText.title}。`), w.treasuryText.text), h('p', { class: 'cy-faint' }, `财库地支：${w.treasury.join('、')}`)) },
       { label: UI.chartSections.lu, node: h('div', { class: 'cy-sec' }, h('p', null, h('b', null, `${w.luText.title}。`), w.luText.text), h('p', { class: 'cy-faint' }, `禄神在${w.lu}：方位${w.luDirection}，时辰 ${w.luHours}`)) },
       { label: UI.chartSections.strength, text: w.strengthText },
