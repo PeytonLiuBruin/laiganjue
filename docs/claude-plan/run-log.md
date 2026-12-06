@@ -2688,3 +2688,29 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 95 轮 · 2026-12-06 11:54 UTC 起（PST 03:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 2ef733c（第 94 轮从 worktree 推送），主目录 HEAD 仍停在 3c52073、落后 20 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟约 4.2。沿用 worktree `/Users/simpenguin/lgj-wt72`（切到 2ef733c），没有跑模拟器，截图关 WebGL、用 nohup 后台跑。
+
+完成的待办（1 项）：
+- ✅「手机体感卡的红色小按钮在结果页仍是第二个红色块」：`toon-buttons.css` 新加第 95 轮一节，舞台下体感卡的「开启体感」「重试」固定改白底描边厚边胶囊、主色字，和其他次按钮同一套。结果条出现「展开解读」后体感卡的说明文字隐藏，只留图标、「手机体感」和按钮一行。`motion-prompt.js` 里体感被拒后卡片只显示一句短话（浏览器里是「浏览器未允许，可在网站设置里打开」，App 里是「未能开启，点「重试」再试一次」），网站设置那段长句留在弹窗和卡片 title。
+- 新测试 `tests/motion-entry-secondary.test.mjs` 3 项。visual-direction.md 第 3 节加一行。
+
+改动文件：`src/styles/toon-buttons.css`，`src/ui/motion-prompt.js`，`tests/motion-entry-secondary.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 657 项全部通过，`npm run build` 通过。
+- 截图全部 `--no-webgl`：塔罗出牌前，塔罗、灵签、卢恩出结果后，393×852 与 430×932 共 8 张，`iphone-shots.mjs` 报告都 ok、无报错。过目：出牌前体感卡是「手机体感 / 摇动手机洗牌，轻甩手机抽牌」加白底描边「开启体感」胶囊，红色只剩「抽一张」。出结果后体感卡收成一行，「展开解读 · 今日免费」是页面上唯一的红色块，没有溢出或截字。仓库里上一轮 12 张截图已用 git rm 换成本轮 8 张。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- P2 里没有被外部条件或未提交改动卡住的待办已经很少，下一轮先用 `--no-webgl` @readfull 复查首页、黄历、八字三页，找新的显旧处补进 TODO。
+
+下一轮计划：复查首页、黄历、八字长图，挑最显旧的一处改掉。Mac 负载低且 Peyton 同意时再跑 AppUITests。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

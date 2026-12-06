@@ -328,3 +328,33 @@
   transform: translateY(3px);
   box-shadow: 0 1px 0 var(--edge-color);
 }
+
+/* 第 95 轮：舞台下的手机体感卡不再抢主按钮。
+   「开启体感」「重试」原来是红色渐变小按钮，出结果后和「展开解读」同屏，成了第二个红色块。
+   体感是可选的玩法方式，按钮固定改白底描边厚边胶囊、主色字，和其他次按钮同一套。
+   结果条出现「展开解读」后，体感卡收成一行：只留图标、标题和按钮，说明文字隐藏。 */
+.view-module .motion-entry:not(.ready) > .btn.primary {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+  color: var(--accent-text);
+  text-shadow: none;
+  font-weight: 800;
+  border-radius: 999px;
+}
+.view-module .motion-entry:not(.ready) > .btn.primary::after { display: none; }
+.view-module .motion-entry:not(.ready) > .btn.primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--edge-color);
+}
+.view-module:has(.ritual-receipt:not([hidden]) [data-read]) .motion-entry:not(.ready) {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  align-items: center;
+}
+.view-module:has(.ritual-receipt:not([hidden]) [data-read]) .motion-entry:not(.ready) .motion-entry-desc { display: none; }
+.view-module:has(.ritual-receipt:not([hidden]) [data-read]) .motion-entry:not(.ready) .motion-entry-title {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 800;
+}

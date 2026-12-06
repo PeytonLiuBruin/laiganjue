@@ -1,5 +1,18 @@
 [
   {
+    "route": "m/tarot",
+    "viewport": "393x852",
+    "file": "m-tarot-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
     "route": "m/tarot@read",
     "viewport": "393x852",
     "file": "m-tarot-read-393x852.png",
@@ -35,35 +48,15 @@
     "errors": []
   },
   {
-    "route": "m/jiaobei@read",
-    "viewport": "393x852",
-    "file": "m-jiaobei-read-393x852.png",
+    "route": "m/tarot",
+    "viewport": "430x932",
+    "file": "m-tarot-430x932.png",
     "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/crystal@read",
-    "viewport": "393x852",
-    "file": "m-crystal-read-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/liuyao@read",
-    "viewport": "393x852",
-    "file": "m-liuyao-read-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
+      "scrollW": 430,
+      "w": 430,
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
@@ -95,39 +88,6 @@
     "route": "m/runes@read",
     "viewport": "430x932",
     "file": "m-runes-read-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/jiaobei@read",
-    "viewport": "430x932",
-    "file": "m-jiaobei-read-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/crystal@read",
-    "viewport": "430x932",
-    "file": "m-crystal-read-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/liuyao@read",
-    "viewport": "430x932",
-    "file": "m-liuyao-read-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

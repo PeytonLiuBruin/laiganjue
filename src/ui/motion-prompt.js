@@ -35,6 +35,11 @@ export function createMotionPrompt({ motion, meta, requestPermission, haptic, in
     return '点击开启，在浏览器提示中选择「允许」。';
   }
 
+  function cardNote() {
+    if (inApp || error) return '未能开启，点「重试」再试一次';
+    return '浏览器未允许，可在网站设置里打开';
+  }
+
   function sync() {
     if (!alive) return;
     const ready = motion.state === 'granted';
@@ -42,7 +47,9 @@ export function createMotionPrompt({ motion, meta, requestPermission, haptic, in
     el.classList.toggle('ready', ready);
     el.setAttribute('aria-busy', String(busy));
     title.textContent = ready ? '体感已开启' : '手机体感';
-    desc.textContent = ready ? action : motion.state === 'denied' || error ? instructions() : action;
+    // 卡片里只放一句短话，浏览器网站设置那段长说明留给弹窗与 title
+    desc.textContent = ready ? action : motion.state === 'denied' || error ? cardNote() : action;
+    el.title = !ready && !inApp && motion.state === 'denied' ? instructions() : '';
     enable.hidden = ready;
     enable.disabled = busy;
     enable.setLabel(busy ? '申请中…' : motion.state === 'denied' || error ? '重试' : '开启体感');
