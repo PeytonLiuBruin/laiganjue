@@ -1,45 +1,53 @@
 [
   {
-    "route": "m/bazi@readfull",
+    "route": "m/zodiac@readfull",
     "viewport": "393x852",
-    "file": "m-bazi-readfull-393x852.png",
+    "file": "m-zodiac-readfull-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/bazi@read",
+    "route": "m/zodiac@tab1-readfull",
     "viewport": "393x852",
-    "file": "m-bazi-read-393x852.png",
+    "file": "m-zodiac-tab1-readfull-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/bazi@readfull",
+    "route": "m/zodiac@readfull",
     "viewport": "430x932",
-    "file": "m-bazi-readfull-430x932.png",
+    "file": "m-zodiac-readfull-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/bazi@read",
+    "route": "m/zodiac@tab1-readfull",
     "viewport": "430x932",
-    "file": "m-bazi-read-430x932.png",
+    "file": "m-zodiac-tab1-readfull-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   }

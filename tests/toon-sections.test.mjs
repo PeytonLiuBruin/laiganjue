@@ -60,3 +60,10 @@ test('八字五行分布与今日与你各自是描边厚边大卡，关系词�
   assert.match(css, /\.bz-today \.bz-rel \{ color: var\(--accent-text\); font-weight: 900; \}/);
   assert.match(baziView, /h\('b', \{ class: 'bz-rel' \}, `「\$\{rel\}」`\)/);
 });
+
+test('星座、生肖档案是描边厚边大卡，资料行与正文深一档（第 97 轮）', () => {
+  assert.match(css, /\.m-zodiac \.zd-profile:not\(:empty\) \{[^}]*border: 2px solid var\(--line-strong\);[^}]*border-radius: 20px;[^}]*background: var\(--surface-strong\);[^}]*box-shadow: 0 4px 0 var\(--edge-color\)/);
+  assert.match(css, /\.zd-profile \.zd-meta \{[^}]*color: var\(--text-2\);/);
+  assert.match(css, /\.zd-profile \.zd-text \{[^}]*color: var\(--text\);/);
+  assert.doesNotMatch(css, /\.zd-profile \{ border-top: 2px dashed/);
+});
