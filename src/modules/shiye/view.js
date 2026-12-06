@@ -153,7 +153,7 @@ export function mount(container, ctx) {
       rowOf(UI.quick.index, h('span', { class: 'sy-qstars' }, stars(t.stars), h('b', null, t.level.title))),
       rowOf(UI.quick.gui, h('b', null, `${t.gui.now} · ${t.gui.label}`)),
       rowOf(UI.quick.hours, h('span', null, hours.length ? hours : '今日宜缓')),
-      rowOf(UI.quick.yi, h('span', null, t.yi.length ? t.yi.join(' · ') : '无特别事项')),
+      rowOf(UI.quick.yi, h('span', null, t.yi.length ? t.yi.flatMap((x, i) => [i ? ' · ' : null, h('span', { class: 'sy-nowrap' }, x)]).filter(Boolean) : '无特别事项')),
     );
   }
 

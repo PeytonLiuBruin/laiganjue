@@ -102,6 +102,8 @@
 - 体感卡按钮是次按钮（第 95 轮，`toon-buttons.css` 末节）：舞台下「开启体感」「重试」固定 --surface 底、2px --line-strong 描边、`0 3px 0 --edge-color` 厚边、--accent-text 字、999px 胶囊。出结果后体感卡只留图标、标题和按钮一行，卡片文案不超过 18 字。
 - 八字结果页小节是整卡（第 96 轮，`toon-sections.css` 末节）：「五行分布」「今日与你」各是 --surface-strong 底、2px --line-strong 描边、20px 圆角、`0 4px 0 --edge-color` 厚边的大卡，标题在卡内，正文 --text 圆体，今日关系词 --accent-text 900。
 - 星座、生肖档案是整卡（第 97 轮，`toon-sections.css` 末节）：与八字五行卡同一套，--surface-strong 底、2px --line-strong 描边、20px 圆角、`0 4px 0 --edge-color` 厚边，资料行 --text-2 圆体 700 13px，正文 --text 圆体 600 15px，不再用虚线分隔。
+- 结果卡正文与速览取值（第 98 轮，`toon-receipt.css`）：结果卡断语与姻缘、财运、事业、星座速览卡的取值统一深墨 --text、圆体 600，标签保持 --text-2 圆体 800。速览里的列表项（今日宜、吉时）每项 nowrap，分隔点「 · 」放在 nowrap 外面，换行只落在两项之间。
+
 ## 4. 色板（CSS 变量建议）
 
 ```
