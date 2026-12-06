@@ -1,8 +1,8 @@
 [
   {
-    "route": "m/caiyun@tab1-sheet",
+    "route": "home@settings",
     "viewport": "393x852",
-    "file": "m-caiyun-tab1-sheet-393x852.png",
+    "file": "home-settings-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -11,9 +11,9 @@
     "errors": []
   },
   {
-    "route": "m/caiyun@tab1-sheet2",
+    "route": "m/bazi@sheet",
     "viewport": "393x852",
-    "file": "m-caiyun-tab1-sheet2-393x852.png",
+    "file": "m-bazi-sheet-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -22,9 +22,20 @@
     "errors": []
   },
   {
-    "route": "m/caiyun@tab1-sheet",
+    "route": "m/omikuji@sheet",
+    "viewport": "393x852",
+    "file": "m-omikuji-sheet-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "home@settings",
     "viewport": "430x932",
-    "file": "m-caiyun-tab1-sheet-430x932.png",
+    "file": "home-settings-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
@@ -33,13 +44,76 @@
     "errors": []
   },
   {
-    "route": "m/caiyun@tab1-sheet2",
+    "route": "m/bazi@sheet",
     "viewport": "430x932",
-    "file": "m-caiyun-tab1-sheet2-430x932.png",
+    "file": "m-bazi-sheet-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
       "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/omikuji@sheet",
+    "viewport": "430x932",
+    "file": "m-omikuji-sheet-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/tarot@chip1-sheet",
+    "viewport": "393x852",
+    "file": "m-tarot-chip1-sheet-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/tarot@read",
+    "viewport": "393x852",
+    "file": "m-tarot-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/tarot@chip1-sheet",
+    "viewport": "430x932",
+    "file": "m-tarot-chip1-sheet-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/tarot@read",
+    "viewport": "430x932",
+    "file": "m-tarot-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   }

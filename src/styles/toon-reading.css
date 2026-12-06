@@ -667,3 +667,14 @@
   font-weight: 600;
   color: var(--text);
 }
+
+/* 第 93 轮：塔罗牌名旁的英文名原来挤在正位胶囊右边，浅灰小字加宽字距，长名字（Queen of Pentacles）会单独折到下一行半截。
+   英文名固定另起一行，圆体 700 12px、二级正文色、字距收窄，结果条和详解抽屉同一种画法。 */
+.m-tarot .tr-read-name .tr-read-en {
+  flex-basis: 100%;
+  margin-top: -2px;
+  font: 700 12px/1.4 var(--font-round, var(--font-sans));
+  letter-spacing: .03em;
+  text-transform: none;
+  color: var(--text-2);
+}

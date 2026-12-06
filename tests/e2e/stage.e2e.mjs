@@ -174,7 +174,7 @@ test('八字排盘：命牌翻转后显示四柱', { timeout: scaled(300_000) },
 });
 
 test('帧率计数默认隐藏，在设置里打开后显示在舞台右上角，再关闭后隐藏', { timeout: scaled(300_000) }, async () => {
-  const { page, context, errors } = await openPage();
+  const { page, context, errors } = await openPage({ extra: { 'dev.tools': true } });
   await openModule(page, 'fengshui');
   const slot = '[data-model-slot="fengshui.compass"]';
   await waitStage(page, slot);

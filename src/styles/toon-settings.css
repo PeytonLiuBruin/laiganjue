@@ -203,3 +203,9 @@
   border-color: var(--line);
   background: color-mix(in srgb, var(--surface) 60%, transparent);
 }
+/* 第 93 轮：未选中项的字仍是最浅一档灰，「轻柔」看着像不能点的禁用项。字改二级正文色，描边加深一档，
+   仍不加厚边，选中项的主色字加厚边照样一眼能分出来。 */
+.setting-row .chips .chip.chip:not(.active):not(:disabled) {
+  color: var(--text-2);
+  border-color: var(--line-strong);
+}
