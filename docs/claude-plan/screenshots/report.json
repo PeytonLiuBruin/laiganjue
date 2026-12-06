@@ -1,84 +1,5 @@
 [
   {
-    "route": "home@settings",
-    "viewport": "393x852",
-    "file": "home-settings-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/bazi@sheet",
-    "viewport": "393x852",
-    "file": "m-bazi-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/omikuji@sheet",
-    "viewport": "393x852",
-    "file": "m-omikuji-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "home@settings",
-    "viewport": "430x932",
-    "file": "home-settings-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/bazi@sheet",
-    "viewport": "430x932",
-    "file": "m-bazi-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/omikuji@sheet",
-    "viewport": "430x932",
-    "file": "m-omikuji-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/tarot@chip1-sheet",
-    "viewport": "393x852",
-    "file": "m-tarot-chip1-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
     "route": "m/tarot@read",
     "viewport": "393x852",
     "file": "m-tarot-read-393x852.png",
@@ -92,15 +13,57 @@
     "errors": []
   },
   {
-    "route": "m/tarot@chip1-sheet",
-    "viewport": "430x932",
-    "file": "m-tarot-chip1-sheet-430x932.png",
+    "route": "m/qian@read",
+    "viewport": "393x852",
+    "file": "m-qian-read-393x852.png",
     "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": [
-        "chip"
-      ]
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/runes@read",
+    "viewport": "393x852",
+    "file": "m-runes-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/jiaobei@read",
+    "viewport": "393x852",
+    "file": "m-jiaobei-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/crystal@read",
+    "viewport": "393x852",
+    "file": "m-crystal-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/liuyao@read",
+    "viewport": "393x852",
+    "file": "m-liuyao-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
     },
     "errors": []
   },
@@ -114,6 +77,61 @@
       "bad": [
         "chip"
       ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/qian@read",
+    "viewport": "430x932",
+    "file": "m-qian-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/runes@read",
+    "viewport": "430x932",
+    "file": "m-runes-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/jiaobei@read",
+    "viewport": "430x932",
+    "file": "m-jiaobei-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/crystal@read",
+    "viewport": "430x932",
+    "file": "m-crystal-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/liuyao@read",
+    "viewport": "430x932",
+    "file": "m-liuyao-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
     },
     "errors": []
   }

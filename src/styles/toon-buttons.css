@@ -300,3 +300,31 @@
   letter-spacing: 0.06em;
   opacity: 0.72;
 }
+
+/* 第 94 轮：出结果后只留一个红色主按钮。
+   塔罗「再来一次」、灵签「再求一签」、卢恩「再摸一次」这类重来按钮，原来和结果条里的「展开解读」
+   都是通栏红色厚边按钮，上下只隔一张结果卡，用户不知道先点哪个，付费入口的分量也被稀释。
+   结果条出现「展开解读」（[data-read]）时，页面主按钮和结果条里并排的其他红按钮降为白底描边厚边次按钮，
+   主色字，形状、大小、位置都不变，手势与点击照旧。结果条收起（hidden）后自动恢复红色。 */
+:is(
+  .view-module:has(.ritual-receipt:not([hidden]) [data-read]) .btn.primary[data-action='primary'],
+  .ritual-receipt-actions:has([data-read]) .btn.primary:not([data-read])
+) {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  box-shadow: 0 4px 0 var(--edge-color);
+  color: var(--accent-text);
+  text-shadow: none;
+  font-weight: 800;
+}
+:is(
+  .view-module:has(.ritual-receipt:not([hidden]) [data-read]) .btn.primary[data-action='primary'],
+  .ritual-receipt-actions:has([data-read]) .btn.primary:not([data-read])
+)::after { display: none; }
+:is(
+  .view-module:has(.ritual-receipt:not([hidden]) [data-read]) .btn.primary[data-action='primary'],
+  .ritual-receipt-actions:has([data-read]) .btn.primary:not([data-read])
+):active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--edge-color);
+}
