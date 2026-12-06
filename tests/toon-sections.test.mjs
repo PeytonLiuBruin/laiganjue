@@ -53,3 +53,10 @@ test('首页通栏玩法卡：图标左侧，标题与手势胶囊同一行，�
   assert.match(css, /\.tile\.wide \.tile-gest \{ grid-column: 3; grid-row: 1;/);
   assert.match(css, /\.tile\.wide \.tile-sub \{ grid-column: 2 \/ span 2; grid-row: 2; \}/);
 });
+
+test('八字五行分布与今日与你各自是描边厚边大卡，关系词主色粗字（第 96 轮）', () => {
+  assert.match(css, /\.m-bazi :is\(\.bz-bars, \.bz-today\):not\(\[hidden\]\) \{[^}]*border: 2px solid var\(--line-strong\);[^}]*border-radius: 20px;[^}]*box-shadow: 0 4px 0 var\(--edge-color\)/);
+  assert.match(css, /\.bz-today \.bz-today-text \{[^}]*border: 0;[^}]*color: var\(--text\);/);
+  assert.match(css, /\.bz-today \.bz-rel \{ color: var\(--accent-text\); font-weight: 900; \}/);
+  assert.match(baziView, /h\('b', \{ class: 'bz-rel' \}, `「\$\{rel\}」`\)/);
+});

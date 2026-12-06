@@ -249,3 +249,33 @@
 .tile.wide .tile-title { grid-column: 2; grid-row: 1; }
 .tile.wide .tile-gest { grid-column: 3; grid-row: 1; justify-self: end; margin-top: 0; }
 .tile.wide .tile-sub { grid-column: 2 / span 2; grid-row: 2; }
+
+/* —— 八字：五行分布与今日与你各自进描边厚边大卡（第 96 轮） ——
+   第 41 轮之后这两节仍是直接排在页面底色上的散件：五行进度条浮在浅蓝底上、灰色底轨几乎看不见，
+   「今日与你」是浅灰底配浅灰字的小卡，和上方白底厚边的日主卡、生辰卡不是一套。
+   改为与日主卡同一张卡：2px 深描边、20px 圆角、4px 厚边，标题收进卡内，正文深墨，关系词主色粗字。 */
+.m-bazi :is(.bz-bars, .bz-today):not([hidden]) {
+  display: block;
+  margin-top: 16px;
+  padding: 14px 16px 16px;
+  border: 2px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface-strong);
+  box-shadow: 0 4px 0 var(--edge-color);
+}
+.m-bazi :is(.bz-bars, .bz-today) .bz-sec-title { margin: 0 0 12px; }
+.m-bazi .bz-bars .bz-bar-track { background: color-mix(in srgb, var(--line) 45%, var(--surface-2)); }
+.m-bazi .bz-bars .bz-note {
+  margin: 12px 0 0;
+  color: var(--text-2);
+  font: 700 13px/1.6 var(--font-round, var(--font-sans));
+}
+.m-bazi .bz-today .bz-today-text {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  font: 600 15px/1.75 var(--font-round, var(--font-sans));
+}
+.m-bazi .bz-today .bz-rel { color: var(--accent-text); font-weight: 900; }

@@ -191,7 +191,17 @@ export function mount(container, ctx) {
     clear(todayEl);
     todayEl.hidden = false;
     const rel = chart.todayRelation;
-    todayEl.append(h('div', { class: 'bz-sec-title' }, '今日与你'), h('p', { class: 'bz-today-text' }, `今日${chart.todayGanZhi}日，日干「${chart.todayGan}」于你为「${rel}」。${TODAY_TEXT[rel] || ''}`));
+    // 「偏财」这类关系词单独加粗主色，一眼看到今天和自己是什么关系（第 96 轮）
+    todayEl.append(
+      h('div', { class: 'bz-sec-title' }, '今日与你'),
+      h(
+        'p',
+        { class: 'bz-today-text' },
+        `今日${chart.todayGanZhi}日，日干「${chart.todayGan}」于你为`,
+        h('b', { class: 'bz-rel' }, `「${rel}」`),
+        `。${TODAY_TEXT[rel] || ''}`,
+      ),
+    );
   }
 
   /** 多行小节：每行一个短段，不靠换行符。 */

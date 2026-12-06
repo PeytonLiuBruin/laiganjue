@@ -2714,3 +2714,31 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 96 轮 · 2026-12-06 14:54 UTC 起（PST 06:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 d1a7948（第 95 轮从 worktree 推送），主目录 HEAD 仍停在 3c52073、落后 21 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟约 2.1。沿用 worktree `/Users/simpenguin/lgj-wt72`（切到 d1a7948），没有跑模拟器，截图关 WebGL、用 nohup 后台跑。
+
+复查：按上一轮计划用 `--no-webgl` 拍了首页、黄历、八字三张长图。首页三列卡片和黄历纸面都已是同一套厚边卡，没看到明显显旧处。八字页最显旧：「五行分布」直接排在浅蓝底上、灰底轨几乎看不见，「今日与你」是浅灰底浅灰字小卡，和上方白底厚边的日主卡、生辰卡不是一套。
+
+完成的待办（1 项，本轮新增并完成）：
+- ✅「八字页五行分布与今日与你仍是散件」：两节各自进 2px 深描边、20px 圆角、4px 厚边的白底大卡，标题收进卡内，进度条底轨加深一档，「日主中和 · 同类与生扶占 33%」说明行改圆体 700 深一档。今日正文改深墨圆体 600，`bazi/view.js` 把「偏财」这类关系词拆成单独的 `<b class="bz-rel">`，主色粗字。
+- `tests/toon-sections.test.mjs` 加 1 项。visual-direction.md 第 3 节加一行。
+
+改动文件：`src/styles/toon-sections.css`，`src/modules/bazi/view.js`，`tests/toon-sections.test.mjs`，`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 658 项全部通过，`npm run build` 通过。
+- `node scripts/contrast-audit.mjs --routes m/bazi@read` 合计 0 处不达标。
+- 截图全部 `--no-webgl`：八字出结果后首屏与整页长图，393×852 与 430×932 共 4 张，`iphone-shots.mjs` 报告都 ok、无报错。过目：五行条和今日与你都是白底厚边卡，和日主卡一套，五色进度条在浅灰底轨上清楚，「偏财」红色粗字，没有溢出或截字。393 宽下今日正文第一行末尾是「。今」，换行落在词中间，可以接受。仓库里上一轮 8 张截图已用 git rm 换成本轮 4 张。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：继续 `--no-webgl` 长图复查，轮到星座、风水、水晶球出结果后的页面，挑最显旧的一处改掉。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
