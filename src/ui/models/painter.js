@@ -18,6 +18,8 @@ const css = c => `rgb(${c.map(v => Math.max(0, Math.min(255, Math.round(v)))).jo
 const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 const LIGHT = norm([-.42, .68, .6]), HALF = norm(add(LIGHT, [0, 0, 1]));
 const SHADOW_TINT = [70, 50, 112], WARM = [255, 244, 218], RIM = [214, 230, 255];
+/** 卡通模式下 blob（树冠、珠子、铃铛）的两段明暗：亮段相对半径的偏移、缩放与暖色比例。 */
+export const BLOB_TOON = { lift: [-.1, -.12], litScale: .84, warm: .1 };
 /** 轮廓色：本色压暗并略偏紫褐，比纯黑更柔和。 */
 export function edgeColor(color) { return css(mix(rgb(color).map(v => v * .34), [58, 30, 40], .35)); }
 const glossCache = new Map();
@@ -111,11 +113,19 @@ export function createPainter(c, width, height, { pitch=.12, yaw=0, palette=DEFA
     }
     c.restore();
   }
-  /** 球体：径向渐变明暗、冷色暗部、暖色高光点、本色轮廓。树冠、云朵、珠子都用它。 */
+  /** 球体：卡通模式是硬边两段明暗（冷色暗段月牙、暖色亮段、白色高光片）加本色轮廓，toon=false 时退回径向渐变。树冠、珠子都用它。 */
   function blob(point,radius,color,{ shine = true, outlined = toon, edge = null, shade = .62 } = {}) {
     const p=project(point),r=Math.max(1,radius*p[3]),base=rgb(color);
     c.save();c.beginPath();c.arc(p[0],p[1],r,0,Math.PI*2);
     if(outlined){c.lineWidth=ow;c.strokeStyle=edge||edgeColor(color);c.stroke();}
+    if(toon){
+      // 第 102 轮：卡通模式不再用径向渐变（像塑料珠子），改成暗段整圆 + 往左上偏的亮段，交界是右下硬边月牙。
+      c.fillStyle=css(mix(base.map(v=>v*shade),SHADOW_TINT,.16));c.fill();
+      c.beginPath();c.arc(p[0]+r*BLOB_TOON.lift[0],p[1]+r*BLOB_TOON.lift[1],r*BLOB_TOON.litScale,0,Math.PI*2);
+      c.fillStyle=css(mix(base,WARM,BLOB_TOON.warm));c.fill();c.restore();
+      if(shine){c.save();c.fillStyle='rgba(255,252,240,.92)';c.beginPath();c.ellipse(p[0]-r*.4,p[1]-r*.42,r*.2,r*.11,-.7,0,Math.PI*2);c.fill();c.restore();}
+      return;
+    }
     const g=c.createRadialGradient(p[0]-r*.38,p[1]-r*.42,r*.05,p[0]-r*.1,p[1]-r*.1,r*1.12);
     g.addColorStop(0,css(mix(base,WARM,.22)));g.addColorStop(.48,css(base));
     g.addColorStop(.78,css(mix(base.map(v=>v*shade),SHADOW_TINT,.16)));g.addColorStop(1,css(mix(base.map(v=>v*(shade-.06)),SHADOW_TINT,.24)));
