@@ -122,7 +122,7 @@ export const UI = {
   quick: { index: '今日事业', gui: '贵人方位', hours: '面谈吉时', yi: '今日宜', type: '事业格局', guiren: '贵人属相', yima: '驿马', wenchang: '文昌', next: '下一个机遇年' },
   sections: { sign: '解曰', advice: '建议', today: '今日事业', positions: '贵人方位', hours: '面谈签约吉时 · 十二时辰', yiji: '今日宜忌', relation: '今日与你' },
   chartSections: { type: '事业格局', guiren: '天乙贵人', yima: '驿马', wenchang: '文昌', strength: '担事之力', years: '事业流年 · 未来十年' },
-  profileLine: '已按你的生辰计算：{birth}',
+  profileLine: '我的生辰 · {birth}',
   profileMissing: '填上生辰，事业运会按你的八字来算',
   profileGo: '去填生辰',
   guiText: '白天用阳贵，夜里用阴贵。今日阳贵在{yang}，阴贵在{yin}；此刻宜朝{now}方向办事、落座、见人。',

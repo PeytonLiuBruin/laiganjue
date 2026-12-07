@@ -358,3 +358,36 @@
   color: var(--text);
   font-weight: 800;
 }
+
+/* 第 99 轮：姻缘、财运、事业出结果前的首屏。
+   同一位置的生辰行两套长相：姻缘是「我的生辰 · …」配矮胶囊（约 30px），财运、事业是「已按你的生辰计算：…」配 44px 按钮，
+   两张卡高度差约 10px。舞台下方的体感提示是 12px 灰色细字，图标 28px 离字很远，像旧版残留。 */
+
+/* 生辰行两种写法统一：卡内边距相同，「修改」胶囊统一 44px 高、圆体 800 14px，两张卡同高 */
+:is(.m-caiyun .cy-profile, .m-shiye .sy-profile, .view-module .birth-fold-toggle) {
+  min-height: 60px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 18px;
+}
+.view-module .birth-fold-caret {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+:is(.m-caiyun .cy-profile, .m-shiye .sy-profile) .btn {
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* 体感提示行：圆体 700 13px，图标 22px 贴近文字，读起来是一句话而不是两样东西 */
+.view-module .hint {
+  gap: 6px;
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+.view-module .hint-glyph { width: 22px; height: 22px; }
+.view-module .hint-glyph svg { width: 22px; height: 22px; }

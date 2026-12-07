@@ -2799,3 +2799,33 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 99 轮 · 2026-12-06 23:54 UTC 起（PST 15:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 d34df40（第 98 轮从 worktree 推送），主目录 HEAD 仍停在 3c52073、落后 24 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟约 3.6。沿用 worktree `/Users/simpenguin/lgj-wt72`（切到 d34df40），没有跑模拟器，截图关 WebGL。
+
+复查：按上一轮计划用 `--no-webgl` 拍了姻缘、财运、事业「展开解读」后的抽屉与出结果前的首屏。抽屉经过第 86 到 92 轮已是同一套描边厚边卡，没有明显旧处。首屏最显旧的是两处：同一位置的生辰行有两套长相（姻缘「我的生辰 · …」配矮胶囊，财运、事业「已按你的生辰计算：…」配 44px 按钮，两卡高度差约 10px），舞台下的体感提示是 12px 灰色细字、28px 图标离字很远。
+
+完成的待办（1 项，本轮新增并完成，加一处顺手修好的问题）：
+- ✅「首屏生辰行两套长相，体感提示行像旧版」：财运、事业生辰行文案改「我的生辰 · …」，四页生辰卡统一 60px 高、同一内边距，「修改」「去填生辰」「收起」胶囊都是 44px、圆体 800 14px。体感提示改圆体 700 13px，图标 22px 贴字。
+- ✅ `tap-audit` 剩下的 2 处：八字生辰表单「男 / 女」分段外观 40px，`touch.css` 用 ::before 上下各扩 2px 到 44，外观不变，全站 0 处。
+- 新增 `tests/toon-profile-row.test.mjs` 4 项。visual-direction.md 第 3 节加一行。
+
+改动文件：`src/styles/toon-buttons.css`，`src/styles/touch.css`，`src/modules/caiyun/data.js`，`src/modules/shiye/data.js`，`tests/toon-profile-row.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 667 项全部通过，`npm run build` 通过。
+- `node scripts/contrast-audit.mjs --routes m/caiyun,m/shiye,m/yinyuan,m/bazi` 合计 0 处不达标，`node scripts/tap-audit.mjs` 合计 0 处小于 44px。
+- 截图全部 `--no-webgl`：姻缘、财运、事业、八字出结果前首屏，393×852 与 430×932 共 8 张，`iphone-shots.mjs` 报告都 ok、无报错。过目：四页生辰卡同高同样式，胶囊一样大，体感提示读起来是一句话，没有溢出或截字。仓库里上一轮 6 张截图已用 git rm 换成本轮 8 张。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 姻缘正缘页的体感提示「填好生辰，看看你的正缘」和下面的生辰卡说的是一件事，略重复，下一轮看要不要改成跟摇动有关的一句。
+
+下一轮计划：继续 `--no-webgl` 复查，轮到合婚、财库、事业格局三个第二标签出结果前后的首屏，挑最显旧的一处改掉，顺带决定姻缘提示语。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

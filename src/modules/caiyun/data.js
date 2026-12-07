@@ -116,7 +116,7 @@ export const UI = {
   quick: { index: '今日财运', cai: '财神方位', hours: '求财吉时', yi: '今日宜', ji: '今日忌', type: '财运类型', stars: '财星', treasury: '财库', lu: '禄神方位', next: '下一个财年' },
   sections: { sign: '解曰', advice: '建议', today: '今日财运', positions: '吉神方位', hours: '求财吉时 · 十二时辰', yiji: '今日宜忌', relation: '今日与你' },
   chartSections: { type: '财运类型', stars: '财星', treasury: '财库', lu: '禄神', years: '财运流年 · 未来十年', strength: '担财之力' },
-  profileLine: '已按你的生辰计算：{birth}',
+  profileLine: '我的生辰 · {birth}',
   profileMissing: '填上生辰，财运会按你的八字来算',
   profileGo: '去填生辰',
   positionsText: '财神在{cai}，喜神在{xi}，福神在{fu}。出门、落座、谈事，朝向财神方位；开心的事往喜神方位去。',

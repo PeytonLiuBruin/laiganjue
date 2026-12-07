@@ -33,3 +33,7 @@
 .m-liuyao .ly-lines { gap: 4px; }
 .m-liuyao .ly-line { position: relative; height: 40px; }
 .m-liuyao .ly-line::before { content: ''; position: absolute; inset: -2px 0; }
+
+/* 第 99 轮：生辰表单的「男 / 女」分段外观 40px（外框 50px 和下拉框同高），::before 上下各扩 2px 到 44，外观不变 */
+:is(.birth-form .bf-row2, .m-bazi .bz-form .bz-row2) .chip { position: relative; }
+:is(.birth-form .bf-row2, .m-bazi .bz-form .bz-row2) .chip::before { content: ''; position: absolute; inset: -2px 0; }

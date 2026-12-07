@@ -103,6 +103,7 @@
 - 八字结果页小节是整卡（第 96 轮，`toon-sections.css` 末节）：「五行分布」「今日与你」各是 --surface-strong 底、2px --line-strong 描边、20px 圆角、`0 4px 0 --edge-color` 厚边的大卡，标题在卡内，正文 --text 圆体，今日关系词 --accent-text 900。
 - 星座、生肖档案是整卡（第 97 轮，`toon-sections.css` 末节）：与八字五行卡同一套，--surface-strong 底、2px --line-strong 描边、20px 圆角、`0 4px 0 --edge-color` 厚边，资料行 --text-2 圆体 700 13px，正文 --text 圆体 600 15px，不再用虚线分隔。
 - 结果卡正文与速览取值（第 98 轮，`toon-receipt.css`）：结果卡断语与姻缘、财运、事业、星座速览卡的取值统一深墨 --text、圆体 600，标签保持 --text-2 圆体 800。速览里的列表项（今日宜、吉时）每项 nowrap，分隔点「 · 」放在 nowrap 外面，换行只落在两项之间。
+- 生辰行与体感提示（第 99 轮，`toon-buttons.css`）：财运、事业的生辰行与姻缘、八字的生辰折叠卡同一套，文案「我的生辰 · …」，卡高 60px、内边距 6px 6px 6px 16px、圆角 18px，「修改」类胶囊 44px 高、圆体 800 14px。舞台下体感提示圆体 700 13px、字距 .02em，图标 22px、间距 6px。
 
 ## 4. 色板（CSS 变量建议）
 
