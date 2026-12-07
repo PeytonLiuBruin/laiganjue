@@ -228,12 +228,18 @@
   --toon-deco: rgba(255, 255, 255, 0.92);
   --toon-deco-size: 15% 5.5%;
   --toon-floor: rgba(106, 123, 214, 0.22);
+  /* 舞台白云三色，与 2D 青云梯 CLOUD_2D 一致 */
+  --toon-cloud-fill: #ffffff;
+  --toon-cloud-shade: #cdd6f6;
+  --toon-cloud-edge: #4b4a8c;
 }
 [data-theme='celadon'] {
   --toon-sky-1: #93dcc8;
   --toon-sky-2: #daf5ec;
   --toon-ground: #f6f0d6;
   --toon-ground-edge: #dccf9c;
+  --toon-cloud-shade: #c6ebdf;
+  --toon-cloud-edge: #2e5f55;
   --toon-floor: rgba(20, 90, 70, 0.2);
 }
 [data-theme='ink'] {
@@ -284,6 +290,33 @@
     radial-gradient(ellipse var(--toon-deco-size) at 27% 13%, var(--toon-deco) 0 96%, transparent 99%),
     radial-gradient(ellipse var(--toon-deco-size) at 78% 24%, var(--toon-deco) 0 96%, transparent 99%),
     radial-gradient(ellipse var(--toon-deco-size) at 84% 22%, var(--toon-deco) 0 96%, transparent 99%),
+    linear-gradient(180deg, transparent 64%, var(--toon-ground-edge) 64% 66.5%, transparent 66.5%);
+}
+/* 浅色皮肤的两朵白云卡通化（第 103 轮）：原来是两只叠在一起的扁白椭圆，边缘发虚、没有描边，和器物的厚描边硬边不是一套。
+   改成和 2D 青云梯 CLOUD_2D 同一种画法：每朵云三团（中间一团高），先铺整朵的深靛描边底让外轮廓连成一体（描边层横向半径大 .9%、纵向大 1.1%，在 iPhone 舞台上约 3px。
+   radial-gradient 的尺寸写 calc 会被 Chromium 判为无效、整条背景丢掉，所以用百分比），
+   再铺淡蓝暗段，最上面是往左上偏、缩到 .84 的纯白亮段，右下露出一道硬边月牙。
+   渐变层越靠前越在上面，所以顺序是：全部亮段 → 全部暗段 → 全部描边 → 地平线。深色皮肤仍是星点，不走这条。 */
+:root:not([data-theme='ink']):not([data-theme='cinnabar']):not([data-theme='nebula']) .stage::before {
+  background:
+    radial-gradient(ellipse 7.56% 5.04% at 16.1% 16.28%, var(--toon-cloud-fill) 0 98%, transparent 100%),
+    radial-gradient(ellipse 7.14% 6.72% at 24.15% 12.04%, var(--toon-cloud-fill) 0 98%, transparent 100%),
+    radial-gradient(ellipse 5.88% 4.62% at 31.3% 16.84%, var(--toon-cloud-fill) 0 98%, transparent 100%),
+    radial-gradient(ellipse 6.3% 4.2% at 74.25% 24.4%, var(--toon-cloud-fill) 0 98%, transparent 100%),
+    radial-gradient(ellipse 6.72% 5.88% at 81.2% 20.16%, var(--toon-cloud-fill) 0 98%, transparent 100%),
+    radial-gradient(ellipse 5.04% 3.78% at 87.9% 24.46%, var(--toon-cloud-fill) 0 98%, transparent 100%),
+    radial-gradient(ellipse 9% 6% at 17% 17%, var(--toon-cloud-shade) 0 98%, transparent 100%),
+    radial-gradient(ellipse 8.5% 8% at 25% 13%, var(--toon-cloud-shade) 0 98%, transparent 100%),
+    radial-gradient(ellipse 7% 5.5% at 32% 17.5%, var(--toon-cloud-shade) 0 98%, transparent 100%),
+    radial-gradient(ellipse 7.5% 5% at 75% 25%, var(--toon-cloud-shade) 0 98%, transparent 100%),
+    radial-gradient(ellipse 8% 7% at 82% 21%, var(--toon-cloud-shade) 0 98%, transparent 100%),
+    radial-gradient(ellipse 6% 4.5% at 88.5% 25%, var(--toon-cloud-shade) 0 98%, transparent 100%),
+    radial-gradient(ellipse 9.9% 7.1% at 17% 17%, var(--toon-cloud-edge) 0 98%, transparent 100%),
+    radial-gradient(ellipse 9.4% 9.1% at 25% 13%, var(--toon-cloud-edge) 0 98%, transparent 100%),
+    radial-gradient(ellipse 7.9% 6.6% at 32% 17.5%, var(--toon-cloud-edge) 0 98%, transparent 100%),
+    radial-gradient(ellipse 8.4% 6.1% at 75% 25%, var(--toon-cloud-edge) 0 98%, transparent 100%),
+    radial-gradient(ellipse 8.9% 8.1% at 82% 21%, var(--toon-cloud-edge) 0 98%, transparent 100%),
+    radial-gradient(ellipse 6.9% 5.6% at 88.5% 25%, var(--toon-cloud-edge) 0 98%, transparent 100%),
     linear-gradient(180deg, transparent 64%, var(--toon-ground-edge) 64% 66.5%, transparent 66.5%);
 }
 .stage,
