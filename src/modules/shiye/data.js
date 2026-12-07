@@ -111,7 +111,7 @@ export const UI = {
     { value: 'chart', label: '事业格局' },
   ],
   badge: { today: '官印', chart: '格局' },
-  stageHint: { today: '摇一摇，求一支事业签', chart: '填好生辰，看你的事业格局' },
+  stageHint: { today: '摇一摇，求一支事业签', chart: '摇一摇，看你的事业格局' },
   busyHint: { today: '印章在落，时运在转', chart: '正在排格局' },
   doneHint: { today: '明日再来，签随日新', chart: '换个时辰或性别，可重新看' },
   primary: { today: '摇一摇 · 求签', chart: '看格局' },

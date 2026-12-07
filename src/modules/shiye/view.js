@@ -4,7 +4,7 @@ import { todayCareer, drawSign, careerChart, shareToday, shareChart, formatDate,
 import { UI, YEAR_NOTES } from './data.js';
 import { createRitual } from '../../ui/ritual.js';
 import { createModelSlot } from '../../ui/model-slot.js';
-import { createBirthForm, describeBirth } from '../../ui/birth-form.js';
+import { createBirthForm, createBirthFold, describeBirth } from '../../ui/birth-form.js';
 
 export function mount(container, ctx) {
   const { kit, haptic, sound, storage, profile } = ctx;
@@ -25,13 +25,20 @@ export function mount(container, ctx) {
     const p = profile.get();
     profileLine.append(
       h('span', null, p ? UI.profileLine.replace('{birth}', describeBirth(p)) : UI.profileMissing),
-      button(p ? '修改' : UI.profileGo, { variant: 'ghost', size: 'small', onClick: () => { if (busy) return; tabBar.set('chart'); tab = 'chart'; storage.set('tab', tab); showTab(); } }),
+      button(p ? '修改' : UI.profileGo, { variant: 'ghost', size: 'small', onClick: () => { if (busy) return; tabBar.set('chart'); tab = 'chart'; storage.set('tab', tab); showTab(); formFold.setOpen(true); } }),
     );
   }
 
   /* ---------- 格局：生辰表单 ---------- */
-  const form = createBirthForm(ctx, { value: profile.get() || { y: 1995, m: 6, d: 18, hour: -1, gender: 'male' }, title: UI.formTitle, onChange: (v) => { profile.set('self', v); renderProfileLine(); invalidate(); } });
-  const formWrap = h('div', { class: 'sy-form', hidden: true }, form.el);
+  const form = createBirthForm(ctx, { value: profile.get() || { y: 1995, m: 6, d: 18, hour: -1, gender: 'male' }, title: UI.formTitle, onChange: (v) => { profile.set('self', v); renderProfileLine(); formFold.update(); invalidate(); } });
+  // 存过生辰时折叠成一行「我的生辰 · … 修改」，和今日页、姻缘、八字同一张卡，点开再改（第 100 轮）
+  const formFold = createBirthFold({
+    cls: 'sy-fold',
+    summary: () => (profile.has() ? UI.profileLine.replace('{birth}', describeBirth(form.value)) : `填上生辰更准 · 现按 ${describeBirth(form.value)}`),
+    content: form.el,
+    open: !profile.has(),
+  });
+  const formWrap = h('div', { class: 'sy-form', hidden: true }, formFold.el);
 
   /* ---------- 舞台：官印 / 格局（实物占位，等待外部模型） ---------- */
   const st = stage({ cls: 'sy-stage', badge: UI.badge[tab] });
@@ -223,6 +230,8 @@ export function mount(container, ctx) {
       return;
     }
     profile.set('self', form.value);
+    formFold.update();
+    formFold.setOpen(false);
     renderProfileLine();
     ladder.set({ active: false, revealed: true, text: career.type.name });
     sound.play('gong');

@@ -121,7 +121,7 @@ export const UI = {
     { value: 'pair', label: '合婚' },
   ],
   badge: { self: '同心结', pair: '牵红线' },
-  stageHint: { self: '填好生辰，看看你的正缘', pair: '两人生辰，牵一根红线' },
+  stageHint: { self: '摇一摇，系紧同心结', pair: '两人生辰，牵一根红线' },
   busyHint: { self: '结在收紧，心事在明', pair: '红线正牵，缘分在算' },
   doneHint: { self: '换个时辰或性别，可重新看', pair: '换一位，再牵一次' },
   primary: { self: '看正缘', pair: '牵红线' },

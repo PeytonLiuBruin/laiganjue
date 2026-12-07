@@ -105,7 +105,7 @@ export const UI = {
     { value: 'chart', label: '我的财库' },
   ],
   badge: { today: '摇钱树', chart: '财库' },
-  stageHint: { today: '摇一摇，掉一支财运签', chart: '填好生辰，看你的财路' },
+  stageHint: { today: '摇一摇，掉一支财运签', chart: '摇一摇，打开你的财库' },
   busyHint: { today: '叶子在响，金光在聚', chart: '正在清点财库' },
   doneHint: { today: '明日再来，签随日新', chart: '换个时辰或性别，可重新看' },
   primary: { today: '摇一摇 · 求财', chart: '看财库' },

@@ -89,3 +89,8 @@
   font-family: var(--font-round, var(--font-sans));
   font-weight: 600;
 }
+
+/* 第 100 轮：财库、事业格局速览卡的标签列放宽到六个字。
+   「下一个财年」「下一个机遇年」比 5.5em 的标签列宽，取值被挤到右边，和上面几行对不齐、几乎贴着标签。
+   标签列按 13px 圆体六个字留 6.3em，四行取值从同一条竖线开始。 */
+:is(.m-caiyun .cy-qlabel, .m-shiye .sy-qlabel) { min-width: 6.3em; }
