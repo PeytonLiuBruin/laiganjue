@@ -1,7 +1,28 @@
-// 摇钱树：水中石上一只釉红花盆描金「福」，盘曲的树干撑起几百片叶子组成的树冠，红绳挂满方孔铜钱。
+// 摇钱树：水中石上一只釉红花盆描金「福」，盘曲的树干撑起几团描边卡通叶团组成的树冠，红绳挂满方孔铜钱。
 // 摇动时整棵树弹性摆动、叶子落下、铜钱一枚枚蹦进盆里；揭晓后铜钱泛出淡淡金光（指定发光），金尘升起。
 import { THREE, MAT, plinth, textTexture, spring, damp, clamp, ease } from './common.js';
-import { taperedTube, leafGeometry, coinGeometry, woodTexture, canvasTexture, FONT, rng } from '../organic.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { taperedTube, coinGeometry, woodTexture, canvasTexture, FONT } from '../organic.js';
+
+// 卡通树冠参数（visual-direction.md 第 3 节）：每簇一只主球（半径 = 叶簇半径 × core）
+// 加几只鼓包（× bump，朝 bumps 里的方向推出 × push），光滑球面让三段明暗是大块干净色面，不出碎纹
+export const CANOPY = {
+  core: .78, bump: .5, push: .52, segments: [24, 16], color: '#4caa3c',
+  bumps: [[-.7, .55, .2], [.7, .5, .15], [0, .2, 1], [0, .95, -.1]],
+};
+
+/** 卡通叶团几何：每个叶簇 [x, y, z, r] 生成一只主球和几只鼓包，合成一份几何。 */
+export function canopyGeometry(clusters, opt = CANOPY) {
+  const parts = [], d = new THREE.Vector3();
+  for (const [x, y, z, r] of clusters) {
+    const core = new THREE.SphereGeometry(r * opt.core, ...opt.segments); core.translate(x, y, z); parts.push(core);
+    for (const b of opt.bumps) {
+      d.set(...b).normalize().multiplyScalar(r * opt.push);
+      const g = new THREE.SphereGeometry(r * opt.bump, ...opt.segments); g.translate(x + d.x, y + d.y, z + d.z); parts.push(g);
+    }
+  }
+  return mergeGeometries(parts);
+}
 
 function coinFace() {
   return canvasTexture(256, 256, (c, w) => {
@@ -39,24 +60,12 @@ export default {
     [[[0, .72, 0], [-.2, .92, .03], [-.36, 1.12, -.06]], [[0, .8, 0], [.2, .98, .02], [.34, 1.14, -.04]], [[.02, 1.1, 0], [.03, 1.28, -.08], [0, 1.4, -.1]], [[0, .9, 0], [-.05, 1.0, .12], [-.14, 1.12, .2]]].forEach((pts, i) => {
       tree.add(new THREE.Mesh(taperedTube(pts, (t) => .045 - t * .025, { radial: 8, segments: 16, bark: .15, seed: 50 + i }), barkMat));
     });
-    // 树冠：几团叶簇，每片叶子朝外、带随机翻转与色差
+    // 树冠：卡通叶团。每簇一团起伏的胖球（和青云梯的云同一种几何），单面实体材质，
+    // 卡通着色给三段明暗和硬高光，toonifyScene 自动加深绿外壳描边，和 2D 树冠两段明暗一致。
     const clusters = [[-.44, 1.08, -.12, .36], [.42, 1.1, -.1, .36], [0, 1.4, -.14, .4], [-.24, .92, .1, .3], [.26, .94, .12, .3], [0, 1.14, .16, .34]];
-    const LEAVES = 560, r = rng(77);
-    const leafMesh = new THREE.InstancedMesh(leafGeometry({ length: .15, width: .065, fold: .4, bend: .3 }), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .55, metalness: 0 }), LEAVES);
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), n = new THREE.Vector3(), p = new THREE.Vector3(), s = new THREE.Vector3();
-    const greens = ['#4f9a3c', '#5fae45', '#3f8a3a', '#78bf4f', '#6aa83f', '#97c95a'].map((c) => new THREE.Color(c));
-    for (let i = 0; i < LEAVES; i++) {
-      const [cx, cy, cz, cr] = clusters[i % clusters.length];
-      n.set(r() * 2 - 1, r() * 1.6 - .5, r() * 2 - 1).normalize();
-      p.set(cx, cy, cz).addScaledVector(n, cr * (.55 + r() * .5));
-      q.setFromUnitVectors(up, n.clone().add(new THREE.Vector3((r() - .5) * .8, .3, (r() - .5) * .8)).normalize());
-      q.multiply(new THREE.Quaternion().setFromAxisAngle(up, r() * Math.PI * 2));
-      s.setScalar(.75 + r() * .55);
-      m.compose(p, q, s); leafMesh.setMatrixAt(i, m);
-      const c = greens[Math.floor(r() * greens.length)].clone(); c.offsetHSL(0, 0, (n.y + .2) * .06 + (n.z > 0 ? .03 : -.04));
-      leafMesh.setColorAt(i, c);
-    }
-    tree.add(leafMesh);
+    const canopy = new THREE.Mesh(canopyGeometry(clusters), new THREE.MeshStandardMaterial({ color: CANOPY.color, roughness: .7, metalness: 0 }));
+    canopy.userData.canopy = true;
+    tree.add(canopy);
     api.shadows(tree, true, true);
 
     // 铜钱：正反面有钱文，侧边是金

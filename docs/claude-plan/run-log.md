@@ -2941,3 +2941,31 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 104 轮 · 2026-12-07 20:54 UTC 起（PST 12:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 e12e813（第 103 轮从 worktree 推送），主目录 HEAD 仍停在 3c52073、落后 29 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载开头约 3，第一次拍 WebGL 时被别的进程顶到 77，之后回落到 4 到 12，没有跑模拟器。沿用 worktree `/Users/simpenguin/lgj-wt72`（切到 e12e813）。
+
+完成的待办（2 项）：
+- ✅ P2「WebGL 摇钱树树冠是写实碎叶」：放大看第 103 轮的 WebGL 截图，树冠是 560 片写实双面小叶，叶片太多所以没有描边，和石台、花盆的卡通描边不是一套。`scenes/tree.js` 去掉叶片，新增 `canopyGeometry` 与 `CANOPY`：每簇一只光滑主球加四只鼓包，单面实体绿，交给已有的 toonifyScene 出三段明暗和深绿描边。先试了两版起伏噪声云团，明暗碎成多边形色块，改用光滑球叠后是干净的大色块，鼓包之间有描边线，像 Clash Royale 的灌木团。铜钱照旧挂在前面，没有被叶团吞掉。
+- ✅ 新 P1「风水罗盘页 393 宽下『记录此方位』被挤出首屏」：按计划 `--no-webgl` 复查八字第二页与风水页时发现。左右转按钮挪到度数两侧同一行，省出约 58px，两种尺寸主按钮都在首屏内。八字第二页出结果前后没发现问题。
+- 新测试 `tests/toon-canopy-3d.test.mjs` 3 项、`tests/fengshui-degrow.test.mjs` 2 项。visual-direction.md 第 3 节加一行，TODO 勾掉两项并新增 P2「WebGL 舞台的芦苇和飘落小叶仍是写实细条」。
+
+改动文件：`src/ui/stage/scenes/tree.js`，`src/modules/fengshui/view.js`，`src/modules/fengshui/style.css`，两个新测试，`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 689 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 10 张：WebGL 财运摇钱树（webgl- 前缀），`--no-webgl` 风水罗盘出结果前后、八字第二页出结果前后。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：树冠变成几团圆胖绿叶团配深绿描边，和花盆、石台风格一致，铜钱清楚。风水页度数两侧是两只描边胶囊按钮，「记录此方位」整只露在首屏。仓库里上一轮 8 张截图已用 git rm 换成本轮 10 张。
+- 没有单独测摇钱树进页耗时，几何从 560 片实例化叶片改成 30 只球，量级相近。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- WebGL 舞台两侧芦苇和飘落小叶仍是写实细条，已进 TODO。
+
+下一轮计划：做「WebGL 舞台的芦苇和飘落小叶」那一项（Mac 负载低时拍 WebGL），之后 `--no-webgl` 复查本命卦、飞星两个风水标签页。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

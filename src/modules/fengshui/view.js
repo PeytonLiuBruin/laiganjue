@@ -37,10 +37,11 @@ export function mount(container, ctx) {
   const readDir = h('div', { class: 'fs-dir' }, '');
   const readStar = h('div', { class: 'fs-star' });
   const fillBtn = button(UI.noProfile, { variant: 'ghost', size: 'small', cls: 'fs-fill', onClick: () => switchTab('gua') });
-  const readout = h('div', { class: 'fs-readout' }, readDeg, readDir, readStar);
   const leftBtn = button(UI.turnLeft, { variant: 'ghost', size: 'small', onClick: () => manualTurn(-15) });
   const rightBtn = button(UI.turnRight, { variant: 'ghost', size: 'small', onClick: () => manualTurn(15) });
-  const compassPane = h('div', { class: 'fs-pane' }, readout, h('div', { class: 'fs-turn' }, leftBtn, rightBtn));
+  // 左右转按钮夹在度数两侧同一行（第 104 轮）：原来单独占一行，393 宽下「记录此方位」被挤到首屏外
+  const readout = h('div', { class: 'fs-readout' }, h('div', { class: 'fs-turn fs-degrow' }, leftBtn, readDeg, rightBtn), readDir, readStar);
+  const compassPane = h('div', { class: 'fs-pane' }, readout);
 
   let lastMtn = null;
   let lastStarKey = null;

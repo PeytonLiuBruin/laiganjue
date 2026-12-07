@@ -17,6 +17,10 @@
 .m-fengshui .fs-turn { display: flex; justify-content: center; gap: 12px; }
 .m-fengshui .fs-turn .btn { min-height: 44px; min-width: 128px; padding-inline: 16px; color: var(--text-2); border-color: var(--line); }
 .m-fengshui .fs-turn .btn:active { color: var(--accent-text); }
+/* 度数与左右转同一行：按钮按内容宽，度数留够 359° 的宽度不跳动 */
+.m-fengshui .fs-turn.fs-degrow { align-items: center; gap: 10px; }
+.m-fengshui .fs-turn.fs-degrow .btn { min-width: 0; flex: 0 1 auto; padding-inline: 12px; white-space: nowrap; }
+.m-fengshui .fs-turn.fs-degrow .fs-deg { min-width: 2.3em; }
 
 .m-fengshui .fs-note { font-size: 12px; line-height: 1.7; color: var(--text-3); }
 .m-fengshui .fs-grid-note { font-size: 11px; letter-spacing: 0.1em; color: var(--text-3); text-align: center; margin-bottom: -6px; }
@@ -54,6 +58,7 @@
   .m-fengshui .fs-cell { min-height: 74px; }
   .m-fengshui .fs-cell b { font-size: 15px; }
   .m-fengshui .fs-turn .btn { min-width: 0; flex: 1; }
+  .m-fengshui .fs-turn.fs-degrow .btn { padding-inline: 8px; font-size: 13px; }
 }
 /* 矮屏手机：舞台收到 290px，罗盘、读数与主按钮仍能同屏（refinement 的 360px 只按 844px 高度考虑） */
 @media (max-height: 720px) {
