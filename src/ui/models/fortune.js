@@ -202,6 +202,23 @@ export function drawSeal(p, s, time) {
   sparkles(p, [0, -64, 0], 96, mix, time, 6);
 }
 
+// 第 101 轮：青云梯顶上的云原来是一团各自描边的渐变球，灰白珠光像塑料珠子。
+// 改成卡通云：整团先铺一层深靛描边底（外轮廓连成一体），每朵再铺淡蓝暗段、叠往左上偏的纯白亮段，
+// 交界是硬边月牙，不用渐变也不加高光点。
+export const CLOUD_2D = { fill: '#ffffff', shade: '#cdd6f6', edge: '#4b4a8c', lift: [-.1, -.12], litScale: .84 };
+function cloudCluster(p, center, puffs, drift) {
+  const { c } = p, w = Math.max(2, p.ow);
+  const pts = puffs.map(([x, y, z, r]) => { const q = p.project(add(center, [x + drift, y, z])); return [q[0], q[1], Math.max(1, r * q[3])]; });
+  const disc = (x, y, r, color) => { c.fillStyle = color; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
+  c.save();
+  for (const [x, y, r] of pts) disc(x, y, r + w, CLOUD_2D.edge);
+  for (const [x, y, r] of pts) {
+    disc(x, y, r, CLOUD_2D.shade);
+    disc(x + r * CLOUD_2D.lift[0], y + r * CLOUD_2D.lift[1], r * CLOUD_2D.litScale, CLOUD_2D.fill);
+  }
+  c.restore();
+}
+
 /* 青云梯：粗木梯麻绳扎结，伸进蓬松白云。排盘时横档逐级变金并弹一下，顶端亮起金星。 */
 export function drawLadder(p, s, time) {
   const t = settle(s, time, 1.8), mix = s.revealMix || 0, rungs = 7;
@@ -211,9 +228,8 @@ export function drawLadder(p, s, time) {
   const at = (u, side) => rotate(add(along(u), [side * 30, 0, 0]), q);
   p.shadow([0, -122, 0], 90, .15);
   const cloudAt = rotate(top, q), drift = Math.sin(time * .8) * 4;
-  const cloud = (x, y, z, r) => p.blob(add(cloudAt, [x + drift, y, z]), r, C.cloud, { edge: '#a3a0d2', shade: .84, shine: false });
   if (mix > .02) p.glow(add(cloudAt, [0, 20, 0]), 120, '#ffd27a', mix * .4);
-  for (const [x, y, z, r] of [[-46, 14, -16, 22], [-20, 30, -10, 28], [16, 32, -12, 30], [48, 16, -18, 22]]) cloud(x, y, z, r);
+  cloudCluster(p, cloudAt, [[-46, 14, -16, 22], [-20, 30, -10, 28], [16, 32, -12, 30], [48, 16, -18, 22]], drift);
   p.line([at(0, -1), at(1.03, -1)], C.woodDeep, 10);
   p.line([at(0, 1), at(1.03, 1)], C.woodDeep, 10);
   for (let i = 0; i < rungs; i++) {
@@ -224,7 +240,7 @@ export function drawLadder(p, s, time) {
     for (const e of [l, r]) p.line([add(e, [-4, 4, 6]), add(e, [4, -4, 6])], C.rope, 2.2, 1, { outlined: false });
     if (lit > 0 && lit < 1) p.sparkle(add(rotate(along(u), q), [0, 10 + hop, 24]), 11);
   }
-  for (const [x, y, z, r] of [[-30, 2, 14, 20], [2, 6, 22, 26], [34, 2, 12, 20]]) cloud(x, y, z, r);
+  cloudCluster(p, cloudAt, [[-30, 2, 14, 20], [2, 6, 22, 26], [34, 2, 12, 20]], drift);
   if (mix > .02) {
     p.sparkle(add(cloudAt, [2, 64, 36]), 22 * backOut(mix), '#ffd45c', 1);
     p.text('青云', add(cloudAt, [2, 8, 50]), { size: 22 * backOut(mix), color: C.gold, weight: 800 });

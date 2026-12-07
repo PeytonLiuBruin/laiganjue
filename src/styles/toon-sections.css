@@ -302,3 +302,14 @@
   color: var(--text);
   font: 600 15px/1.8 var(--font-round, var(--font-sans));
 }
+
+/* —— 生辰折叠卡里的表单标题（第 101 轮）：财库、事业格局、姻缘正缘的折叠卡顶上已经写着「我的生辰 · …」，
+   展开后表单里又是一行 .12em 字距的灰色「我 的 生 辰」，重复又显旧，去掉。
+   合婚两张表单的「甲方 · 你」「乙方 · 对方」要靠它区分，改圆体粗字深墨，和字段小标签同一套 —— */
+.birth-fold-body > .birth-form > .birth-form-title,
+.yy-forms:not(.yy-pair) > .birth-form > .birth-form-title { display: none; }
+.birth-form-title.birth-form-title {
+  font: 800 15px/1.4 var(--font-round, var(--font-sans));
+  letter-spacing: .02em;
+  color: var(--text);
+}
