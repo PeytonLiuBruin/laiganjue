@@ -308,16 +308,16 @@ export function mount(container, ctx) {
     openSheet('方位详解', card, compassShareText({ heading: hd, mountain: mtn, direction: dir, gua: g, star }), UI.back.compass);
   }
 
-  // 方位清单：方位 | 星 · 吉凶 / 一句用法
+  // 方位清单：方位 | 星名 + 吉凶小胶囊 / 一句用法（第 107 轮：每个方位一张描边小卡，吉凶胶囊同九宫格）
   function dirList(intro, rows) {
-    return h('div', { class: 'fs-dirlist' }, intro ? h('p', null, intro) : null, rows.map((r) => h('div', { class: 'fs-dir-row', dataset: { tone: r.tone } }, h('b', null, r.name), h('span', null, r.head), h('small', null, r.body))));
+    return h('div', { class: 'fs-dirlist' }, intro ? h('p', null, intro) : null, rows.map((r) => h('div', { class: 'fs-dir-row', dataset: { tone: r.tone } }, h('b', null, r.name), h('span', null, h('em', null, r.star), h('i', null, r.label)), h('small', null, r.body))));
   }
 
   function openGuaSheet() {
     const info = guaInfo(gua);
     const group = GROUP_TEXT[info.group];
     const { lucky, unlucky } = splitByTone(houseMap(gua));
-    const row = (r) => ({ name: r.name, tone: r.tone, head: `${r.star} · ${r.label}`, body: r.use });
+    const row = (r) => ({ name: r.name, tone: r.tone, star: r.star, label: r.label, body: r.use });
     const sections = [
       { label: '命卦', text: `${gua}命（${info.symbol}），${group.name}。${info.trait}` },
       { label: '吉方', node: dirList(group.text, lucky.map(row)), stack: true },
@@ -332,7 +332,7 @@ export function mount(container, ctx) {
   function openStarsSheet() {
     const data = annualStars(starYear);
     const { lucky, unlucky } = splitByTone(data.palaces);
-    const row = (p) => ({ name: p.name, tone: p.tone, head: `${p.starName} · ${TONE_LABEL[p.tone]}`, body: p.advice });
+    const row = (p) => ({ name: p.name, tone: p.tone, star: p.starName, label: TONE_LABEL[p.tone], body: p.advice });
     const sections = [
       { label: '中宫', text: `${data.centerInfo.name}入中。${data.centerInfo.meaning}` },
       { label: '吉方', node: dirList(UI.luckyIntro9, lucky.map(row)), stack: true },

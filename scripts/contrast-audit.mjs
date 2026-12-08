@@ -1,6 +1,6 @@
 // 文字对比度审计：WCAG 2.1 AA 要求正文对比度 ≥ 4.5，大字（≥ 24px，或 ≥ 18.66px 且粗体）≥ 3。
 // 关掉 WebGL（玩法页退回 2D 器物），在 393×852 视口逐页逐皮肤列出不达标的可见文字。
-// 用法：node scripts/contrast-audit.mjs [--routes home,m/qian] [--themes paper,ink] [--json out.json]
+// 用法：node scripts/contrast-audit.mjs [--routes home,m/qian,m/fengshui@tab1,m/caiyun@tab1-read] [--themes paper,ink] [--json out.json]
 // 背景按祖先的 background-color 逐层合成，遇到渐变时取每个色标里最差的一个。
 // 祖先的 opacity 会乘到文字颜色上。不可用的按钮按 WCAG 豁免。四周一圈实心 text-shadow 描边时，文字对描边的对比度也算数。
 // 浮在 3D 舞台上的字（背景一路透明到画布）单独标出，不计入合计。
@@ -37,12 +37,23 @@ for (const theme of themes) {
   }, theme);
   const page = await context.newPage();
   for (const r of routes) {
-    const [route, action] = r.split('@');
+    let [route, action] = r.split('@');
     await page.goto(base + (route === 'home' ? '#/' : '#/' + route));
     await page.waitForTimeout(1500);
     if (STAGE && route !== 'home') await page.waitForSelector('.model-slot[data-ready="1"]', { timeout: 60_000 }).then(() => page.waitForTimeout(2500)).catch(() => {});
     for (let i = 0; i < 2; i++) { await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(300); }
     await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+    // m/fengshui@tab1：先切到第 2 个标签页再审计，m/caiyun@tab1-read 切完再执行后面的动作，写法同 iphone-shots.mjs（第 107 轮）
+    const tabMatch = /^tab(\d)(?:-(.+))?$/.exec(action || '');
+    if (tabMatch) {
+      const tab = page.locator('.view-module .tabs .tab').nth(Number(tabMatch[1]));
+      if (!(await tab.count())) console.log(`  [跳过] ${theme} ${r}：页面没有第 ${Number(tabMatch[1]) + 1} 个标签`);
+      await tab.click().catch(() => {});
+      await page.waitForTimeout(1500);
+      const on = await page.locator('.view-module .tabs .tab[aria-selected="true"], .view-module .tabs .tab.active, .view-module .tabs .tab.on').first().textContent().catch(() => '');
+      if (theme === themes[0]) console.log(`  [标签] ${r} 当前「${(on || '').trim()}」`);
+      action = tabMatch[2];
+    }
     if (action === 'settings') { await page.click('.app-header [aria-label="设置"]').catch(() => {}); await page.waitForTimeout(700); }
     if (action === 'paywall') { await page.evaluate(() => { window.__lgj?.openPaywall?.({ reason: '审计' }); }); await page.waitForTimeout(700); }
     // 取到价格后的付费卡（年度格多一行折合每月、徽标写省多少），假商店同 iphone-shots.mjs 的 @paywall-priced（第 61 轮）

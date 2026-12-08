@@ -89,13 +89,15 @@ for (const vp of VIEWPORTS) {
     if (action === 'read' || action === 'read2' || action === 'readfull') {
       // 多步玩法（灵签要先摇再取签）：一直点主按钮，直到结果条出现「展开解读」
       // 六爻要掷六次，卦成后主按钮本身变成「展开解读」
+      // 风水本命卦、飞星这类标签页的主按钮直接打开详解抽屉、不出结果条：抽屉一打开就停，
+      // 否则抽屉挡住主按钮，每次点击都要等满 30 秒超时，8 次下来像卡住（第 107 轮）。这两页想看详解请用 @tabN-sheet
       const primary = page.locator('.view-module [data-action="primary"]').first();
-      for (let i = 0; i < 8 && !(await page.locator('.ritual-receipt [data-read]').count()) && !/解读/.test(await primary.textContent().catch(() => '')); i++) {
-        await primary.click().catch(() => {});
+      for (let i = 0; i < 8 && !(await page.locator('.ritual-receipt [data-read]').count()) && !(await page.locator('.sheet.open').count()) && !/解读/.test(await primary.textContent().catch(() => '')); i++) {
+        await primary.click({ timeout: 3_000 }).catch(() => {});
         await page.waitForSelector('.ritual-receipt [data-read]', { timeout: route === 'm/liuyao' ? 2_500 : 8_000 }).catch(() => {});
       }
       await page.waitForTimeout(1200);
-      await page.locator('.ritual-receipt').scrollIntoViewIfNeeded().catch(() => {});
+      await page.locator('.ritual-receipt').scrollIntoViewIfNeeded({ timeout: 3_000 }).catch(() => {});
       await page.waitForTimeout(500);
       // read2：出结果后再往下滚大半屏，看排在结果条下面的小节（八字「五行分布」「今日与你」等）
       if (action === 'read2') { await page.evaluate(() => window.scrollBy({ top: innerHeight * 0.7, behavior: 'instant' })); await page.waitForTimeout(500); }

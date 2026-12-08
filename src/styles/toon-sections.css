@@ -197,9 +197,39 @@
 .m-fengshui .fs-cell[data-tone='warn'] i { background: var(--bg-2); }
 .m-fengshui .fs-cell[data-tone='bad'] i { background: #2b2640; border-color: var(--line-strong); color: #fff; }
 .m-fengshui .fs-cell[data-tone='center'] i, .m-fengshui .fs-cell.center i { border-style: dashed; background: transparent; }
-.m-fengshui .fs-dir-row { border-top: 2px dashed var(--line); }
-.m-fengshui .fs-dir-row b { font: 800 15px/1.4 var(--font-round, var(--font-sans)); letter-spacing: .02em; }
-.m-fengshui .fs-dir-row span { font-weight: 700; }
+/* 八方、飞星详解抽屉的方位清单（第 107 轮）：原来是虚线分隔的裸字，星名与「大吉」「凶」连成一串红字或浅灰字，
+   用法是浅灰细字，夹在命卦描边卡下面像网页正文。改为每个方位一张描边厚边小卡：方位圆体 900，
+   星名吉方红字、凶方深墨字，吉凶等级是和九宫格同一套的小胶囊，用法深墨正文 */
+.m-fengshui .fs-dirlist > p { color: var(--text); font-weight: 500; line-height: 1.75; }
+.m-fengshui .fs-dirlist { gap: 10px; }
+.m-fengshui .fs-dir-row {
+  grid-template-columns: 3em minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: center;
+  padding: 10px 12px 12px;
+  border: 2px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+}
+.m-fengshui .fs-dir-row[data-tone='great'] {
+  border-color: color-mix(in srgb, var(--accent) 70%, #000);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 55%, #000);
+}
+.m-fengshui .fs-dir-row b { font: 900 16px/1.3 var(--font-round, var(--font-sans)); letter-spacing: .02em; color: var(--text); }
+.m-fengshui .fs-dir-row span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.m-fengshui .fs-dir-row em { font: 900 16px/1.3 var(--font-round, var(--font-sans)); font-style: normal; letter-spacing: .02em; color: var(--accent-text); }
+.m-fengshui .fs-dir-row:is([data-tone='warn'], [data-tone='bad']) em { color: var(--text); }
+.m-fengshui .fs-dir-row i {
+  display: inline-block; padding: 1px 9px; border-radius: 999px;
+  border: 1.5px solid var(--line-strong); background: var(--surface);
+  font: 800 11px/1.5 var(--font-round, var(--font-sans)); font-style: normal; letter-spacing: .04em; color: var(--text-2);
+}
+.m-fengshui .fs-dir-row[data-tone='great'] i { background: #ffc93c; border-color: #3a2a12; color: #3a2a12; }
+.m-fengshui .fs-dir-row[data-tone='good'] i { border-color: color-mix(in srgb, var(--accent) 70%, #000); color: var(--accent-text); }
+.m-fengshui .fs-dir-row[data-tone='warn'] i { background: var(--bg-2); }
+.m-fengshui .fs-dir-row[data-tone='bad'] i { background: #2b2640; border-color: var(--line-strong); color: #fff; }
+.m-fengshui .fs-dir-row small { font: 500 14px/1.7 var(--font-sans); color: var(--text); text-wrap: pretty; }
 @media (max-width: 380px) {
   .m-fengshui .fs-deg { font-size: 40px; }
   .m-fengshui .fs-cell b { font-size: 15px; }

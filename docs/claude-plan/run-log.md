@@ -3026,3 +3026,31 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 107 轮 · 2026-12-08 05:54 UTC 起（PST 12-07 21:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 f04918f（第 106 轮从 worktree 推送），主目录 HEAD 仍停在 3c52073、落后 33 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载开始时 3.5，收尾时一度到 18，没有跑模拟器，也没有拍 WebGL。沿用 worktree `/Users/simpenguin/lgj-wt72`（就在 f04918f）。
+
+完成的待办（3 项）：
+- ✅ P2「contrast-audit 不支持 @tabN」：`scripts/contrast-audit.mjs` 支持 `@tabN` 与 `@tabN-动作`，写法同 iphone-shots。切换后打印当前标签名，确认真的切到了本命卦、飞星、我的财库、事业格局，找不到标签时提示跳过。审计结果：风水本命卦、飞星，财运财库，事业青云梯，五套皮肤 0 处不达标，`@tab1-read` 三页与两张详解抽屉也是 0 处。
+- ✅ P2「iphone-shots 的 @readfull 在风水本命卦页卡住」：原因是这两个标签页的主按钮直接打开详解抽屉、不出结果条，抽屉挡住主按钮后每次点击都等满 30 秒默认超时，8 次约 4 到 5 分钟。`@read` 系列现在抽屉一打开就停，点击和滚动加 3 秒超时，三张图连构建共 98 秒。
+- ✅ P2（本轮新发现）「风水详解抽屉方位清单是虚线分隔的裸字」：拍上一项的图时看到八方详解里吉方、凶方清单是虚线分隔，星名和「大吉」「凶」连成一串，凶方浅灰，用法浅灰细字。改成每个方位一张描边厚边小卡，大吉卡主色描边，星名吉方红字、凶方深墨字，吉凶等级是和九宫格同一套的小胶囊，用法深墨正文。第一版 393 宽下「发。」单字落行，加 `text-wrap: pretty` 后再拍一次，变成「沙发。」。
+- 新测试 `tests/fengshui-dir-cards.test.mjs` 5 项。visual-direction.md 第 3 节加「抽屉里的方位清单」一行，TODO 勾掉三项，新增一项 P2（其他玩法抽屉里的虚线裸字列表）。
+
+改动文件：`scripts/contrast-audit.mjs`，`scripts/iphone-shots.mjs`，`src/modules/fengshui/view.js`，`src/styles/toon-sections.css`，`tests/fengshui-dir-cards.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 702 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 10 张（`--no-webgl`）：宣纸八方详解首屏与下半屏、飞星详解下半屏，玄墨八方、飞星详解下半屏。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：方位卡片排列整齐，金色大吉胶囊和深墨凶胶囊两种皮肤下都清楚，凶方星名深墨不再像吉方，底部按钮没有压住内容。上一轮的 10 张图已用 git rm 换掉（先 rm 文件，再 mkdir 后复制）。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 荷叶描边仍要拍 WebGL，本轮收尾时 Mac 负载升到 18，没做。
+
+下一轮计划：做新加的「其他玩法抽屉里的虚线裸字列表」，逐个核对 `dashed`。Mac 负载低于 5 时放大看 WebGL 荷叶。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
