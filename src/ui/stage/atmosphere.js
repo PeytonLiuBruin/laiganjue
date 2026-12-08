@@ -1,7 +1,7 @@
 // 氛围：随皮肤变化的天空与雾、风场、随风飘的粒子（花瓣 / 落叶 / 金尘 / 微尘）、
 // 岸边芦苇、浮萍荷叶、远山，以及只挂在指定材质上的柔光晕。
 import * as THREE from 'three';
-import { rng, noise, petalGeometry, leafGeometry, softDot, toonMountain, TOON_MOUNTAIN } from './organic.js';
+import { rng, noise, petalGeometry, softDot, toonMountain, TOON_MOUNTAIN } from './organic.js';
 
 /** 每套皮肤的天空、雾、水色与光照强度。 */
 export const ATMOSPHERES = {
@@ -84,11 +84,14 @@ export function createParticles(kind, { count = 40, box = [6, 3.6, 4], center = 
   const solid = kind === 'petals' || kind === 'leaves';
   let object, update;
   if (solid) {
-    const geo = kind === 'petals' ? petalGeometry({ length: .065, width: .05 }) : leafGeometry({ length: .1, width: .045, bend: .4 });
-    const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .55, metalness: 0 });
+    // 落叶：圆胖小叶（压扁的椭球）配深绿描边，和卡通树冠、厚描边石台一套；花瓣照旧
+    const leaf = kind === 'leaves';
+    const geo = leaf ? chubbyLeafGeometry() : petalGeometry({ length: .065, width: .05 });
+    const mat = new THREE.MeshStandardMaterial({ side: leaf ? THREE.FrontSide : THREE.DoubleSide, roughness: .55, metalness: 0 });
     object = new THREE.InstancedMesh(geo, mat, count);
     object.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    const palette = (colors || (kind === 'petals' ? ['#ffc4cf', '#ff9fb2', '#fff0f2', '#ffb3c1'] : ['#7fb04a', '#b9c24a', '#d89a3a', '#6e9c3f'])).map(c => new THREE.Color(c));
+    if (leaf) { mat.userData.noOutline = true; object.add(toonHull(object, geo, TOON_LEAF.outline, TOON_LEAF.outlineWidth)); }
+    const palette = (colors || (kind === 'petals' ? ['#ffc4cf', '#ff9fb2', '#fff0f2', '#ffb3c1'] : TOON_LEAF.colors)).map(c => new THREE.Color(c));
     items.forEach((it, i) => object.setColorAt(i, palette[i % palette.length]));
     object.castShadow = false;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3();
@@ -171,32 +174,85 @@ export function createParticles(kind, { count = 40, box = [6, 3.6, 4], center = 
   };
 }
 
-/** 芦苇：细长叶片，顶点着色器里随风弯曲，越靠上弯得越多。 */
-export function createReeds({ spots = [[-2.2, -1.25, -.6]], perSpot = 14, seed = 31, height = 1.1, color = '#7b8f4e' } = {}) {
-  const r = rng(seed);
-  const blade = new THREE.PlaneGeometry(.035, 1, 1, 6); blade.translate(0, .5, 0);
-  const p = blade.attributes.position;
-  for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) * (1 - y * .85)); }
-  const mat = new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, roughness: .8 });
-  const uniforms = { time: { value: 0 }, wind: { value: .4 } };
+/**
+ * 卡通落叶与芦苇的参数（第 105 轮）：原来是写实尖叶片和几十根细草条，没有描边，
+ * 和卡通叶团、厚描边石台不是一套。改成圆胖小叶、每丛几根粗胖草叶，都带深绿描边。
+ */
+export const TOON_LEAF = { size: [.055, .02, .07], colors: ['#7ccf4a', '#b4d43c', '#f2b13a', '#5db544'], outline: '#2c4f1c', outlineWidth: .012 };
+export const TOON_REED = { perSpot: 5, bottom: .1, top: .03, flat: .55, color: '#6cbf45', outline: '#2c4f1c', outlineWidth: .016 };
+
+/** 圆胖小叶：压扁的椭球，一头略尖。 */
+export function chubbyLeafGeometry([w, h, l] = TOON_LEAF.size) {
+  const g = new THREE.SphereGeometry(1, 14, 10), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const z = p.getZ(i);
+    p.setXYZ(i, p.getX(i) * w * (1 - Math.max(0, z) * .35), p.getY(i) * h, z * l);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+/** 粗胖草叶：扁圆锥，底宽顶尖，原点在根部。 */
+export function chubbyBladeGeometry({ bottom = TOON_REED.bottom, top = TOON_REED.top, flat = TOON_REED.flat } = {}) {
+  const g = new THREE.CylinderGeometry(top, bottom, 1, 10, 8);
+  g.translate(0, .5, 0); g.scale(1, 1, flat);
+  g.computeVertexNormals();
+  return g;
+}
+
+/**
+ * 实例化物体的描边外壳：共用本体的实例矩阵，背面朝外沿法线外推。
+ * vertex 是附加在 begin_vertex 之后的同一段形变（芦苇随风弯），保证外壳跟着本体动。
+ */
+function toonHull(mesh, geo, color, width, vertex = '', uniforms = {}) {
+  const mat = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide, fog: true });
+  mat.userData.outline = true;
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
-    sh.vertexShader = 'uniform float time; uniform float wind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    sh.vertexShader = (vertex ? 'uniform float time; uniform float wind;\n' : '') + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      transformed += normalize(normal) * ${width.toFixed(4)};${vertex}`);
+  };
+  mat.customProgramCacheKey = () => 'toonHull' + (vertex ? 'Bend' : '') + width;
+  const hull = new THREE.InstancedMesh(geo, mat, mesh.instanceMatrix.count);
+  hull.instanceMatrix = mesh.instanceMatrix;
+  hull.frustumCulled = false; hull.castShadow = false; hull.receiveShadow = false;
+  hull.userData.outline = true; hull.raycast = () => {};
+  return hull;
+}
+
+const REED_BEND = `
       float ph = instanceMatrix[3].x * 2.1 + instanceMatrix[3].z * 1.3;
       float bend = position.y * position.y;
       transformed.x += bend * (wind * .22 + sin(time * 1.6 + ph) * .05 * (.5 + wind));
-      transformed.z += bend * sin(time * 1.1 + ph * 1.7) * .03;`);
+      transformed.z += bend * sin(time * 1.1 + ph * 1.7) * .03;`;
+
+/** 芦苇：每丛几根粗胖草叶配深绿描边，顶点着色器里随风弯曲，越靠上弯得越多。 */
+export function createReeds({ spots = [[-2.2, -1.25, -.6]], perSpot = TOON_REED.perSpot, seed = 31, height = 1.1, color = TOON_REED.color } = {}) {
+  const r = rng(seed);
+  const per = Math.min(perSpot, TOON_REED.perSpot);
+  const blade = chubbyBladeGeometry();
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: .8 });
+  mat.userData.noOutline = true;
+  const uniforms = { time: { value: 0 }, wind: { value: .4 } };
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader = 'uniform float time; uniform float wind;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + REED_BEND);
   };
-  const n = spots.length * perSpot;
+  mat.customProgramCacheKey = () => 'reedBend';
+  const n = spots.length * per;
   const mesh = new THREE.InstancedMesh(blade, mat, n);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), e = new THREE.Euler();
   let k = 0;
-  for (const [x, y, z] of spots) for (let i = 0; i < perSpot; i++) {
-    e.set((r() - .5) * .25, r() * Math.PI, (r() - .5) * .3); q.setFromEuler(e);
-    s.set(1, height * (.55 + r() * .6), 1);
-    m.compose(new THREE.Vector3(x + (r() - .5) * .45, y, z + (r() - .5) * .35), q, s); mesh.setMatrixAt(k++, m);
+  for (const [x, y, z] of spots) for (let i = 0; i < per; i++) {
+    // 一丛里中间高、两边矮，向外张开，像卡通草丛
+    const side = per > 1 ? i / (per - 1) - .5 : 0;
+    e.set((r() - .5) * .2, r() * Math.PI, side * .7 + (r() - .5) * .15); q.setFromEuler(e);
+    const tall = height * (1 - Math.abs(side) * .7) * (.8 + r() * .25);
+    s.set(1, tall, 1);
+    m.compose(new THREE.Vector3(x + side * .3 + (r() - .5) * .08, y - .02, z + (r() - .5) * .12), q, s); mesh.setMatrixAt(k++, m);
   }
-  mesh.castShadow = false;
+  mesh.castShadow = false; mesh.userData.noOutline = true;
+  mesh.add(toonHull(mesh, blade, TOON_REED.outline, TOON_REED.outlineWidth, REED_BEND, uniforms));
   return { object: mesh, update(t, wind) { uniforms.time.value = t; uniforms.wind.value = wind.strength; } };
 }
 
