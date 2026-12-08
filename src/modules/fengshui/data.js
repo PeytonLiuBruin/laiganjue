@@ -88,7 +88,7 @@ export const UI = {
   fillHint: '填上生年，可看此方对你的吉凶。',
   fillTip: '在「本命卦」里填上出生年与性别，罗盘就会告诉你每个方位对你的吉凶。',
   lichun: '年份以立春为界：立春（约 2 月 4 日）前出生，按上一年计算。',
-  lichunYear: '年运以立春为界：立春（约 2 月 4 日）之前，仍按上一年的飞星。',
+  lichunYear: '年运以立春为界：立春（约 2 月 4 日）前仍按上一年飞星。',
   primary: { compass: '记录此方位', gua: '看八方详解', stars: '看飞星详解' },
   recorded: '重新记录',
   back: { compass: '回到罗盘', gua: '回到命卦', stars: '回到飞星' },

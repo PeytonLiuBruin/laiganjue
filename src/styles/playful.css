@@ -115,6 +115,8 @@ body { line-height: 1.6; }
 .view-module .motion-entry:not(.ready) .motion-entry-desc { font-size: 13px; line-height: 1.45; color: var(--text); font-weight: 600; }
 .view-module .motion-entry > .btn { grid-column: auto; width: auto; flex: none; min-height: 38px; padding: 6px 14px; font-size: 14px; border-radius: 12px; box-shadow: 0 3px 0 var(--btn-edge); }
 .view-module .motion-entry.ready { margin: 10px 0 0; padding: 2px 4px; }
+/* 舞台藏起来的标签页（风水本命卦、飞星）用不到体感，卡片跟着舞台一起隐藏（第 106 轮） */
+.view-module > :has(> .stage[hidden]) + .motion-entry { display: none; }
 
 .birth-fold { margin-top: 12px; }
 .birth-fold-toggle {

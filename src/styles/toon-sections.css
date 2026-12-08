@@ -183,6 +183,20 @@
   box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 55%, #000);
 }
 .m-fengshui .fs-cell.center { border-style: dashed; box-shadow: none; }
+/* 吉凶分色（第 106 轮）：原来大吉、吉与凶、大凶的星名都是红字，一眼分不出好坏。
+   吉方红字、凶方深墨字，下面的吉凶等级改成描边小胶囊：大吉金底、吉白底红字、小凶浅灰、凶深墨底白字 */
+.m-fengshui .fs-cell[data-tone='bad'] b { color: var(--text); }
+.m-fengshui .fs-cell[data-tone='warn'] b { color: var(--text-2); }
+.m-fengshui .fs-cell[data-tone] i {
+  display: inline-block; margin-top: 2px; padding: 1px 9px; border-radius: 999px;
+  border: 1.5px solid var(--line-strong); background: var(--surface);
+  font: 800 11px/1.5 var(--font-round, var(--font-sans)); letter-spacing: .04em; color: var(--text-2);
+}
+.m-fengshui .fs-cell[data-tone='great'] i { background: #ffc93c; border-color: #3a2a12; color: #3a2a12; }
+.m-fengshui .fs-cell[data-tone='good'] i { border-color: color-mix(in srgb, var(--accent) 70%, #000); color: var(--accent-text); }
+.m-fengshui .fs-cell[data-tone='warn'] i { background: var(--bg-2); }
+.m-fengshui .fs-cell[data-tone='bad'] i { background: #2b2640; border-color: var(--line-strong); color: #fff; }
+.m-fengshui .fs-cell[data-tone='center'] i, .m-fengshui .fs-cell.center i { border-style: dashed; background: transparent; }
 .m-fengshui .fs-dir-row { border-top: 2px dashed var(--line); }
 .m-fengshui .fs-dir-row b { font: 800 15px/1.4 var(--font-round, var(--font-sans)); letter-spacing: .02em; }
 .m-fengshui .fs-dir-row span { font-weight: 700; }
