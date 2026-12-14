@@ -97,6 +97,58 @@
 .m-yinyuan .yy-years li.hot i { font-weight: 800; }
 .m-yinyuan .yy-notes { color: var(--text-2); }
 
+/* —— 第 108 轮：财运、事业抽屉的流年同姻缘，每年一行描边圆角条，
+   原来是 13px 浅灰字配 1px 虚线分隔，财星、官印年只把字染红 —— */
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) { gap: 6px; }
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) li {
+  grid-template-columns: 3.2em 6.5em minmax(0, 1fr);
+  align-items: center;
+  padding: 5px 10px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-2);
+  font: 600 13px/1.5 var(--font-round, var(--font-sans));
+}
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) li:last-child { border-bottom: 2px solid var(--line); }
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) li b { font: 900 14px/1.5 var(--font-round, var(--font-sans)); color: var(--text); }
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) li.on { border-color: var(--line-strong); box-shadow: 0 3px 0 var(--edge-color); }
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) li.on i { color: var(--text); font-weight: 800; }
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) li.hot,
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) li.hot:last-child {
+  border-color: color-mix(in srgb, var(--accent-text) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent-text) 32%, transparent);
+}
+:is(.m-caiyun .cy-years, .m-shiye .sy-years) li.hot i { color: var(--accent-text); font-weight: 800; }
+
+/* —— 第 108 轮：姻缘、财运、事业流年下面的年份说明，从虚线分隔的裸字（财运、事业原来是一整段浅灰字）
+   改成每条一张描边小卡：标签胶囊在上、深一档正文在下 —— */
+:is(.m-yinyuan .yy-notes-list, .m-caiyun .cy-notes-list, .m-shiye .sy-notes-list) { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+:is(.m-yinyuan .yy-notes-list, .m-caiyun .cy-notes-list, .m-shiye .sy-notes-list) li,
+:is(.m-yinyuan .yy-notes-list, .m-caiyun .cy-notes-list, .m-shiye .sy-notes-list) li:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px 9px;
+  border: 2px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+}
+:is(.m-caiyun .cy-notes-list, .m-shiye .sy-notes-list) b {
+  align-self: flex-start;
+  padding: 0 8px;
+  border: 2px solid color-mix(in srgb, var(--accent-text) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent-text);
+  font: 800 12px/1.6 var(--font-round, var(--font-sans));
+  letter-spacing: .04em;
+}
+:is(.m-caiyun .cy-notes-list, .m-shiye .sy-notes-list) span { color: var(--text-2); font: 600 14px/1.6 var(--font-round, var(--font-sans)); text-wrap: pretty; }
+.m-yinyuan .yy-notes-list span { text-wrap: pretty; }
+
 /* —— 姻缘：合婚四枚小印、运势胶囊 —— */
 .m-yinyuan .yy-pip,
 .m-yinyuan .yy-tone,

@@ -280,7 +280,7 @@ export function mount(container, ctx) {
       { label: UI.chartSections.treasury, node: h('div', { class: 'cy-sec' }, h('p', null, h('b', null, `${w.treasuryText.title}。`), w.treasuryText.text), h('p', { class: 'cy-faint' }, `财库地支：${w.treasury.join('、')}`)) },
       { label: UI.chartSections.lu, node: h('div', { class: 'cy-sec' }, h('p', null, h('b', null, `${w.luText.title}。`), w.luText.text), h('p', { class: 'cy-faint' }, `禄神在${w.lu}：方位${w.luDirection}，时辰 ${w.luHours}`)) },
       { label: UI.chartSections.strength, text: w.strengthText },
-      { label: UI.chartSections.years, node: h('div', { class: 'cy-sec' }, yearList, h('p', { class: 'cy-faint' }, notes.length ? notes.map((n) => `${n.short}：${n.text}`).join(' ') : UI.noHighlight)), stack: true },
+      { label: UI.chartSections.years, node: h('div', { class: 'cy-sec' }, yearList, notes.length ? h('ul', { class: 'cy-notes-list' }, notes.map((n) => h('li', null, h('b', null, n.short), h('span', null, n.text)))) : h('p', { class: 'cy-faint' }, UI.noHighlight)), stack: true },
     ];
     const card = resultCard({
       kicker: describeBirth(w.chart.input),

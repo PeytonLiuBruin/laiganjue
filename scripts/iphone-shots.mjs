@@ -1,5 +1,5 @@
 // iPhone 视口截图：构建 dist → 起本地服务器 → 软件 WebGL 的无头 Chromium，按 393×852 与 430×932 两种尺寸截图。
-// 用法：node scripts/iphone-shots.mjs [--routes home,m/yinyuan,m/caiyun] [--out docs/claude-plan/screenshots] [--theme paper] [--clean] [--no-webgl] · 动作 @read @read2 @readfull @full @bottom @chipN-动作 @sheet @sheet2 @share @paywall @paywall-priced @nudge
+// 用法：node scripts/iphone-shots.mjs [--routes home,m/yinyuan,m/caiyun] [--out docs/claude-plan/screenshots] [--theme paper] [--clean] [--no-webgl] · 动作 @read @read2 @readfull @full @bottom @chipN-动作 @sheet @sheet2 @sheetend @share @paywall @paywall-priced @nudge
 // --no-webgl：关掉 WebGL，玩法页退回 2D 器物。只检查 2D 界面（设置、付费卡、黄历等）时用，Mac 负载高时也能很快截完。
 // 每张图同时检查横向溢出，结果写到 <out>/report.json。非宣纸皮肤的文件名前加皮肤名（如 nebula-home-393x852.png）。
 import path from 'node:path';
@@ -102,7 +102,7 @@ for (const vp of VIEWPORTS) {
       // read2：出结果后再往下滚大半屏，看排在结果条下面的小节（八字「五行分布」「今日与你」等）
       if (action === 'read2') { await page.evaluate(() => window.scrollBy({ top: innerHeight * 0.7, behavior: 'instant' })); await page.waitForTimeout(500); }
     }
-    if (action === 'share' || action === 'sheet' || action === 'sheet2') {
+    if (action === 'share' || action === 'sheet' || action === 'sheet2' || action === 'sheetend') {
       // share：一直点主按钮直到出现「分享」，点开分享卡预览，并把卡片原图另存为 <路由>-card.png
       // sheet：同样点到结果抽屉（深度解读）打开为止，停在抽屉上截图，不点分享
       const shareBtn = page.locator('.sheet.open .sheet-actions button, .ritual-receipt button', { hasText: /^分享$/ });
@@ -114,6 +114,15 @@ for (const vp of VIEWPORTS) {
         await page.waitForTimeout(900);
       }
       await page.waitForTimeout(700); // 等结果抽屉滑入完成
+    }
+    if (action === 'sheetend') {
+      // sheetend：抽屉打开后滚到抽屉最底，看放在最后的分段（财运、事业、姻缘的流年与年份说明，第 108 轮）
+      await page.evaluate(() => {
+        const sheet = document.querySelector('.sheet.open');
+        const box = sheet && [sheet, ...sheet.querySelectorAll('*')].find((el) => el.scrollHeight > el.clientHeight + 8 && /auto|scroll/.test(getComputedStyle(el).overflowY));
+        if (box) box.scrollTop = box.scrollHeight;
+      });
+      await page.waitForTimeout(500);
     }
     if (action === 'sheet2') {
       // sheet2：抽屉打开后把抽屉里可滚动的那一层往下滚一屏的 60%，看各玩法放在中段的小标签（六爻「象曰」、御神签分项等）

@@ -277,7 +277,7 @@ export function mount(container, ctx) {
       { label: UI.chartSections.yima, node: h('div', { class: 'sy-sec' }, h('p', null, h('b', null, `${w.yiMaText.title}。`), w.yiMaText.text), h('p', { class: 'sy-faint' }, `驿马在${w.yiMa}`)) },
       { label: UI.chartSections.wenchang, node: h('div', { class: 'sy-sec' }, h('p', null, h('b', null, `${w.wenChangText.title}。`), w.wenChangText.text), h('p', { class: 'sy-faint' }, `文昌在${w.wenChang}：方位${w.wenChangDirection}，书桌朝此更利读书。`)) },
       { label: UI.chartSections.strength, text: w.strengthText },
-      { label: UI.chartSections.years, node: h('div', { class: 'sy-sec' }, yearList, h('p', { class: 'sy-faint' }, notes.length ? notes.map((n) => `${n.short}：${n.text}`).join(' ') : UI.noHighlight)), stack: true },
+      { label: UI.chartSections.years, node: h('div', { class: 'sy-sec' }, yearList, notes.length ? h('ul', { class: 'sy-notes-list' }, notes.map((n) => h('li', null, h('b', null, n.short), h('span', null, n.text)))) : h('p', { class: 'sy-faint' }, UI.noHighlight)), stack: true },
     ];
     const card = resultCard({
       kicker: describeBirth(w.chart.input),
