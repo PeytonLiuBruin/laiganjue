@@ -84,8 +84,7 @@
   font: 800 13px/1.55 var(--font-round, var(--font-sans));
   letter-spacing: .03em;
 }
-.m-liuyao .ly-xiang { border-top: 2px dashed var(--line-strong); }
-.m-omikuji .ok-item { gap: 4px; border-top: 2px dashed var(--line); }
+/* 第 109 轮：这里原有「象曰」「御神签分项」的 2px 虚线上边框，已被下文描边厚边卡整条覆盖，截图核对后删掉 */
 .m-liuyao .ly-mini-label,
 .m-liuyao .ly-pair-still {
   font: 800 12px/1.5 var(--font-round, var(--font-sans));
@@ -434,6 +433,8 @@
   align-items: start;
   margin-top: 14px;
   text-align: left;
+  /* 第 109 轮：坎卦象曰在 393 宽下末行只剩「事。」，让浏览器均衡末行 */
+  text-wrap: pretty;
 }
 .m-liuyao .result .ly-xiang .ly-xiang-k { margin: 2px 0 0; }
 .m-liuyao .result .ly-gist {
