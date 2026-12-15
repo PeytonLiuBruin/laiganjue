@@ -651,15 +651,15 @@ export function mount(container, ctx) {
     const ring = dirs
       .map(([name, deg]) => {
         const a = (deg * Math.PI) / 180;
-        const x = R + 84 * Math.sin(a);
-        const y = R - 84 * Math.cos(a);
-        return `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-size="10" letter-spacing="1" style="fill:var(--text-3);stroke:none">${name.replace('正', '')}</text>`;
+        const x = R + 86 * Math.sin(a);
+        const y = R - 86 * Math.cos(a);
+        return `<text x="${x.toFixed(1)}" y="${(y + 4.2).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="1" class="al-rose-dir" style="fill:var(--text-2);stroke:none">${name.replace('正', '')}</text>`;
       })
       .join('');
     const ticks = dirs
       .map(([, deg]) => {
         const a = (deg * Math.PI) / 180;
-        return `<line x1="${(R + 66 * Math.sin(a)).toFixed(1)}" y1="${(R - 66 * Math.cos(a)).toFixed(1)}" x2="${(R + 72 * Math.sin(a)).toFixed(1)}" y2="${(R - 72 * Math.cos(a)).toFixed(1)}"/>`;
+        return `<line x1="${(R + 63 * Math.sin(a)).toFixed(1)}" y1="${(R - 63 * Math.cos(a)).toFixed(1)}" x2="${(R + 72 * Math.sin(a)).toFixed(1)}" y2="${(R - 72 * Math.cos(a)).toFixed(1)}"/>`;
       })
       .join('');
     // 同一方位多位神 → 由外向内依次排列
@@ -678,11 +678,12 @@ export function mount(container, ctx) {
         const r = 54 - i * 20;
         const x = R + r * Math.sin(a);
         const y = R - r * Math.cos(a);
-        marks += `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.5" style="fill:var(--accent);stroke:none"/><text x="${x.toFixed(1)}" y="${(y + 3.6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--accent-ink);stroke:none">${p.name[0]}</text></g>`;
+        marks += `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10.5" class="al-rose-mark" style="fill:var(--accent);stroke:var(--edge-color);stroke-width:2"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" class="al-rose-dir" style="fill:var(--accent-ink);stroke:none">${p.name[0]}</text></g>`;
       });
     }
-    const inner = `<circle cx="${R}" cy="${R}" r="72" opacity=".9"/><circle cx="${R}" cy="${R}" r="58" opacity=".35" stroke-dasharray="2 4"/><circle cx="${R}" cy="${R}" r="2" style="fill:currentColor;stroke:none"/>${ticks}${ring}${marks}`;
-    const svg = kit.svg(inner, { viewBox: '0 0 200 200', size: 200, strokeWidth: 1, cls: 'al-rose' });
+    // 第 114 轮：外圈 3px 实线描边配浅主色盘面，内圈 2px 实线（原来 1px 细线加虚线内圈，放在描边卡里显得单薄）
+    const inner = `<circle cx="${R}" cy="${R}" r="96" class="al-rose-face" style="fill:color-mix(in srgb, var(--accent) 8%, var(--surface));stroke:var(--line-strong);stroke-width:3"/><circle cx="${R}" cy="${R}" r="72" stroke-width="3"/><circle cx="${R}" cy="${R}" r="44" opacity=".4"/><circle cx="${R}" cy="${R}" r="3.5" style="fill:currentColor;stroke:none"/>${ticks}${ring}${marks}`;
+    const svg = kit.svg(inner, { viewBox: '0 0 200 200', size: 200, strokeWidth: 2.5, cls: 'al-rose' });
     const legend = h(
       'div',
       { class: 'al-legend' },

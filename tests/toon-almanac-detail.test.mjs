@@ -41,3 +41,16 @@ test('择日与最近翻到的胶囊不被选项行「未选中项边框透明�
   const index = await readFile(new URL('../src/styles/index.css', import.meta.url), 'utf8');
   assert.ok(index.indexOf("toon-buttons.css") > index.indexOf("toon-reading.css"), 'toon-buttons 在 toon-reading 之后引入');
 });
+
+test('冲煞方位说明与罗盘进同一张描边厚边卡，罗盘线条加粗、方位字圆体 800（第 114 轮）', async () => {
+  const sec = css.slice(css.indexOf('第 114 轮'));
+  assert.match(sec, /\.m-almanac \.al-chong \{[^}]*border: 2px solid var\(--line-strong\)[^}]*border-radius: 16px[^}]*background: var\(--surface-strong\)[^}]*box-shadow: 0 3px 0 var\(--edge-color\)/);
+  assert.match(sec, /\.m-almanac \.al-legend-item \{[^}]*border: 2px solid var\(--line-strong\)[^}]*box-shadow: 0 3px 0 var\(--edge-color\)/);
+  const view = await readFile(new URL('../src/modules/almanac/view.js', import.meta.url), 'utf8');
+  const fn = view.slice(view.indexOf('function compassNode'), view.indexOf('function pickNode'));
+  assert.match(fn, /strokeWidth: 2\.5/, '罗盘刻度与圆圈 2.5px');
+  assert.match(fn, /r="72" stroke-width="3"/, '主圈 3px');
+  assert.doesNotMatch(fn, /stroke-dasharray/, '不再用虚线内圈');
+  assert.match(fn, /font-size="12" font-weight="800"/, '方位字 12px 800');
+  assert.doesNotMatch(fn, /var\(--text-3\)/, '方位字不再用最浅一档灰');
+});

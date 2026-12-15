@@ -3216,3 +3216,30 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 114 轮 · 2026-12-15 23:54 UTC 起（PST 15:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 9ccb133（第 113 轮），主目录 HEAD 仍停在 3c52073、落后 40 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟 3.2。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 9ccb133，截图全部关 WebGL。
+
+完成的待办（1 项）：
+- ✅ P2「黄历详解冲煞罗盘线条偏细」：`.al-chong` 整段（说明加罗盘加图例）收进一张描边厚边卡，说明改深墨 600。`compassNode()` 里罗盘加浅主色盘面与 3px 外盘描边，主圈 3px，刻度 2.5px 并加长，虚线内圈改淡色实线，方位字 10px 浅灰改 12px 圆体 800 `--text-2`，方位字半径从 84 挪到 86 让斜向的「东北」「东南」不压主圈。神煞圆点加大到 10.5 并带 2px `--edge-color` 描边。下方神煞图例从 1px 细边胶囊改 2px 描边加 3px 厚边、按下下沉，说明脚注深一档。`tests/toon-almanac-detail.test.mjs` 加一项。
+- 截图脚本 `iphone-shots.mjs` 新增 `@sheetat-类名`：打开抽屉后把指定元素滚到抽屉顶部，以后拍抽屉中段某一节不用靠估算滚动距离。
+
+改动文件：`src/modules/almanac/view.js`，`src/styles/toon-reading.css`，`scripts/iphone-shots.mjs`，`tests/toon-almanac-detail.test.mjs`，`TODO.md` 两处，`visual-direction.md` 一行，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 718 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 4 张（`--no-webgl`）：宣纸、玄墨的黄历详解抽屉「冲煞方位」一节。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：罗盘在两种皮肤下线条清楚，神煞圆点和方位字不重叠，图例胶囊两到三行整齐，玄墨下卡片是深色实底。上一轮的 4 张图已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 本轮截图看到「时辰吉凶」下的十二时辰格还是 1px 细边、宋体地支，已记进 TODO。
+- 上一轮计划里「扫一遍其他模块被选项行通用规则盖掉描边的 .chip」本轮没做，留到下一轮。
+
+下一轮计划：做「十二时辰小格卡通化」，再用计算样式探针扫一遍各模块的 `.chip` 边框。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

@@ -700,3 +700,44 @@
   text-transform: none;
   color: var(--text-2);
 }
+
+/* —— 第 114 轮：黄历「冲煞方位」说明与罗盘收进同一张描边厚边卡 ——
+   原来说明是没有底的裸字，罗盘是 1px 细线、10px 浅灰方位字、虚线内圈，夹在描边厚边卡中间显得单薄。
+   罗盘线条在 view.js 里加粗（外盘 3px 描边配浅主色盘面，刻度 2.5px），方位字圆体 800 深一档，
+   下方神煞图例改 2px 描边加 3px 厚边的胶囊，说明脚注深一档。 */
+.m-almanac .al-chong {
+  padding: 12px 14px 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+}
+.m-almanac .result .al-chong-text {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.m-almanac .al-rose { width: 220px; }
+.m-almanac .al-rose .al-rose-dir { font-family: var(--font-round, var(--font-sans)); }
+.m-almanac .al-compass { gap: 10px; }
+.m-almanac .al-legend { gap: 8px 7px; padding-bottom: 3px; }
+.m-almanac .al-legend-item {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--edge-color);
+  color: var(--text-2);
+  font: 700 13px/1 var(--font-round, var(--font-sans));
+  transition: transform .12s, box-shadow .12s;
+}
+.m-almanac .al-legend-item:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge-color); }
+.m-almanac .al-legend-item b { font: 800 13px/1 var(--font-round, var(--font-sans)); color: var(--accent-text); }
+.m-almanac .al-compass .al-note {
+  margin-top: 0;
+  color: var(--text-2);
+  font: 600 12px/1.7 var(--font-round, var(--font-sans));
+  text-wrap: pretty;
+}
