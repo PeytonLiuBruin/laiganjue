@@ -1,89 +1,105 @@
 [
   {
-    "route": "m/omikuji@sheet2",
+    "route": "m/zodiac@sheet",
     "viewport": "393x852",
-    "file": "m-omikuji-sheet2-393x852.png",
+    "file": "m-zodiac-sheet-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/liuyao@sheet2",
+    "route": "m/zodiac@sheet2",
     "viewport": "393x852",
-    "file": "m-liuyao-sheet2-393x852.png",
+    "file": "m-zodiac-sheet2-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/omikuji@sheet2",
+    "route": "m/zodiac@sheet",
     "viewport": "430x932",
-    "file": "m-omikuji-sheet2-430x932.png",
+    "file": "m-zodiac-sheet-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/liuyao@sheet2",
+    "route": "m/zodiac@sheet2",
     "viewport": "430x932",
-    "file": "m-liuyao-sheet2-430x932.png",
+    "file": "m-zodiac-sheet2-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/omikuji@sheet2",
+    "route": "m/zodiac@sheet",
     "viewport": "393x852",
-    "file": "ink-m-omikuji-sheet2-393x852.png",
+    "file": "ink-m-zodiac-sheet-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/liuyao@sheet2",
+    "route": "m/zodiac@tab1-sheet",
     "viewport": "393x852",
-    "file": "ink-m-liuyao-sheet2-393x852.png",
+    "file": "ink-m-zodiac-tab1-sheet-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/omikuji@sheet2",
+    "route": "m/zodiac@sheet",
     "viewport": "430x932",
-    "file": "ink-m-omikuji-sheet2-430x932.png",
+    "file": "ink-m-zodiac-sheet-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   },
   {
-    "route": "m/liuyao@sheet2",
+    "route": "m/zodiac@tab1-sheet",
     "viewport": "430x932",
-    "file": "ink-m-liuyao-sheet2-430x932.png",
+    "file": "ink-m-zodiac-tab1-sheet-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
-      "bad": []
+      "bad": [
+        "chip"
+      ]
     },
     "errors": []
   }

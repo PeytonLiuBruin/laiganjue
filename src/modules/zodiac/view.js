@@ -277,6 +277,16 @@ export function mount(container, ctx) {
   const swatch = (hex) => h('span', { class: 'zd-swatch', style: { background: hex }, attrs: { 'aria-hidden': 'true' } });
   const luckyText = (f) => `幸运色 ${f.color.name} · 幸运数字 ${f.number}${f.matchSign ? ' · 速配 ' + f.matchSign.short : f.matchAnimal ? ' · 速配 属' + f.matchAnimal.name : ''}`;
 
+  // 抽屉里的幸运色、数字、速配、关键词拆成一排独立描边小胶囊，小灰字标签配深墨粗字（第 110 轮）。
+  // 原来四项挤在一条长胶囊里，393 宽下一条快撑满，扫一眼找不到数字。
+  const chip = (k, v, lead) => h('span', { class: 'zd-chip' }, lead || null, h('span', { class: 'zd-chip-k' }, k), h('b', null, v));
+  const luckyChips = (f) => h('div', { class: 'zd-lucky-row' },
+    chip('幸运色', f.color.name, swatch(f.color.hex)),
+    chip('幸运数字', String(f.number)),
+    f.matchSign ? chip('速配', f.matchSign.short) : f.matchAnimal ? chip('速配', '属' + f.matchAnimal.name) : null,
+    chip(UI.keywords, f.keywords.join(' · ')),
+  );
+
   function renderQuick() {
     clear(quickEl);
     const f = fortune;
@@ -301,8 +311,7 @@ export function mount(container, ctx) {
         node: h('div', { class: 'zd-sec' },
           h('span', { class: 'zd-sheet-stars' }, stars(f.overall)),
           h('p', null, f.summary + (f.sunIn ? ' ' + UI.sunInSign : '')),
-          h('div', { class: 'zd-lucky' }, swatch(f.color.hex), luckyText(f)),
-          h('div', { class: 'zd-kw' }, `${UI.keywords} ${f.keywords.join(' · ')}`),
+          luckyChips(f),
         ),
       },
       { label: ASPECT_LABEL.love, node: aspect(f.love, f.text.love) },

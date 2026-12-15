@@ -26,11 +26,17 @@ test('塔罗牌名圆体 900，正文深墨，英文名不再小型大写', () =
   assert.doesNotMatch(part, /font-serif/);
 });
 
-test('星座幸运色与关键词是描边小胶囊，深墨圆体', () => {
-  const r = rule('.m-zodiac .result .zd-sec .zd-kw {');
+test('星座幸运色、数字、速配、关键词各是一枚描边小胶囊，深墨圆体（第 110 轮拆开）', async () => {
+  const r = rule('.m-zodiac .result .zd-sec .zd-chip {');
   assert.match(r, /border:\s*2px solid var\(--line-strong\)/);
-  assert.match(r, /color:\s*var\(--text\)/);
   assert.match(r, /--font-round/);
+  assert.match(rule('.m-zodiac .result .zd-sec .zd-chip b {'), /color:\s*var\(--text\)/);
+  assert.match(rule('.m-zodiac .result .zd-sec .zd-lucky-row {'), /flex-wrap:\s*wrap/);
+  const view = await readFile(new URL('../src/modules/zodiac/view.js', import.meta.url), 'utf8');
+  const sheet = view.slice(view.indexOf('function openSheet'));
+  assert.match(sheet, /luckyChips\(f\)/, '抽屉要用拆开的胶囊');
+  assert.doesNotMatch(sheet.slice(0, sheet.indexOf('resultCard(')), /luckyText\(f\)/, '抽屉不再用一整条长胶囊');
+  for (const k of ["'幸运色'", "'幸运数字'", "'速配'", 'UI.keywords']) assert.ok(view.includes(`chip(${k}`), `缺少 ${k} 胶囊`);
 });
 
 test('两个玩法的分段去掉上下内边距，卡与卡之间不再空 44px', () => {

@@ -584,20 +584,27 @@
   font-weight: 800;
   color: var(--text);
 }
-.m-zodiac .result .zd-sec .zd-lucky,
-.m-zodiac .result .zd-sec .zd-kw {
-  align-self: flex-start;
+/* 第 110 轮：幸运色、幸运数字、速配、关键词各成一枚描边小胶囊，一排自动换行，小灰字标签配深墨粗字 */
+.m-zodiac .result .zd-sec .zd-lucky-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.m-zodiac .result .zd-sec .zd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   max-width: 100%;
   padding: 3px 10px;
   border: 2px solid var(--line-strong);
   border-radius: 14px;
   background: var(--surface);
   box-shadow: 0 2px 0 var(--edge-color);
-  color: var(--text);
   font: 800 13px/1.5 var(--font-round, var(--font-sans));
   letter-spacing: .02em;
 }
-.m-zodiac .result .zd-sec .zd-lucky { gap: 6px; }
+.m-zodiac .result .zd-sec .zd-chip-k { color: var(--text-2); font-weight: 700; font-size: 12px; }
+.m-zodiac .result .zd-sec .zd-chip b { color: var(--text); font-weight: 900; font-size: 14px; }
 .m-zodiac .result .zd-swatch { width: 16px; height: 16px; border: 2px solid var(--line-strong); }
 /* 分段之间原来是 refinement.css 给每段上下各 16px 内边距再加 12px 间距，进卡以后卡与卡之间空出 44px，
    像断开的几页。这两个玩法的分段去掉上下内边距，卡与卡之间留 18px */
