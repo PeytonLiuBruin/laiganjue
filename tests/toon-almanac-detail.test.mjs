@@ -5,9 +5,11 @@ import { readFile } from 'node:fs/promises';
 const css = await readFile(new URL('../src/styles/toon-reading.css', import.meta.url), 'utf8');
 const tail = css.slice(css.indexOf('第 60 轮'));
 
-test('黄历细目名目改主色描边小胶囊，行间 2px 虚线', () => {
+test('黄历细目名目改主色描边小胶囊，整段收进描边厚边卡、行间 2px 实线（第 113 轮）', () => {
   assert.ok(tail.length > 100, '第 60 轮一节存在');
-  assert.match(tail, /\.m-almanac \.al-dl-row \{[^}]*grid-template-columns: 82px[^}]*border-top: 2px dashed/);
+  assert.match(tail, /\.m-almanac \.al-dl \{[^}]*border: 2px solid var\(--line-strong\)[^}]*border-radius: 16px[^}]*background: var\(--surface-strong\)[^}]*box-shadow: 0 3px 0 var\(--edge-color\)/);
+  assert.match(tail, /\.m-almanac \.al-dl-row \{[^}]*grid-template-columns: minmax\(0, 1fr\)[^}]*border-top: 2px solid var\(--line\)/);
+  assert.doesNotMatch(tail, /\.al-dl-row \{[^}]*dashed/, '细目行间不再用虚线');
   assert.match(tail, /\.m-almanac \.al-dl-label \{[^}]*border: 2px solid[^}]*border-radius: 999px[^}]*font: 800 12px[^}]*white-space: nowrap/);
 });
 
@@ -25,4 +27,17 @@ test('「此刻」时辰提示从左竖线引文条改为描边厚边小卡', ()
 test('「择日」事项行改描边厚边胶囊，横向滚动行留出厚边', () => {
   assert.match(tail, /\.m-almanac \.al-picks \{ padding-bottom: 5px; \}/);
   assert.match(tail, /\.m-almanac \.al-pick \{[^}]*border: 2px solid var\(--line-strong\)[^}]*border-radius: 999px[^}]*box-shadow: 0 3px 0 var\(--edge-color\)[^}]*font: 800 14px/);
+});
+
+test('择日与最近翻到的胶囊不被选项行「未选中项边框透明」盖掉（第 113 轮）', async () => {
+  const btn = await readFile(new URL('../src/styles/toon-buttons.css', import.meta.url), 'utf8');
+  const generic = btn.indexOf('.chips:not(:is(.bf-row2, .bz-row2) .chips) .chip {');
+  const fix = btn.indexOf('.m-almanac .chips .chip:is(.al-pick, .al-recent-chip) {');
+  assert.ok(generic >= 0 && fix > generic, '修正规则写在通用规则之后，同特异度靠顺序取胜');
+  const rule = btn.slice(fix, btn.indexOf('}', fix));
+  assert.match(rule, /border: 2px solid var\(--line-strong\)/);
+  assert.match(rule, /box-shadow: 0 3px 0 var\(--edge-color\)/);
+  assert.match(rule, /font: 800 14px/);
+  const index = await readFile(new URL('../src/styles/index.css', import.meta.url), 'utf8');
+  assert.ok(index.indexOf("toon-buttons.css") > index.indexOf("toon-reading.css"), 'toon-buttons 在 toon-reading 之后引入');
 });

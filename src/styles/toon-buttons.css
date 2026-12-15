@@ -166,6 +166,21 @@
 }
 /* 横向滚动的选项行会裁掉超出的部分，给厚边留出位置 */
 .chips.scroll:not(:is(.bf-row2, .bz-row2) .chips) { padding-bottom: 5px; }
+/* 第 113 轮：上面这条把所有选项行未选中项的边框改成透明，特异度 (0,4,0) 高过模块样式，
+   黄历「择日」事项和「最近翻到」两行也被盖掉：第 60 轮给择日定的描边厚边胶囊只剩白底加一道灰影，
+   像没有边的旧网页按钮。这两行每一项都是能点的跳转，不是单选，所以每一枚都显示描边厚边 */
+.m-almanac .chips .chip:is(.al-pick, .al-recent-chip) {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--edge-color);
+  color: var(--accent-text);
+  font: 800 14px/1 var(--font-round, var(--font-sans));
+  letter-spacing: .04em;
+}
+.m-almanac .chips .chip:is(.al-pick, .al-recent-chip):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge-color); }
 
 /* 第 49 轮：黄历纸面的宜忌词条原来是 10.5px 起步、3px 圆角、1px 浅褐细边的米色方块，
    在整页最显眼的位置，和描边胶囊的其他页面放在一起最像旧版老黄历网页。

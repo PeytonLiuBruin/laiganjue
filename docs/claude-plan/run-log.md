@@ -3188,3 +3188,31 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 113 轮 · 2026-12-15 20:54 UTC 起（PST 12:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 be58d3f（第 112 轮），主目录 HEAD 仍停在 3c52073。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟 3.1。沿用 worktree `/Users/simpenguin/lgj-wt72`（HEAD be58d3f），截图全部关 WebGL。
+
+完成的待办（2 项，都是本轮 `--no-webgl` 复查八字、黄历抽屉时新发现的 P2）：
+- ✅「黄历详解择日胶囊没有描边」：截图里择日五枚是白底加一道灰影、看不到边。用计算样式查到原因：第 49 轮 `toon-buttons.css` 的选项行通用规则（未选中项 `border: 2px solid transparent`，特异度 (0,4,0)，引入在 `toon-reading.css` 之后）把第 60 轮定的描边盖掉了，「最近翻到」那一行同理。在通用规则后面补一条 `.m-almanac .chips .chip:is(.al-pick, .al-recent-chip)`，计算样式确认边框回到 2px #cbc5da。
+- ✅「黄历详解细目还是虚线分隔的裸字」：星宿到月相物候六行收进一张描边厚边卡，行间改 2px 实线，名目胶囊放在每行上方，正文占满卡宽（393 宽下每行多出约 90px）。
+- 八字抽屉中段（强弱、十神分布）已经是描边卡，没有发现要改的地方。
+- `tests/toon-almanac-detail.test.mjs` 改一项、加一项（检查修正规则写在通用规则之后、toon-buttons 在 toon-reading 之后引入）。visual-direction.md 第 3 节加一行，TODO 记两项完成、新增一项「冲煞罗盘线条偏细」。
+
+改动文件：`src/styles/toon-reading.css`，`src/styles/toon-buttons.css`，`tests/toon-almanac-detail.test.mjs`，`TODO.md` 三行，`visual-direction.md` 一行，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 717 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 4 张（`--no-webgl`）：宣纸、玄墨的黄历详解抽屉底部。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：细目一张白卡（玄墨下深色实底），名目胶囊和词条胶囊对齐卡内左边，月相物候正文两行放下。择日胶囊描边厚边清楚，玄墨下第 6 枚露出半截提示可以横滑。上一轮的 4 张图已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 「冲煞方位」罗盘 1px 细线、浅灰方位字，已记进 TODO。
+
+下一轮计划：做「冲煞罗盘线条偏细」，顺手看一遍其他模块有没有同样被选项行通用规则盖掉描边的 `.chip`（可以用本轮的计算样式探针扫一遍）。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

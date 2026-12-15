@@ -291,12 +291,24 @@
 /* 第 60 轮：黄历详解的「细目」与宜忌词条。原来左侧名目是 13px 灰字、行间 1px 虚线，
    吉神、凶煞、宜忌词条是 1px 细边胶囊配常规字重，和上面描边厚边的卦象台、小卡不是一套。
    名目改主色描边小胶囊，词条改 2px 描边加 3px 厚边的圆体胶囊，按下下沉 */
-.m-almanac .al-dl-row {
-  grid-template-columns: 82px minmax(0, 1fr);
-  padding: 11px 0;
-  border-top: 2px dashed var(--line);
+/* 第 113 轮：细目六行原来是裸字配 2px 虚线分隔、名目占左边 82px 一列，抽屉里其他分段早已是描边厚边卡，
+   这一段夹在中间最像旧网页。整段收进一张同款卡（不透明底、2px 描边、圆角 16px、3px 厚边），
+   行间改 2px 实线，名目胶囊放在每行上方，正文占满卡宽 */
+.m-almanac .al-dl {
+  padding: 2px 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
 }
-.m-almanac .al-dl-row:first-child { border-top: 0; }
+.m-almanac .al-dl-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 12px 0;
+  border-top: 2px solid var(--line);
+}
+.m-almanac .al-dl-row:first-child { border-top: 0; padding-top: 12px; }
+.m-almanac .al-dl-text { text-wrap: pretty; }
 .m-almanac .al-dl-label {
   justify-self: start;
   margin-top: 2px;
