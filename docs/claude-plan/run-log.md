@@ -3161,3 +3161,30 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 112 轮 · 2026-12-15 20:11 UTC 起（PST 12:11，定时任务，原定 17:54 延后触发）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 d3c560c（第 111 轮），主目录 HEAD 仍停在 3c52073、落后 38 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟 5.0，后面回落到 3.4，按计划改荷花。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 d3c560c。
+
+完成的待办（2 项）：
+- ✅ P2「WebGL 舞台荷花太小、花瓣没有描边」：`atmosphere.js` 新增 `TOON_LOTUS`、`chubbyPetalGeometry`、`lotusGeometry`。花瓣从双面薄片改成压扁椭球做的胖水滴瓣，外圈 6 瓣、内圈 5 瓣合成一个网格（一次绘制），饱和粉 #ff8fb1 配深玫红描边，黄色花心也带描边。第一版外圈倾角太大，花摊成一颗粉色星星，第二版把外圈倾角收到 0.8、瓣长加到 0.26，侧面看得出是一朵立起来的荷花。`tests/toon-lily.test.mjs` 加一项。
+- ✅ P2（本轮截图发现）「体感卡说明末行孤字」：水晶球页 430 宽末行只剩「动」，393 宽把「灵摆」拆两行。`.motion-entry-desc` 加 `word-break: keep-all` 与 `text-wrap: pretty`，只在逗号处断行，两种宽度都是「摇动或倾斜手机，/与水晶球和灵摆互动」。新测试 `tests/motion-desc-wrap.test.mjs` 同时检查所有体感说明每段不超过 12 字。
+
+改动文件：`src/ui/stage/atmosphere.js`，`src/styles/atelier.css`，`tests/toon-lily.test.mjs`，`tests/motion-desc-wrap.test.mjs`（新），`TODO.md` 两行，`visual-direction.md` 两行，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 716 项全部通过，`npm run build` 通过。
+- `stage-gallery.mjs` 拍摇钱树、同心结的宣纸与玄墨两套，荷花两种皮肤下都清楚，玄墨下粉色不发荧光。
+- 截图 393×852 与 430×932 共 4 张（WebGL）：财运、水晶球首屏。`iphone-shots.mjs` 报告都 ok、无横向溢出。过目：荷花在两种尺寸下都一眼认得出，体感卡说明两行整齐。上一轮的 8 张图已用 git rm 换掉（财运两张直接覆盖）。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 水晶球「擦拭球面」不可用时是虚线边框，这是第 47 轮定下的「灰掉」样式，暂不改。
+
+下一轮计划：`--no-webgl` 复查八字、黄历抽屉中段，挑最显旧的一处改掉。Mac 负载低时再用 `stage-gallery` 把其余带荷叶的舞台（青云梯、灵摆、天象、财库）过一遍，看荷花位置有没有挡住器物。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

@@ -1,7 +1,7 @@
 // 氛围：随皮肤变化的天空与雾、风场、随风飘的粒子（花瓣 / 落叶 / 金尘 / 微尘）、
 // 岸边芦苇、浮萍荷叶、远山，以及只挂在指定材质上的柔光晕。
 import * as THREE from 'three';
-import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeVertices, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rng, noise, petalGeometry, softDot, toonMountain, TOON_MOUNTAIN } from './organic.js';
 
 /** 每套皮肤的天空、雾、水色与光照强度。 */
@@ -296,6 +296,39 @@ function solidHull(geo, color, width, scale) {
   return hull;
 }
 
+/**
+ * 卡通荷花参数（第 112 轮）：原来是两圈双面薄花瓣、浅粉、无描边，393 宽下只有几个像素。
+ * 改成两圈胖水滴花瓣（有厚度），饱和粉色、深玫红描边，黄色花心带描边，整朵约荷叶一半宽。
+ */
+export const TOON_LOTUS = { petal: '#ff8fb1', outline: '#9c2f5a', outlineWidth: .012, length: .26, width: .1, thick: .045, rings: [[6, .8, 1], [5, .25, .8]], heart: .06 };
+
+/** 胖水滴花瓣：压扁的椭球，根部在原点、尖端朝 +Y 收窄，向 +Z 微微外翻。 */
+function chubbyPetalGeometry({ length = TOON_LOTUS.length, width = TOON_LOTUS.width, thick = TOON_LOTUS.thick } = {}) {
+  const g = new THREE.SphereGeometry(1, 14, 10);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const t = (p.getY(i) + 1) / 2; // 0 根部 … 1 尖端
+    const taper = 1 - .55 * t * t;
+    p.setXYZ(i, p.getX(i) * width * taper, t * length, p.getZ(i) * thick * taper + t * t * length * .18);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+/** 整朵荷花合成一个网格（一次绘制），外圈张开、内圈收拢。 */
+export function lotusGeometry() {
+  const parts = [], m = new THREE.Matrix4(), e = new THREE.Euler(0, 0, 0, 'YXZ'), q = new THREE.Quaternion(), s = new THREE.Vector3();
+  TOON_LOTUS.rings.forEach(([count, tilt, scale], ring) => {
+    for (let i = 0; i < count; i++) {
+      e.set(tilt, i / count * Math.PI * 2 + ring * .5, 0); q.setFromEuler(e); s.setScalar(scale);
+      parts.push(chubbyPetalGeometry().applyMatrix4(m.compose(new THREE.Vector3(), q, s)));
+    }
+  });
+  const g = mergeGeometries(parts.map((p) => p.toNonIndexed()));
+  parts.forEach((p) => p.dispose());
+  return g;
+}
+
 /** 荷叶：带缺口的厚圆叶，顶面亮绿、侧面深绿、深绿描边，在水面轻轻起伏。 */
 export function createLilyPads({ pads = [[1.6, .6, .32]], seed = 41, color = TOON_LILY.top, flower = true } = {}) {
   const r = rng(seed), group = new THREE.Group(), items = [];
@@ -310,17 +343,16 @@ export function createLilyPads({ pads = [[1.6, .6, .32]], seed = 41, color = TOO
     group.add(pad); items.push({ mesh: pad, phase: r() * 6 });
   }
   if (flower) {
-    const petal = petalGeometry({ length: .16, width: .085, cup: .9 });
-    const pm = new THREE.MeshStandardMaterial({ color: '#ffd4de', roughness: .5, side: THREE.DoubleSide });
     const lotus = new THREE.Group();
-    for (let ring = 0; ring < 2; ring++) for (let i = 0; i < 7; i++) {
-      const m = new THREE.Mesh(petal, pm); const a = i / 7 * Math.PI * 2 + ring * .45;
-      m.rotation.set(0, 0, 0); m.rotateY(a); m.rotateX(-(.35 + ring * .5)); m.scale.setScalar(1 - ring * .25);
-      lotus.add(m);
-    }
-    const heart = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8), new THREE.MeshStandardMaterial({ color: '#f2c94c', roughness: .6 }));
-    heart.position.y = .03; lotus.add(heart);
-    const [x, z] = pads[0]; lotus.position.set(x - .05, .05, z + .02); lotus.scale.setScalar(.9);
+    const petals = new THREE.Mesh(lotusGeometry(), new THREE.MeshStandardMaterial({ color: TOON_LOTUS.petal, roughness: .6 }));
+    petals.userData.noOutline = true;
+    petals.add(solidHull(petals.geometry, TOON_LOTUS.outline, TOON_LOTUS.outlineWidth, 1));
+    const heartGeo = new THREE.SphereGeometry(TOON_LOTUS.heart, 14, 10);
+    const heart = new THREE.Mesh(heartGeo, new THREE.MeshStandardMaterial({ color: '#ffd23f', roughness: .6 }));
+    heart.position.y = TOON_LOTUS.heart * .9; heart.userData.noOutline = true;
+    heart.add(solidHull(heartGeo, '#9a5a12', TOON_LOTUS.outlineWidth, 1));
+    lotus.add(petals, heart);
+    const [x, z] = pads[0]; lotus.position.set(x - .05, .05, z + .02);
     group.add(lotus); items.push({ mesh: lotus, phase: 1.3 });
   }
   return { object: group, update(t) { for (const it of items) { it.mesh.position.y = Math.sin(t * .9 + it.phase) * .006 + (it.mesh.isGroup ? .05 : 0); it.mesh.rotation.z = Math.sin(t * .7 + it.phase) * .02; } } };

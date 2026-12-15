@@ -1,123 +1,8 @@
 [
   {
-    "route": "m/zodiac@sheet",
-    "viewport": "393x852",
-    "file": "m-zodiac-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@sheet2",
-    "viewport": "393x852",
-    "file": "m-zodiac-sheet2-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@sheet",
-    "viewport": "430x932",
-    "file": "m-zodiac-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@sheet2",
-    "viewport": "430x932",
-    "file": "m-zodiac-sheet2-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@sheet",
-    "viewport": "393x852",
-    "file": "ink-m-zodiac-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@tab1-sheet",
-    "viewport": "393x852",
-    "file": "ink-m-zodiac-tab1-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@sheet",
-    "viewport": "430x932",
-    "file": "ink-m-zodiac-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/zodiac@tab1-sheet",
-    "viewport": "430x932",
-    "file": "ink-m-zodiac-tab1-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
     "route": "m/caiyun",
     "viewport": "393x852",
     "file": "m-caiyun-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/yinyuan",
-    "viewport": "393x852",
-    "file": "m-yinyuan-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -137,20 +22,9 @@
     "errors": []
   },
   {
-    "route": "m/yinyuan",
-    "viewport": "430x932",
-    "file": "m-yinyuan-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/runes@sheet",
+    "route": "m/crystal",
     "viewport": "393x852",
-    "file": "m-runes-sheet-393x852.png",
+    "file": "m-crystal-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -159,39 +33,13 @@
     "errors": []
   },
   {
-    "route": "m/tarot@sheet",
-    "viewport": "393x852",
-    "file": "m-tarot-sheet-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": [
-        "chip"
-      ]
-    },
-    "errors": []
-  },
-  {
-    "route": "m/runes@sheet",
+    "route": "m/crystal",
     "viewport": "430x932",
-    "file": "m-runes-sheet-430x932.png",
+    "file": "m-crystal-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
       "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/tarot@sheet",
-    "viewport": "430x932",
-    "file": "m-tarot-sheet-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": [
-        "chip"
-      ]
     },
     "errors": []
   }

@@ -35,3 +35,20 @@ test('荷叶花仍然浮在叶面上', () => {
   const lotus = l.object.children.find((c) => c.isGroup);
   assert.ok(lotus && lotus.position.y >= .04);
 });
+test('荷花放大成胖花瓣、单面、带描边（第 112 轮）', async () => {
+  const { TOON_LOTUS, lotusGeometry } = await import('../src/ui/stage/atmosphere.js');
+  const l = createLilyPads({ pads: [[0, 0, .32]] });
+  const lotus = l.object.children.find((c) => c.isGroup);
+  const petals = lotus.children.find((c) => c.isMesh && c.material.color.getHexString() === TOON_LOTUS.petal.slice(1));
+  assert.ok(petals, '花瓣合成一个网格');
+  assert.equal(petals.material.side, 0, '花瓣单面，不再是双面薄片');
+  const hull = petals.children.find((c) => c.userData.outline);
+  assert.ok(hull && hull.material.side === 1, '花瓣有描边外壳');
+  assert.equal('#' + hull.material.color.getHexString(), TOON_LOTUS.outline);
+  const heart = lotus.children.find((c) => c !== petals);
+  assert.ok(heart.children.some((c) => c.userData.outline), '花心也有描边');
+  const g = lotusGeometry(); g.computeBoundingBox();
+  const size = g.boundingBox.max.clone().sub(g.boundingBox.min);
+  assert.ok(size.x >= .32 * .9, `整朵约荷叶一半以上宽（${size.x.toFixed(2)}）`);
+  assert.ok(size.y >= .12, '花瓣立起来，看得出是花');
+});
