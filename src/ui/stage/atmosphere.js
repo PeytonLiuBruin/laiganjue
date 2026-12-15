@@ -1,6 +1,7 @@
 // 氛围：随皮肤变化的天空与雾、风场、随风飘的粒子（花瓣 / 落叶 / 金尘 / 微尘）、
 // 岸边芦苇、浮萍荷叶、远山，以及只挂在指定材质上的柔光晕。
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rng, noise, petalGeometry, softDot, toonMountain, TOON_MOUNTAIN } from './organic.js';
 
 /** 每套皮肤的天空、雾、水色与光照强度。 */
@@ -256,16 +257,56 @@ export function createReeds({ spots = [[-2.2, -1.25, -.6]], perSpot = TOON_REED.
   return { object: mesh, update(t, wind) { uniforms.time.value = t; uniforms.wind.value = wind.strength; } };
 }
 
-/** 荷叶：带缺口、边缘微翘的圆叶，在水面轻轻起伏。 */
-export function createLilyPads({ pads = [[1.6, .6, .32]], seed = 41, color = '#5d8f45', flower = true } = {}) {
+/**
+ * 卡通荷叶参数（第 111 轮）：原来是双面薄圆片、暗橄榄绿、没有描边，远看像一张纸。
+ * 改成带缺口的厚圆片：顶面亮草绿、侧面深一档，外圈深绿描边，和芦苇、落叶同一套。
+ */
+export const TOON_LILY = { top: '#66b843', side: '#3f8a2c', outline: '#2c4f1c', outlineWidth: .014, depth: .12, notch: .3, curl: .1 };
+
+/** 厚荷叶：一张带 V 形缺口的圆饼，向上挤出成厚片，边缘微翘。半径 1，原点在中心、底面略低于水面。 */
+export function lilyPadGeometry({ depth = TOON_LILY.depth, notch = TOON_LILY.notch, curl = TOON_LILY.curl } = {}) {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.absarc(0, 0, 1, notch, Math.PI * 2 - notch, false);
+  shape.lineTo(0, 0);
+  const g = new THREE.ExtrudeGeometry(shape, { depth, curveSegments: 40, bevelEnabled: true, bevelThickness: .04, bevelSize: .05, bevelSegments: 2 });
+  g.rotateX(-Math.PI / 2); g.translate(0, -depth * .45, 0);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const d = Math.min(1, Math.hypot(p.getX(i), p.getZ(i))); p.setY(i, p.getY(i) + d ** 4 * curl); }
+  g.computeVertexNormals();
+  return g;
+}
+
+/** 单个网格的描边外壳：按位置合并顶点后重算法线，挤出硬边处描边不裂开。width 是世界单位。 */
+function solidHull(geo, color, width, scale) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', geo.attributes.position.clone());
+  if (geo.index) g.setIndex(geo.index.clone());
+  const merged = mergeVertices(g, 1e-4); g.dispose(); merged.computeVertexNormals();
+  const mat = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide, fog: true });
+  mat.userData.outline = true;
+  const u = { hullWidth: { value: width / scale } };
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.hullWidth = u.hullWidth;
+    sh.vertexShader = 'uniform float hullWidth;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\ttransformed += normalize(normal) * hullWidth;');
+  };
+  mat.customProgramCacheKey = () => 'solidHull';
+  const hull = new THREE.Mesh(merged, mat);
+  hull.userData.outline = true; hull.castShadow = false; hull.receiveShadow = false; hull.raycast = () => {};
+  return hull;
+}
+
+/** 荷叶：带缺口的厚圆叶，顶面亮绿、侧面深绿、深绿描边，在水面轻轻起伏。 */
+export function createLilyPads({ pads = [[1.6, .6, .32]], seed = 41, color = TOON_LILY.top, flower = true } = {}) {
   const r = rng(seed), group = new THREE.Group(), items = [];
-  const mat = new THREE.MeshStandardMaterial({ color, roughness: .45, side: THREE.DoubleSide });
+  const top = new THREE.MeshStandardMaterial({ color, roughness: .7 });
+  const side = new THREE.MeshStandardMaterial({ color: TOON_LILY.side, roughness: .8 });
+  top.userData.noOutline = side.userData.noOutline = true;
+  const geo = lilyPadGeometry();
   for (const [x, z, size] of pads) {
-    const g = new THREE.CircleGeometry(1, 40, .22, Math.PI * 2 - .44); g.rotateX(-Math.PI / 2);
-    const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const d = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, d ** 4 * .08 + Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * 5) * d ** 3 * .02); }
-    g.computeVertexNormals();
-    const pad = new THREE.Mesh(g, mat); pad.scale.setScalar(size); pad.position.set(x, 0, z); pad.rotation.y = r() * 6.28;
+    const pad = new THREE.Mesh(geo, [top, side]); pad.scale.setScalar(size); pad.position.set(x, 0, z); pad.rotation.y = r() * 6.28;
+    pad.userData.noOutline = true;
+    pad.add(solidHull(geo, TOON_LILY.outline, TOON_LILY.outlineWidth, size));
     group.add(pad); items.push({ mesh: pad, phase: r() * 6 });
   }
   if (flower) {
@@ -279,10 +320,10 @@ export function createLilyPads({ pads = [[1.6, .6, .32]], seed = 41, color = '#5
     }
     const heart = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8), new THREE.MeshStandardMaterial({ color: '#f2c94c', roughness: .6 }));
     heart.position.y = .03; lotus.add(heart);
-    const [x, z] = pads[0]; lotus.position.set(x - .05, .02, z + .02); lotus.scale.setScalar(.9);
+    const [x, z] = pads[0]; lotus.position.set(x - .05, .05, z + .02); lotus.scale.setScalar(.9);
     group.add(lotus); items.push({ mesh: lotus, phase: 1.3 });
   }
-  return { object: group, update(t) { for (const it of items) { it.mesh.position.y = Math.sin(t * .9 + it.phase) * .006 + (it.mesh.isGroup ? .02 : 0); it.mesh.rotation.z = Math.sin(t * .7 + it.phase) * .02; } } };
+  return { object: group, update(t) { for (const it of items) { it.mesh.position.y = Math.sin(t * .9 + it.phase) * .006 + (it.mesh.isGroup ? .05 : 0); it.mesh.rotation.z = Math.sin(t * .7 + it.phase) * .02; } } };
 }
 
 /**

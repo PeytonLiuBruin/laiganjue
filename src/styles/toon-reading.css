@@ -117,7 +117,9 @@
   font: 800 11px/1.6 var(--font-round, var(--font-sans));
   letter-spacing: .04em;
 }
-.m-tarot .tr-tag { border-color: color-mix(in srgb, var(--accent-text) 55%, transparent); }
+/* 正位两边同色（第 111 轮）：卢恩原来是灰字灰边，塔罗是主色，统一成主色字、半透明主色描边 */
+.m-runes .rn-tag,
+.m-tarot .tr-tag { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent-text) 55%, transparent); }
 .m-runes .rn-tag.rev,
 .m-tarot .tr-tag.rev { border-color: var(--seal); color: var(--seal); }
 .m-runes .rn-sec-latin,

@@ -3135,3 +3135,29 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 111 轮 · 2026-12-15 08:54 UTC 起（PST 00:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 cfd2bfd（第 110 轮），主目录 HEAD 仍停在 3c52073、落后 37 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟 2.0，低于 5，按计划拍 WebGL 荷叶。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 cfd2bfd。
+
+完成的待办（2 项）：
+- ✅ P2「WebGL 舞台荷叶是双面平面、没有描边」：先用 `stage-gallery.mjs` 拍摇钱树、同心结舞台，荷叶是暗橄榄绿薄片、没有描边，贴在水面上像纸。`atmosphere.js` 新增 `TOON_LILY` 与 `lilyPadGeometry`：带 V 形缺口的圆饼挤出成厚片，倒角、边缘上翘，顶面草绿、侧面深绿两种材质，外壳描边与芦苇同色。第一版顶面 #7ccf4a、厚 0.16，玄墨皮肤下发荧光、抢了摇钱树的戏，第二版压到 #66b843、厚 0.12，和树冠同一档绿。荷花底座从 0.02 抬到 0.05，免得陷进厚叶。新测试 `tests/toon-lily.test.mjs`。
+- ✅ P2「卢恩与塔罗正位胶囊配色不一致」（第 110 轮记录）：`toon-reading.css` 两边正位统一成主色字、55% 主色描边，逆位照旧印章红。新测试 `tests/rune-tarot-tag.test.mjs`。
+
+改动文件：`src/ui/stage/atmosphere.js`，`src/styles/toon-reading.css`，`tests/toon-lily.test.mjs`（新），`tests/rune-tarot-tag.test.mjs`（新），`TODO.md` 三行，`visual-direction.md` 两行，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 713 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 8 张：财运、姻缘首屏（WebGL），卢恩、塔罗抽屉顶部（`--no-webgl`）。`iphone-shots.mjs` 报告都 ok、页面无横向溢出、无报错，塔罗的 chip 标记和前几轮一样是可横滑的胶囊行。过目：荷叶缺口、厚边、深绿描边都看得清，和芦苇、树冠是一套。这次卢恩抽到正位，正位胶囊已是主色，和塔罗一致。上一轮的 8 张图已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 新记一项 P2：荷叶上的荷花太小、花瓣没有描边。
+
+下一轮计划：Mac 负载低于 5 时改荷花（放大、单面厚瓣带描边，或者去掉）。负载高就 `--no-webgl` 复查八字、黄历抽屉中段。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
