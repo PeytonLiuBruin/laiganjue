@@ -66,17 +66,6 @@
     "errors": []
   },
   {
-    "route": "m/crystal",
-    "viewport": "393x852",
-    "file": "m-crystal-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
     "route": "m/runes",
     "viewport": "393x852",
     "file": "m-runes-393x852.png",
@@ -99,17 +88,6 @@
     "errors": []
   },
   {
-    "route": "m/crystal",
-    "viewport": "430x932",
-    "file": "m-crystal-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
     "route": "m/runes",
     "viewport": "430x932",
     "file": "m-runes-430x932.png",
@@ -124,6 +102,28 @@
     "route": "m/runes@tab1",
     "viewport": "430x932",
     "file": "m-runes-tab1-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/crystal",
+    "viewport": "393x852",
+    "file": "m-crystal-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/crystal",
+    "viewport": "430x932",
+    "file": "m-crystal-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

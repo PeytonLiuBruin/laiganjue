@@ -83,16 +83,20 @@ function glass(p,center,radius,s,time){
   c.strokeStyle=BALL_2D.outline;c.lineWidth=Math.max(BALL_2D.outlineWidth,BALL_2D.outlineWidth*pt[3]);
   c.beginPath();c.arc(pt[0],pt[1],r,0,TAU);c.stroke();
 }
+/** 水晶球托圈线宽：2 以上时 line() 会自动加深色轮廓。 */
+export const BALL_BASE_RING = 3.2;
 export function drawBall(p,s,time){
   // 第 43 轮：底座和 3D 版（第 21 轮）一样改哑光紫配金边，原来跟着皮肤的青铜色，卡通化后是一块发亮的橙色
   const metal='#8a5cf0',stone='#ffc93c';
   p.shadow([0,-133,0],95,.22);
+  // 第 118 轮：底座改硬边三段明暗（banded），原来逐面渐变在颈部与底盘右侧拉出细竖纹。
+  // 球与底座之间的金色托圈从 1px 细线改 BALL_BASE_RING 粗描边圈，和卡通球体一套。
   p.mesh(cached('ball-base'+metal+stone,()=>[
     ...lathe([[0,-130],[66,-130],[72,-125],[70,-119],[48,-115],[34,-104],[31,-87],[47,-80],[0,-80]],metal),
     ...lathe([[0,-129],[62,-129],[62,-126],[0,-126]],stone),
-  ]));
+  ]),{banded:true});
   glass(p,[0,16,0],94,s,time);
-  p.ring(46,-79,stone,.9);
+  p.ring(46,-79,stone,1,BALL_BASE_RING);
 }
 
 export function drawPendulum(p,s,time){

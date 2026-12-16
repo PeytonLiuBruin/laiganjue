@@ -44,6 +44,19 @@ export function shadeColor(color, n) {
   col = mix(col, RIM, smooth(.78, .99, 1 - n[2]) * .16);
   return css(col);
 }
+/**
+ * 硬边分段明暗（第 118 轮）：只按受光量分三档，同一档的面颜色完全一样，
+ * 车削体（水晶球底座这类 64 条竖面拼成的器物）不再出现一条条竖纹。
+ * 不加镜面高光与轮廓光，那两项是逐面渐变，正是条纹的来源。
+ */
+export const BAND_STOPS = { dark: .42, light: .78 };
+export function bandColor(color, n) {
+  const base = rgb(color), wrap = clamp01((dot(n, LIGHT) + .45) / 1.45);
+  const dark = mix(base.map(v => v * .6), SHADOW_TINT, .17), lit = mix(base, WARM, .07);
+  if (wrap < BAND_STOPS.dark) return css(dark);
+  if (wrap < BAND_STOPS.light) return css(mix(dark, lit, .62));
+  return css(lit);
+}
 export function createPainter(c, width, height, { pitch=.12, yaw=0, palette=DEFAULT_PALETTE }={}) {
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),fit=Math.min(width/350,height/340,1.22);
   const toon = palette.toon !== false, outline = palette.outline || DEFAULT_PALETTE.outline, ow = 2.6 * Math.max(.75, fit);
@@ -52,7 +65,7 @@ export function createPainter(c, width, height, { pitch=.12, yaw=0, palette=DEFA
   function path(points, close=true) {
     c.beginPath(); points.forEach((p,i) => i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); if(close)c.closePath();
   }
-  function mesh(faces, { outlined = toon } = {}) {
+  function mesh(faces, { outlined = toon, banded = false } = {}) {
     const visible=faces.map(f=>({...f, n:view(f.normal), depth:f.points.reduce((s,p)=>s+view(p)[2],0)/f.points.length})).filter(f=>f.n[2]>.001).sort((a,b)=>a.depth-b.depth);
     const shapes = visible.map(f => f.points.map(project));
     if (outlined) {
@@ -63,7 +76,7 @@ export function createPainter(c, width, height, { pitch=.12, yaw=0, palette=DEFA
     }
     visible.forEach((f, i) => {
       path(shapes[i]);
-      if (toon) c.fillStyle = shadeColor(f.color, f.n);
+      if (toon) c.fillStyle = banded ? bandColor(f.color, f.n) : shadeColor(f.color, f.n);
       else { const lit=.60+Math.max(0,dot(f.n,[-.35,.5,.79]))*.45; c.fillStyle=css(rgb(f.color).map(v=>v*lit)); }
       c.fill(); c.strokeStyle=c.fillStyle; c.lineWidth=.7; c.stroke();
     });
@@ -80,8 +93,8 @@ export function createPainter(c, width, height, { pitch=.12, yaw=0, palette=DEFA
     }
     c.restore();
   }
-  function ring(radius,y,color=palette.metal,opacity=1) {
-    line(Array.from({length:97},(_,i)=>[Math.sin(i/96*Math.PI*2)*radius,y,-Math.cos(i/96*Math.PI*2)*radius]),color,1,opacity);
+  function ring(radius,y,color=palette.metal,opacity=1,width=1) {
+    line(Array.from({length:97},(_,i)=>[Math.sin(i/96*Math.PI*2)*radius,y,-Math.cos(i/96*Math.PI*2)*radius]),color,width,opacity);
   }
   function text(value,position,{size=14,color=palette.text,u=[1,0,0],v=[0,1,0],weight=500,alpha=1,stroke=toon&&weight>=700?edgeColor(color):null,depth=toon&&weight>=700}={}) {
     const p=project(position),pu=project(add(position,u)),pv=project(add(position,v));

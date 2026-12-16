@@ -48,3 +48,28 @@ test('球体颜色和浅色天空拉得开：亮段与天空 #8fd3ff 色相不�
   };
   for (const c of [BALL_2D.mid, BALL_2D.shade]) assert.ok(Math.abs(hue(c) - hue('#8fd3ff')) > 40, c);
 });
+
+// 第 118 轮：底座硬边三段明暗，金色托圈加粗
+import { bandColor, BAND_STOPS } from '../src/ui/models/painter.js';
+import { BALL_BASE_RING } from '../src/ui/models/objects.js';
+
+test('底座分段明暗只有三种颜色，不再逐面渐变出竖纹', () => {
+  const colors = new Set();
+  for (let i = 0; i < 64; i++) {
+    const a = i / 64 * Math.PI * 2;
+    for (const y of [-.9, -.3, 0, .4, .9]) {
+      const k = Math.sqrt(1 - y * y);
+      colors.add(bandColor('#8a5cf0', [Math.cos(a) * k, y, Math.sin(a) * k]));
+    }
+  }
+  assert.ok(colors.size <= 3, `实际 ${colors.size} 种`);
+  assert.ok(BAND_STOPS.dark < BAND_STOPS.light);
+});
+
+test('水晶球底座用 banded 网格，托圈 2px 以上并带深色轮廓', () => {
+  assert.ok(BALL_BASE_RING >= 2);
+  const { ctx, strokes } = fakeCanvas();
+  drawBall(createPainter(ctx, 360, 360), { progress: 0 }, 0);
+  assert.ok(strokes.some((s) => s.color === '#ffc93c' && s.width >= 2), '金色托圈加粗');
+  assert.ok(!strokes.some((s) => s.color === '#ffc93c' && s.width < 2), '没有 1px 金线');
+});
