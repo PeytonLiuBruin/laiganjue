@@ -78,7 +78,7 @@ export function createPainter(c, width, height, { pitch=.12, yaw=0, palette=DEFA
       path(shapes[i]);
       if (toon) c.fillStyle = banded ? bandColor(f.color, f.n) : shadeColor(f.color, f.n);
       else { const lit=.60+Math.max(0,dot(f.n,[-.35,.5,.79]))*.45; c.fillStyle=css(rgb(f.color).map(v=>v*lit)); }
-      c.fill(); c.strokeStyle=c.fillStyle; c.lineWidth=.7; c.stroke();
+      c.fill(); c.strokeStyle=c.fillStyle; c.lineWidth=banded ? 1.4 : .7; c.lineJoin='round'; c.stroke();
     });
   }
   /** 线条：绳索、木杆、枝干。粗线带轮廓，shine 时沿上缘加一道细高光。 */

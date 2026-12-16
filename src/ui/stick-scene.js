@@ -51,7 +51,8 @@ export function paintStickScene(c, width, height, sim, label = '') {
     const tip = transformed(box(dim.w + .2, dim.tip, dim.d + .2), [0,0,0,1], [0,b.length/2-dim.tip/2,0]).map(f => ({...f,color:red}));
     faces.push(...transformed([...stick, ...tip], q, position));
   }
-  p.mesh(faces);
+  // 第 119 轮：签筒 40 条竖面逐面渐变在右侧拉出竖纹，签筒与签条同一次深度排序，整体改硬边三段明暗。
+  p.mesh(faces, { banded: true });
   const labelPos = add(rotate([0,0,sim.kind === 'omikuji' ? 34 : 42.5], tq), tp);
   const u = rotate([1,0,0], tq), v = rotate([0,1,0], tq);
   const title = sim.kind === 'omikuji' ? ['御','神','签'] : ['灵','签'];

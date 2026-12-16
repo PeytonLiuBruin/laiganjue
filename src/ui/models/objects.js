@@ -16,7 +16,8 @@ export const COMPASS_2D = {
 export function drawCompass(p,s){
   const C=COMPASS_2D, q=axisAngle([0,1,0],-(s.angle||0)*Math.PI/180);
   p.shadow([0,-24,0],136);
-  p.mesh(cached('compass-body',()=>lathe([[0,-16],[111,-16],[123,-10],[125,-3],[123,3],[113,8],[0,8]],C.rim)));
+  // 第 119 轮：盘身、灵摆底盘、天球底座这类多面车削体改硬边三段明暗（banded），逐面渐变在侧面拉出细竖纹与台阶。
+  p.mesh(cached('compass-body',()=>lathe([[0,-16],[111,-16],[123,-10],[125,-3],[123,3],[113,8],[0,8]],C.rim)),{banded:true});
   const plate=point=>rotate(point,q), u=rotate([1,0,0],q), v=rotate([0,0,-1],q), Y=9.2;
   const circle=(r,y=Y)=>Array.from({length:72},(_,i)=>plate([Math.sin(i/72*TAU)*r,y,-Math.cos(i/72*TAU)*r]));
   const [b0,b1,b2,b3,b4]=C.bands.map(k=>k*C.R);
@@ -102,7 +103,7 @@ export function drawBall(p,s,time){
 export function drawPendulum(p,s,time){
   const {metal,stone,accent,ink:text}=p.palette,bob=pendulumPosition(s.x,s.y),anchor=[0,126,0];
   p.shadow([0,-96,0],130);
-  p.mesh(cached('pend-board'+metal+stone,()=>lathe([[0,-81],[116,-81],[121,-77],[121,-72],[115,-68],[0,-68]],stone)));
+  p.mesh(cached('pend-board'+metal+stone,()=>lathe([[0,-81],[116,-81],[121,-77],[121,-72],[115,-68],[0,-68]],stone)),{banded:true});
   for(const radius of[113,101,62,30])p.ring(radius,-67.5,metal,.65);
   p.line([[-91,-67,0],[91,-67,0]],metal,.8,.5);p.line([[0,-67,-87],[0,-67,87]],metal,.8,.5);
   const label=(value,position,selected)=>p.text(value,position,{size:16,u:[1,0,0],v:[0,0,-1],color:selected?accent:text,weight:selected?700:400});
@@ -128,7 +129,7 @@ export function drawSky(p,s,time){
   const {metal,stone,accent,text}=p.palette;
   const yaw=Math.sin(time*.10)*.08,rot=axisAngle([0,1,0],yaw);
   p.shadow([0,-136,0],86);
-  p.mesh(cached('sky-base'+metal+stone,()=>lathe([[0,-135],[57,-135],[62,-130],[55,-123],[22,-118],[12,-106],[12,-96],[0,-96]],metal)));
+  p.mesh(cached('sky-base'+metal+stone,()=>lathe([[0,-135],[57,-135],[62,-130],[55,-123],[22,-118],[12,-106],[12,-96],[0,-96]],metal)),{banded:true});
   const rings=cached('sky-rings'+metal,()=>[
     ...torus(106,2.1,metal,axisAngle([1,0,0],.40)),
     ...torus(109,1.8,metal,axisAngle([0,1,0],1.02)),

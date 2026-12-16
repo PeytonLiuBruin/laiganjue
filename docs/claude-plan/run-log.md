@@ -3350,3 +3350,30 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 119 轮 · 2026-12-16 14:54 UTC 起（PST 06:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 e481025（第 118 轮），主目录 HEAD 仍停在 3c52073、落后 45 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。本次会话没有挂载文件夹，改用 Desktop Commander 在 Mac 上执行命令。Mac 负载 1 分钟 2.8。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 e481025，截图全部关 WebGL。
+
+完成的待办（1 项，连带一处新发现）：
+- ✅ P2「其他 2D 车削器物检查竖纹」（上一轮计划）：写了临时探针把十件 2D 器物各画一遍放大看。罗盘盘身、灵摆底盘、天球底座、红线玉璧、摇钱树花盆有细竖纹或一格一格的台阶，改 `{ banded: true }`。toon2d 截图里灵签筒右侧也有竖纹，签筒和签条是同一次深度排序，整体改 banded，御神签筒一起变成干净的两段明暗。
+- 顺带修好：banded 面之间原来露出深色细接缝（下层轮廓色透出来），盖缝描边从 0.7 加到 1.4。加宽后天球底座两端冒出尖刺，接头改圆角后消失。
+- TODO 新增 P2「天球生肖铜牌正面有细放射线」，visual-direction.md 第 3 节补一行 banded 的适用范围。
+
+改动文件：`src/ui/models/painter.js`，`src/ui/models/objects.js`，`src/ui/models/fortune.js`，`src/ui/stick-scene.js`，`tests/lathe-banded-2d.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 736 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 12 张（`--no-webgl`）：风水罗盘、灵摆、星座天球、合婚红线、财运摇钱树、灵签筒。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错（星座页的 chip 标记是星座横向滚动行，和以前一样）。过目：各器物侧面是整块硬边暗段，没有竖纹、接缝和尖刺，正面亮度没变。上一轮的水晶球 4 张已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 天球生肖铜牌放射细线已记进 TODO。
+
+下一轮计划：做「天球生肖铜牌正面有细放射线」，再用玄墨皮肤把本轮几件器物截一次，确认深色皮肤下 banded 暗段不发黑。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

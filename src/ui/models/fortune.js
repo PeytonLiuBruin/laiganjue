@@ -129,7 +129,7 @@ export function drawThread(p, s, time) {
   for (const x of [-100, 100]) {
     const y = -4 + (x < 0 ? bob : -bob), r = axisAngle([0, 1, 0], x < 0 ? .42 : -.42), o = [x, y, 0];
     p.shadow([x, -104, 0], 52, .14);
-    p.mesh(transformed(bi, r, o));
+    p.mesh(transformed(bi, r, o), { banded: true });
     for (let i = 0; i < 12; i++) {
       const a = i / 12 * TAU + .26, rr = i % 2 ? 23 : 32;
       p.blob(add(o, rotate([Math.cos(a) * rr, Math.sin(a) * rr, 6.4], r)), 2.6, C.jadeLight, { outlined: false, shine: false, shade: .78 });
@@ -261,7 +261,7 @@ export function drawTree(p, s, time) {
   p.mesh(cached('tree-pot', () => [
     ...lathe([[0, -122], [34, -122], [46, -114], [52, -102], [50, -92], [0, -92]], C.red, 36),
     ...lathe([[0, -94], [55, -94], [58, -89], [54, -84], [0, -84]], C.gold, 36),
-  ]));
+  ]), { banded: true }); // 第 119 轮：花盆改硬边三段明暗，原来 36 条竖面一格一格变亮成台阶
   p.mesh(cached('tree-soil', () => lathe([[0, -86], [50, -86], [50, -85], [0, -85]], '#6e4127', 36)), { outlined: false });
   p.text('福', [0, -106, 52], { size: 20, color: C.gold, weight: 800, u: [1, 0, 0], v: [0, 1, 0] });
   const bend = point => rotate(point, axisAngle([0, 0, 1], sway * clamp((point[1] + 86) / 150)));
