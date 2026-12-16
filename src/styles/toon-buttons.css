@@ -406,3 +406,30 @@
 }
 .view-module .hint-glyph { width: 22px; height: 22px; }
 .view-module .hint-glyph svg { width: 22px; height: 22px; }
+
+/* 第 117 轮：水晶球提示行 .cr-hint 没带 .hint 类，还是 12px 常规细字，
+   右边 44px 的擦拭进度条不擦时透明却占着横向位置，整句往左偏约 27px，和卢恩、签筒那种居中提示行对不齐。
+   改成同一套圆体 700 13px，进度条挂到字下方绝对定位，不再占位。 */
+.m-crystal .cr-hint {
+  position: relative;
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+.m-crystal .cr-hint-track {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  margin-left: -22px;
+}
+
+/* 第 117 轮：卢恩布面上的槽位小字（此刻、过去、现在、未来…）还是 11px 宋体常规字，
+   在紫色布面上只靠 1px 描边撑着，显得细碎。改圆体 800 12px，左边补一格字距让字真正居中。 */
+.m-runes .rn-slot-label {
+  font-family: var(--font-round, var(--font-sans));
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: .2em;
+  padding-left: .2em;
+}
