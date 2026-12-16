@@ -1,46 +1,68 @@
 [
- {
-  "route": "m/almanac@sheetat-al-hgrid",
-  "viewport": "393x852",
-  "file": "m-almanac-sheetat-al-hgrid-393x852.png",
-  "overflow": {
-   "scrollW": 393,
-   "w": 393,
-   "bad": []
+  {
+    "route": "home@paywall",
+    "viewport": "393x852",
+    "file": "home-paywall-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
   },
-  "errors": []
- },
- {
-  "route": "m/almanac@sheetat-al-hgrid",
-  "viewport": "430x932",
-  "file": "m-almanac-sheetat-al-hgrid-430x932.png",
-  "overflow": {
-   "scrollW": 430,
-   "w": 430,
-   "bad": []
+  {
+    "route": "home@settings",
+    "viewport": "393x852",
+    "file": "home-settings-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
   },
-  "errors": []
- },
- {
-  "route": "m/almanac@sheetat-al-hgrid",
-  "viewport": "393x852",
-  "file": "ink-m-almanac-sheetat-al-hgrid-393x852.png",
-  "overflow": {
-   "scrollW": 393,
-   "w": 393,
-   "bad": []
+  {
+    "route": "m/yinyuan@read",
+    "viewport": "393x852",
+    "file": "m-yinyuan-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
   },
-  "errors": []
- },
- {
-  "route": "m/almanac@sheetat-al-hgrid",
-  "viewport": "430x932",
-  "file": "ink-m-almanac-sheetat-al-hgrid-430x932.png",
-  "overflow": {
-   "scrollW": 430,
-   "w": 430,
-   "bad": []
+  {
+    "route": "home@paywall",
+    "viewport": "430x932",
+    "file": "home-paywall-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
   },
-  "errors": []
- }
+  {
+    "route": "home@settings",
+    "viewport": "430x932",
+    "file": "home-settings-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/yinyuan@read",
+    "viewport": "430x932",
+    "file": "m-yinyuan-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  }
 ]

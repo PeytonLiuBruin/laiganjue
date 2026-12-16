@@ -25,5 +25,5 @@ test('姻缘、财运、事业、星座的速览都是 2px 描边加厚边的卡
   assert.match(card, /border:\s*2px solid/);
   assert.match(card, /box-shadow:\s*0 4px 0/);
   assert.match(css, /qlabel\)\s*\{[^}]*font:\s*800/);
-  assert.match(css, /border-top:\s*2px dashed/);
+  assert.match(css, /\+ \* \{\s*border-top:\s*2px solid var\(--line\)/);
 });

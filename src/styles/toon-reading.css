@@ -274,7 +274,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 8px 0 9px;
-  border-top: 2px dashed var(--line);
+  border-top: 2px solid var(--line); /* 第 116 轮：改实线 */
 }
 .m-yinyuan .yy-notes-list li:first-child { border-top: 0; }
 .m-yinyuan .yy-notes-list b {

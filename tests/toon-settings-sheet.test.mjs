@@ -31,7 +31,7 @@ test('体感手势是描边厚边小卡，左对齐，图标在描边小方块�
   assert.match(blockOf('.settings-body .setting-gestures'), /box-shadow: 0 4px 0 var\(--edge-color\)/);
   const row = blockOf('.settings-body .setting-gestures .hint');
   assert.match(row, /justify-content: flex-start/);
-  assert.match(row, /border-bottom: 2px dashed/);
+  assert.match(row, /border-bottom: 2px solid var\(--line\)/);
   assert.match(blockOf('.settings-body .setting-gestures .hint-glyph'), /border: 2px solid var\(--line-strong\)/);
 });
 

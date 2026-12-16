@@ -24,7 +24,7 @@
   padding: 8px 0;
 }
 :is(.m-yinyuan .yy-qrow, .m-caiyun .cy-qrow, .m-shiye .sy-qrow, .m-zodiac .zd-quick > *) + * {
-  border-top: 2px dashed var(--line);
+  border-top: 2px solid var(--line); /* 第 116 轮：速览行间改实线 */
 }
 :is(.m-yinyuan .yy-qlabel, .m-caiyun .cy-qlabel, .m-shiye .sy-qlabel, .m-zodiac .zd-qlabel) {
   font: 800 13px/1.3 var(--font-round, var(--font-sans));

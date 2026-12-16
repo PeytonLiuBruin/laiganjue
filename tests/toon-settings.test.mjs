@@ -11,9 +11,9 @@ test('设置页卡通样式在 toon-reading 之后、touch 之前引入', () => 
   assert.ok(a > 0 && b > a && c > b);
 });
 
-test('设置行标签圆体粗字，分隔线改虚线', () => {
+test('设置行标签圆体粗字，分隔线 2px 实线（第 116 轮由虚线改）', () => {
   assert.match(css, /\.setting-label \{[^}]*font: 800 16px/);
-  assert.match(css, /\.setting-row \{[^}]*border-bottom: 2px dashed/);
+  assert.match(css, /\.setting-row \{[^}]*border-bottom: 2px solid var\(--line\)/);
 });
 
 test('开关带描边厚边，滑块在 48×28 的开关里放得下', () => {

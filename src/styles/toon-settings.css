@@ -2,7 +2,7 @@
    设置行原来是 1px 细分隔线、常规字重标签、1px 细线开关，和付费卡、结果抽屉的厚边描边风格不搭。
    改为：行标签圆体 800，分隔线 2px 虚线，开关 2px 描边加 3px 厚边，滑块白底描边，打开时用主色并带深色厚边。 */
 .setting-row {
-  border-bottom: 2px dashed var(--line);
+  border-bottom: 2px solid var(--line); /* 第 116 轮：卡内行间改实线，虚线只留给空状态与签纸装饰 */
 }
 .setting-row:last-child { border-bottom: 0; }
 .setting-label {
@@ -84,7 +84,7 @@
   padding: 10px 0;
   text-align: left;
   text-wrap: pretty;
-  border-bottom: 2px dashed var(--line);
+  border-bottom: 2px solid var(--line); /* 第 116 轮：卡内行间改实线，虚线只留给空状态与签纸装饰 */
   color: var(--text);
   font: 700 14px/1.45 var(--font-round, var(--font-sans));
   letter-spacing: .02em;

@@ -3269,3 +3269,30 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+
+## 第 116 轮 · 2026-12-16 05:54 UTC 起（PST 21:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 6cf8ad4（第 115 轮），主目录 HEAD 仍停在 3c52073、落后 42 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。Mac 负载 1 分钟 3.4。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 6cf8ad4，截图全部关 WebGL。
+
+完成的待办（2 项）：
+- ✅ P2「扫一遍被选项行通用规则盖掉描边的 .chip」：计算样式探针扫 17 个玩法页首屏与结果抽屉（宣纸全部，玄墨首屏，玄墨下有 10 个抽屉没在探针时限内打开，抽屉里的胶囊样式不随皮肤改边框宽度，影响不大），没有别处被盖掉。静态扫 40 个 CSS 文件里给 `.chip` 加可见描边的 8 条规则，都已确认生效。新测试 `tests/toon-chip-border-guard.test.mjs` 登记这 8 条，以后新增 `.chip` 描边规则没登记就会失败。
+- ✅ P2（本轮新发现）「卡内行间还是 2px 虚线」：付费卡三条权益、设置行、体感手势、姻缘财运事业星座速览、姻缘流年图例改 2px 实线 `var(--line)`，与第 113 轮黄历细目一致。新测试 `tests/card-row-solid.test.mjs`，`toon-receipt`、`toon-settings`、`toon-settings-sheet` 三个旧测试同步改为实线。visual-direction.md 第 3 节加一行。
+
+改动文件：`src/styles/toon-paywall.css`，`src/styles/toon-settings.css`，`src/styles/toon-receipt.css`，`src/styles/toon-reading.css`，`tests/toon-chip-border-guard.test.mjs`（新），`tests/card-row-solid.test.mjs`（新），三个旧测试，`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 6 张（`--no-webgl`）：付费卡、设置、姻缘结果。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：权益三行、设置行和手势卡、速览四行的实线细而匀，和抽屉里的实线卡一套，文字没有截断。网页版付费卡价格显示「—」、开通按钮浅色不可点，是网页不卖的预期状态。上一轮的 4 张图已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 结果条 `toon-receipt` 之外还有几处卡内虚线（六爻 `liuyao/style.css` 327 行、黄历 `almanac/style.css` 768 行等模块旧样式），可能已被卡通层覆盖，下一轮用计算样式确认。
+
+下一轮计划：用计算样式扫各页「卡内行间仍是虚线」的元素，把被漏掉的改实线。继续 `--no-webgl` 复查首页、历史页这类很久没看的页面。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

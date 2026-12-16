@@ -17,7 +17,7 @@
   background: var(--surface-2); border: 2px solid var(--line-strong); box-shadow: 0 4px 0 var(--edge-color);
 }
 .pw-benefits li { align-items: center; gap: 12px; padding: 10px 0; }
-.pw-benefits li + li { border-top: 2px dashed var(--line); }
+.pw-benefits li + li { border-top: 2px solid var(--line); } /* 第 116 轮：虚线改实线，同抽屉分项 */
 .pw-benefits .pw-glyph {
   --g: #e8463c; --g-ink: #6e1712;
   width: 38px; height: 38px; border-radius: 12px;
