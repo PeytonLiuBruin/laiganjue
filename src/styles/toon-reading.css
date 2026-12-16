@@ -741,3 +741,33 @@
   font: 600 12px/1.7 var(--font-round, var(--font-sans));
   text-wrap: pretty;
 }
+
+/* —— 第 115 轮：黄历详解「时辰吉凶」十二时辰小格卡通化 ——
+   原来每格 1px 浅灰细边、地支宋体、干支天神与时段两行 9 到 10px 最浅灰，夹在描边厚边卡中间像旧版表格。
+   改成 2px 描边加 3px 厚边的圆角小卡，地支圆体 900，干支与时段圆体 700 深一档，吉凶字保留红绿。
+   当前时辰的主色描边在 toon-buttons.css（引入更晚、特异度更高），这里不重复。按下下沉 2px。 */
+.m-almanac .al-hgrid { gap: 8px 7px; padding-bottom: 3px; }
+.m-almanac .al-hgrid .al-hcell {
+  padding: 7px 3px 6px;
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface-strong);
+  box-shadow: 0 3px 0 var(--edge-color);
+  transition: transform .12s, box-shadow .12s;
+}
+.m-almanac .al-hgrid .al-hcell:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge-color); }
+.m-almanac .al-hgrid .al-hcell b {
+  font: 900 18px/1.2 var(--font-round, var(--font-sans));
+  color: var(--text);
+}
+.m-almanac .al-hgrid .al-hcell span {
+  margin-top: 1px;
+  font: 700 11px/1.45 var(--font-round, var(--font-sans));
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+.m-almanac .al-hgrid .al-hcell i { font-size: 12.5px; letter-spacing: .06em; }
+.m-almanac .al-hgrid .al-hcell small {
+  font: 700 10.5px/1.4 var(--font-round, var(--font-sans));
+  color: var(--text-2);
+}

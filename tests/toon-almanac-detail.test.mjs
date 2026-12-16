@@ -54,3 +54,14 @@ test('冲煞方位说明与罗盘进同一张描边厚边卡，罗盘线条加�
   assert.match(fn, /font-size="12" font-weight="800"/, '方位字 12px 800');
   assert.doesNotMatch(fn, /var\(--text-3\)/, '方位字不再用最浅一档灰');
 });
+
+test('十二时辰小格改描边厚边圆角小卡，地支圆体 900，小字深一档（第 115 轮）', async () => {
+  const sec = css.slice(css.indexOf('第 115 轮'));
+  assert.match(sec, /\.m-almanac \.al-hgrid \.al-hcell \{[^}]*border: 2px solid var\(--line-strong\)[^}]*border-radius: 12px[^}]*box-shadow: 0 3px 0 var\(--edge-color\)/);
+  assert.match(sec, /\.m-almanac \.al-hgrid \.al-hcell b \{[^}]*font: 900 18px/);
+  assert.match(sec, /\.m-almanac \.al-hgrid \.al-hcell span \{[^}]*color: var\(--text-2\)/);
+  assert.match(sec, /\.m-almanac \.al-hgrid \.al-hcell small \{[^}]*color: var\(--text-2\)/);
+  assert.doesNotMatch(sec, /--text-3/, '不再用最浅一档灰');
+  const btn = await readFile(new URL('../src/styles/toon-buttons.css', import.meta.url), 'utf8');
+  assert.match(btn, /\.m-almanac \.al-hgrid \.al-hcell\.now \{[^}]*border: 2px solid var\(--accent\)/, '当前时辰保留主色描边');
+});

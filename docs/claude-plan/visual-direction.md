@@ -189,3 +189,4 @@
 - 皮肤色卡（`toon-settings.css`）：--surface 底，2px --line-strong 描边，圆角 18px，`0 4px 0 --edge-color` 厚边，名字圆体 800 15px 字距 .08em，按下下移 3px。选中卡 --accent 描边，`0 4px 0` --accent 60% 混黑厚边，底色 --accent 7%，右上角 26px 圆形勾（--accent 底、2px 深色描边、白色 3.4 粗对勾 SVG、2px 下沉影）。「免费」「已解锁」--surface 底 2px --line-strong 描边胶囊，「Pro · 试穿」金底加 2px --c-gold-deep 描边，标签字圆体 800 11px。
 - 新手引导说明行：--surface 底，2px --line-strong 描边，`0 3px 0 --edge-color` 厚边。
 - 第 114 轮：图形类分段（如黄历冲煞罗盘）也和说明一起放进描边厚边卡。卡内的 SVG 图形线条不少于 2.5px，主圈 3px，盘面用 `color-mix(in srgb, var(--accent) 8%, var(--surface))` 浅主色底，不用虚线，文字标注圆体 800、颜色不浅于 `--text-2`，图上的圆点标记带 2px `--edge-color` 描边。
+- 第 115 轮：表格式小格（如黄历十二时辰）也按卡通小卡画，每格 2px `--line-strong` 描边加 `0 3px 0 var(--edge-color)` 厚边、圆角 12px、`--surface-strong` 实底，主字圆体 900，辅助小字圆体 700 用 `--text-2`，不用 `--text-3` 最浅灰，格间距不小于 7px 给厚边留位置。
