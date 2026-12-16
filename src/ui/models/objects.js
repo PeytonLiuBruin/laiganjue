@@ -100,13 +100,32 @@ export function drawBall(p,s,time){
   p.ring(46,-79,stone,1,BALL_BASE_RING);
 }
 
+// 第 121 轮：灵摆 2D 回退画法和其他描边卡通器物一套。盘沿加深色轮廓圈，盘面刻线加粗，
+// 「是 / 否」改 800 粗白字深描边并立在盘面上，水晶锥从灰蓝 #afbbca 改饱和薰衣草紫（和水晶球同色），toon=false 时保持旧样子。
+export const PENDULUM_2D = {
+  rimOutline: '#3a2410', rimWidth: 2.6, ringWidth: 2, crossWidth: 1.6,
+  // 字立在盘面上（v 朝上）：平贴在盘面时透视把字压扁，描边糊成一团。白字深描边，选中项换主色。
+  label: { size: 19, weight: 800, selectedWeight: 900, lift: 9, fill: '#ffffff' },
+  crystal: '#b8a4ff',
+};
+/** 盘底前半圈（z>0）的深色轮廓线，后半圈被盘身挡住不画。 */
+export const PENDULUM_BASE_FRONT=Array.from({length:49},(_,i)=>{const a=i/48*Math.PI;return[Math.cos(a)*116,-81,Math.sin(a)*116];});
 export function drawPendulum(p,s,time){
-  const {metal,stone,accent,ink:text}=p.palette,bob=pendulumPosition(s.x,s.y),anchor=[0,126,0];
+  const {metal,stone,accent,ink:text}=p.palette,bob=pendulumPosition(s.x,s.y),anchor=[0,126,0],toon=p.palette.toon!==false,P=PENDULUM_2D;
   p.shadow([0,-96,0],130);
   p.mesh(cached('pend-board'+metal+stone,()=>lathe([[0,-81],[116,-81],[121,-77],[121,-72],[115,-68],[0,-68]],stone)),{banded:true});
-  for(const radius of[113,101,62,30])p.ring(radius,-67.5,metal,.65);
-  p.line([[-91,-67,0],[91,-67,0]],metal,.8,.5);p.line([[0,-67,-87],[0,-67,87]],metal,.8,.5);
-  const label=(value,position,selected)=>p.text(value,position,{size:16,u:[1,0,0],v:[0,0,-1],color:selected?accent:text,weight:selected?700:400});
+  if(toon){
+    p.ring(121,-72,P.rimOutline,1,P.rimWidth);
+    p.line(PENDULUM_BASE_FRONT,P.rimOutline,P.rimWidth);
+    for(const radius of[113,101,62,30])p.ring(radius,-67.5,metal,1,P.ringWidth);
+    p.line([[-91,-67,0],[91,-67,0]],metal,P.crossWidth,.8);p.line([[0,-67,-87],[0,-67,87]],metal,P.crossWidth,.8);
+  }else{
+    for(const radius of[113,101,62,30])p.ring(radius,-67.5,metal,.65);
+    p.line([[-91,-67,0],[91,-67,0]],metal,.8,.5);p.line([[0,-67,-87],[0,-67,87]],metal,.8,.5);
+  }
+  const label=(value,position,selected)=>toon
+    ?p.text(value,add(position,[0,P.label.lift,0]),{size:P.label.size,u:[1,0,0],v:[0,1,0],color:selected?accent:P.label.fill,stroke:P.rimOutline,weight:selected?P.label.selectedWeight:P.label.weight})
+    :p.text(value,position,{size:16,u:[1,0,0],v:[0,0,-1],color:selected?accent:text,weight:selected?700:400});
   label('是',[0,-67,-82],s.result==='yes');label('是',[0,-67,82],s.result==='yes');
   label('否',[-87,-67,0],s.result==='no');label('否',[87,-67,0],s.result==='no');
   p.shadow([bob[0],-66,bob[2]],32,.22);
@@ -117,8 +136,9 @@ export function drawPendulum(p,s,time){
     p.line(Array.from({length:9},(_,k)=>add(center,[Math.cos(k/8*TAU)*(i%2?1.3:2.1),Math.sin(k/8*TAU)*2.7,0])),i%2?metal:'#f0dcad',.8);
   }
   const q=axisAngle([0,1,0],time*.13+(s.x||0)*.8);
-  p.mesh(transformed(cached('pend-bob'+metal,()=>[
-    ...lathe([[0,-33],[17,5],[17,13],[8,23],[0,23]],'#afbbca',6),
+  const crystal=toon?P.crystal:'#afbbca';
+  p.mesh(transformed(cached('pend-bob'+metal+crystal,()=>[
+    ...lathe([[0,-33],[17,5],[17,13],[8,23],[0,23]],crystal,6),
     ...lathe([[0,19],[9,19],[9,24],[5,27],[0,27]],metal,24),
   ]),q,bob));
   p.glow(add(bob,[-5,9,12]),12,'#ffffff',.45);
