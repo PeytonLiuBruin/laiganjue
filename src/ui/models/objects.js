@@ -1,5 +1,5 @@
 import { lathe, torus, box, polygon, transformed, rotate, axisAngle, add, mul, clamp, ease, pendulumPosition, pillarPose } from './geometry.js';
-import { rgba } from './painter.js';
+import { rgba, shadeColor } from './painter.js';
 import { DIRECTIONS, MOUNTAINS } from '../../modules/fengshui/data.js';
 const TAU=Math.PI*2;
 const cache=new Map();
@@ -125,6 +125,8 @@ export function drawPendulum(p,s,time){
   if(s.glow)p.glow([bob[0],-65,bob[2]],36,accent,.2);
 }
 
+/** 天球生肖铜牌正面（半径 43、z=41）的整块圆面，72 个顶点。 */
+export const SKY_MEDALLION_FACE=Array.from({length:72},(_,i)=>{const a=i/72*TAU;return[Math.cos(a)*43,7+Math.sin(a)*43,41.05];});
 export function drawSky(p,s,time){
   const {metal,stone,accent,text}=p.palette;
   const yaw=Math.sin(time*.10)*.08,rot=axisAngle([0,1,0],yaw);
@@ -145,6 +147,8 @@ export function drawSky(p,s,time){
   }
   if(s.kind==='animal'){
     p.mesh(shift(transformed(cached('sky-medallion'+stone,()=>lathe([[0,-4],[43,-4],[47,0],[43,5],[0,5]],stone)),axisAngle([1,0,0],Math.PI/2)),[0,7,36]));
+    // 第 120 轮：正面原是 36 片扇形拼的圆，片间露出浅色放射细线。再盖一整块同色圆面，颜色与原来正面一致。
+    if(p.palette.toon!==false)p.face(SKY_MEDALLION_FACE,shadeColor(stone,p.view([0,0,1])));
     p.text(s.glyph||'子',[0,8,42],{size:44,color:p.palette.ink,weight:600});
     const branches=[...'子丑寅卯辰巳午未申酉戌亥'];
     branches.forEach((b,i)=>{const a=i/12*TAU;p.text(b,[Math.sin(a)*84,Math.cos(a)*84+3,14],{size:12,color:b===s.glyph?accent:text,alpha:b===s.glyph?1:.55});});

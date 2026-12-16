@@ -3377,3 +3377,29 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 120 轮 · 2026-12-16 17:54 UTC 起（PST 09:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 b5da057（第 119 轮），主目录 HEAD 仍停在 3c52073、落后 46 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。本次会话没有挂载文件夹，改用 Desktop Commander 在 Mac 上执行命令。Mac 负载 1 分钟 2.4。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 b5da057，截图全部关 WebGL。
+
+完成的待办（2 项）：
+- ✅ P2「天球生肖铜牌正面有细放射线」（上一轮计划）：铜牌车削体画完后，再用 `face()` 盖一整块 72 顶点的圆面（`SKY_MEDALLION_FACE`，半径 43，贴在正面 z=41.05），颜色取原正面同一个 `shadeColor`，所以亮度不变，只是没有拼缝了。星座天球和非卡通模式不画这块。
+- ✅ 上一轮计划的玄墨复查：玄墨皮肤关 WebGL 截了生肖天球、罗盘、摇钱树、灵摆，banded 暗段是深一档的本色，不发黑，金色底座和盘身在深色舞台上清楚。
+- TODO 新增 P2「灵摆 2D 盘面字细、盘沿无描边」。visual-direction.md 第 3 节补一行正面圆面盖整块的做法。
+
+改动文件：`src/ui/models/objects.js`，`tests/sky-medallion-face.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 739 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 10 张（`--no-webgl`）：宣纸生肖天球，玄墨生肖天球、罗盘、摇钱树、灵摆。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错（生肖页的 chip 标记是生肖横向滚动行，和以前一样）。过目：铜牌正面是一整块干净米色，「子」字和十二地支位置不变。上一轮 12 张图已用 git rm 换掉，report.json 换成玄墨这一批的。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：做「灵摆 2D 盘面字细、盘沿无描边」。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
