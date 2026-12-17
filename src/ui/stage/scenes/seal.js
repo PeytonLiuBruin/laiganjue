@@ -38,8 +38,12 @@ export function drawSealPlate(c, w, h) {
   c.fillStyle = P.glyph; c.fillText('印', w / 2, h / 2 + P.font * .04);
 }
 
+// 第 129 轮：原来相机 (1.25, 6.9) 看 −0.5，印台只占舞台下半，上方四成是空水面，玉印只有舞台宽约一成。
+// 相机拉近压低，整组放大约 1.23 倍，落印抬到最高时印钮仍在 ndc.y 0.9 以内
+export const SEAL_FRAME = { cameraY: 1.1, cameraZ: 5.6, targetY: -.55 };
+
 export default {
-  camera: { position: [0, 1.25, 6.9], target: [0, -.5, 0], fov: 30 },
+  camera: { position: [0, SEAL_FRAME.cameraY, SEAL_FRAME.cameraZ], target: [0, SEAL_FRAME.targetY, 0], fov: 30 },
   fog: [9, 26],
   waterY: -1.18,
   build(api) {
