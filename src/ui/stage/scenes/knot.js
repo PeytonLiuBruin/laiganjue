@@ -20,9 +20,12 @@ export const KNOT_TOON = { cord: .02, loop: .02, inlay: .02 };
 // 光晕缩小、字面发光减弱，字不再被冲白
 export const KNOT_REVEAL = { text: '#d6302a', textStroke: '#3d0c08', halo: '#ffc93c', haloSize: .36, haloZ: -.06, textPeak: .18, light: '#ffe2a0', lightPeak: .45 };
 export const KNOT_MEDAL = { rim: .23, face: .19, label: .32, faceColor: '#fff1cf', font: 196, strokeRatio: .18 };
+// 第 128 轮：同心结连流苏只占舞台宽约五分之一，四周大片空水面，主角感弱。
+// 相机 7.3 → 5.8 拉近，结身整体放大 1.32 倍，挂绳 0.64 → 0.34 缩短（仍刚好接到双环顶）、流苏 0.46 → 0.38，免得过冲时流苏垂进水里
+export const KNOT_FRAME = { cameraZ: 5.8, targetY: .14, scale: 1.32, cord: .34, drop: .8, tassel: .38 };
 
 export default {
-  camera: { position: [0, .05, 7.3], target: [0, -.12, 0], fov: 31 },
+  camera: { position: [0, .2, KNOT_FRAME.cameraZ], target: [0, KNOT_FRAME.targetY, 0], fov: 31 },
   fog: [9, 26],
   waterY: -1.05,
   build(api) {
@@ -40,9 +43,9 @@ export default {
 
     // 挂点在枝上，整只结绕挂点摆动
     const pivot = new THREE.Group(); pivot.position.set(-.05, 1.44, 0); world.add(pivot);
-    const cordMesh = new THREE.Mesh(new THREE.CylinderGeometry(KNOT_TOON.cord, KNOT_TOON.cord, .64, 10), MAT.silk('#c8342c')); cordMesh.position.y = -.32; pivot.add(cordMesh);
+    const cordMesh = new THREE.Mesh(new THREE.CylinderGeometry(KNOT_TOON.cord, KNOT_TOON.cord, KNOT_FRAME.cord, 10), MAT.silk('#c8342c')); cordMesh.position.y = -KNOT_FRAME.cord / 2; pivot.add(cordMesh);
     const loop = new THREE.Mesh(new THREE.TorusGeometry(.05, KNOT_TOON.loop, 10, 24), MAT.silk('#c8342c')); loop.position.y = .01; pivot.add(loop);
-    const body = new THREE.Group(); body.position.y = -.98; pivot.add(body);
+    const body = new THREE.Group(); body.position.y = -KNOT_FRAME.drop; body.scale.setScalar(KNOT_FRAME.scale); pivot.add(body);
     const ringGeo = braidedRing({ R: .28, r: .068, strands: 3, twists: 18, depth: .26 });
     const inlay = new THREE.TorusGeometry(.28, KNOT_TOON.inlay, 8, 120);
     const gold = MAT.gold();
@@ -58,7 +61,7 @@ export default {
     const stud = new THREE.Mesh(new THREE.SphereGeometry(.028, 16, 12), gold); stud.position.z = .05; diamond.add(stud);
     const bead = new THREE.Mesh(new THREE.SphereGeometry(.07, 24, 16), MAT.jade()); bead.position.y = -.68; body.add(bead);
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(.03, .04, .06, 16), gold); cap.position.y = -.77; body.add(cap);
-    const tas = tassel({ length: .46, spread: .08, strands: 40, color: '#d23a31' }); tas.position.y = -.79; body.add(tas);
+    const tas = tassel({ length: KNOT_FRAME.tassel, spread: .08, strands: 40, color: '#d23a31' }); tas.position.y = -.79; body.add(tas);
     api.shadows(pivot, true, false);
 
     // 「缘」字金章：金边、奶油章面、红字深描边，只有字面发光
@@ -98,7 +101,7 @@ export default {
         mix = damp(mix, s.revealed ? 1 : 0, s.revealed ? 3 : 6, dt);
         const since = s.revealed ? t - (s.revealedAt || 0) : 9;
         const pop = s.revealed ? 1 + .08 * Math.sin(clamp(since / .55) * Math.PI) : 1;
-        body.scale.setScalar(pop);
+        body.scale.setScalar(pop * KNOT_FRAME.scale);
         medal.visible = mix > .01;
         medal.scale.setScalar(Math.max(.001, backOut(clamp(since / .6)) * mix));
         medal.rotation.y = Math.sin(t * .9) * .18;

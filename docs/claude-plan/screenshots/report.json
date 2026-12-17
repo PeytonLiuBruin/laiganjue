@@ -1,8 +1,8 @@
 [
   {
-    "route": "m/shiye@tab1-reveal",
+    "route": "m/yinyuan",
     "viewport": "393x852",
-    "file": "m-shiye-tab1-reveal-393x852.png",
+    "file": "m-yinyuan-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -33,9 +33,9 @@
     "errors": []
   },
   {
-    "route": "m/shiye@tab1-reveal",
+    "route": "m/yinyuan",
     "viewport": "430x932",
-    "file": "m-shiye-tab1-reveal-430x932.png",
+    "file": "m-yinyuan-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
