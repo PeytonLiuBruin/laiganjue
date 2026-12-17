@@ -13,6 +13,8 @@ function blossom(scale = 1, color = '#ffd3dc') {
 }
 
 // 第 27 轮：揭晓不再整只结泛白发粉。粉色补光换成弱暖金，光晕移到金章背后只露一圈金边，字面哑光并加深棕描边
+// 第 125 轮：挂绳 0.011 → 0.02、挂环管径 0.011 → 0.02、双环金线 0.0105 → 0.02，手机上不再是一根发丝
+export const KNOT_TOON = { cord: .02, loop: .02, inlay: .02 };
 export const KNOT_REVEAL = { text: '#ffc93c', textStroke: '#8a3a10', halo: '#ffc93c', haloSize: .5, haloZ: -.06, textPeak: .4, light: '#ffe2a0', lightPeak: .45 };
 
 export default {
@@ -34,11 +36,11 @@ export default {
 
     // 挂点在枝上，整只结绕挂点摆动
     const pivot = new THREE.Group(); pivot.position.set(-.05, 1.44, 0); world.add(pivot);
-    const cordMesh = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, .64, 8), MAT.silk('#c8342c')); cordMesh.position.y = -.32; pivot.add(cordMesh);
-    const loop = new THREE.Mesh(new THREE.TorusGeometry(.045, .011, 8, 20), MAT.silk('#c8342c')); loop.position.y = .01; pivot.add(loop);
+    const cordMesh = new THREE.Mesh(new THREE.CylinderGeometry(KNOT_TOON.cord, KNOT_TOON.cord, .64, 10), MAT.silk('#c8342c')); cordMesh.position.y = -.32; pivot.add(cordMesh);
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(.05, KNOT_TOON.loop, 10, 24), MAT.silk('#c8342c')); loop.position.y = .01; pivot.add(loop);
     const body = new THREE.Group(); body.position.y = -.98; pivot.add(body);
     const ringGeo = braidedRing({ R: .28, r: .068, strands: 3, twists: 18, depth: .26 });
-    const inlay = new THREE.TorusGeometry(.28, .0105, 8, 120);
+    const inlay = new THREE.TorusGeometry(.28, KNOT_TOON.inlay, 8, 120);
     const gold = MAT.gold();
     [[-.165, .38, '#d8382f'], [.165, -.38, '#b92d2a']].forEach(([x, rot, color]) => {
       const holder = new THREE.Group(); holder.position.x = x; holder.rotation.y = rot;

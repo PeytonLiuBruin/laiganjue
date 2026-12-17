@@ -18,6 +18,10 @@ function xiTexture() {
 }
 import { taperedTube } from '../organic.js';
 
+// 第 125 轮：红线由 0.016 细线加粗到 0.034，玉璧金边管径 0.012 → 0.028，
+// 72 颗 0.014 小谷粒（手机上是一片噪点）改每面两圈共 19 颗 0.032 浅玉圆钉
+export const THREAD_TOON = { cord: .034, rim: .028, studR: .032, studColor: '#8be8b8', rings: [[.215, 8], [.33, 11]] };
+
 function biGeometry() {
   const profile = [[.13, 0], [.14, -.032], [.4, -.045], [.43, -.02], [.43, .02], [.4, .045], [.14, .032], [.13, 0]].map(([x, y]) => new THREE.Vector2(x, y));
   const g = new THREE.LatheGeometry(profile, 72); g.rotateX(Math.PI / 2); return g;
@@ -37,8 +41,9 @@ export default {
   waterY: -1.08,
   build(api) {
     const { world, glow } = api;
-    const jade = MAT.jade('#2f9a72'), jadeLight = MAT.jade('#4fb88d'), gold = MAT.gold();
-    const bi = biGeometry(), grain = new THREE.SphereGeometry(.014, 10, 8), rim = new THREE.TorusGeometry(.43, .012, 8, 96);
+    const jade = MAT.jade('#2f9a72'), jadeLight = MAT.jade(THREAD_TOON.studColor), gold = MAT.gold();
+    const T = THREAD_TOON, studs = T.rings.reduce((n, [, k]) => n + k, 0) * 2;
+    const bi = biGeometry(), grain = new THREE.SphereGeometry(T.studR, 14, 10), rim = new THREE.TorusGeometry(.43, T.rim, 10, 96);
     const holes = [];
     [-1.18, 1.18].forEach((x, i) => {
       const base = plinth(api, { x, z: .05, radius: .58, height: .42, seed: 12 + i, top: -.86, scaleZ: .85 });
@@ -46,11 +51,11 @@ export default {
       const stand = new THREE.Mesh(new THREE.BoxGeometry(.42, .1, .2), MAT.wood(null, '#7a4a2a')); stand.position.set(x, -.81, .05);
       const g = new THREE.Group(); g.position.set(x, -.33, .05); g.rotation.y = x < 0 ? .38 : -.38;
       g.add(new THREE.Mesh(bi, jade), new THREE.Mesh(rim, gold));
-      const dots = new THREE.InstancedMesh(grain, jadeLight, 72), m = new THREE.Matrix4();
+      const dots = new THREE.InstancedMesh(grain, jadeLight, studs), m = new THREE.Matrix4();
       let k = 0;
-      for (const side of [1, -1]) for (const [r, n] of [[.2, 12], [.27, 12], [.34, 12]]) for (let j = 0; j < n; j++) {
+      for (const side of [1, -1]) for (const [r, n] of T.rings) for (let j = 0; j < n; j++) {
         const a = j / n * Math.PI * 2 + r * 7;
-        m.makeTranslation(Math.cos(a) * r, Math.sin(a) * r, side * (.036 - (r - .14) * .03)); dots.setMatrixAt(k++, m);
+        m.makeScale(1, 1, .55).setPosition(Math.cos(a) * r, Math.sin(a) * r, side * (.036 - (r - .14) * .03)); dots.setMatrixAt(k++, m);
       }
       g.add(dots);
       world.add(api.shadows(stand), api.shadows(g));
@@ -74,7 +79,7 @@ export default {
       }
       mid.copy(pts[8]);
       line.geometry.dispose();
-      line.geometry = taperedTube(new THREE.CatmullRomCurve3(pts), .016, { radial: 8, segments: 64 });
+      line.geometry = taperedTube(new THREE.CatmullRomCurve3(pts), THREAD_TOON.cord, { radial: 10, segments: 64 });
     }
 
     const heart = new THREE.Mesh(heartGeometry(.11), new THREE.MeshPhysicalMaterial({ color: '#e33b43', roughness: .25, clearcoat: 1, clearcoatRoughness: .1, emissive: '#ff5a6a', emissiveIntensity: 0 }));

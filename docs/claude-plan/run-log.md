@@ -3506,3 +3506,29 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 125 轮 · 2026-12-17 08:54 UTC 起（PST 12-17 00:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 2ad31ca（第 124 轮），主目录 HEAD 仍停在 3c52073、落后 51 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟 4.5 到 7.4。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 2ad31ca，开 WebGL 拍姻缘两页（nohup 后台，一次一页）。
+
+完成的待办（1 项，上一轮计划的 WebGL 逐页对照）：
+- 对照两页：正缘页同心结整体清楚，但挂绳只有 0.011 粗，像一根发丝。合婚页问题更明显，红线半径 0.016，在 393 宽下只有 1 到 2 像素，玉璧金边也细，72 颗小谷粒像一片霉点。
+- ✅ P2「3D 红线发丝细、玉璧谷纹是一片噪点，同心结挂绳细」：`thread.js` 新增 `THREAD_TOON`，红线 0.034，金边 0.028，谷纹改每面两圈共 19 颗 0.032 浅玉扁圆钉。`knot.js` 新增 `KNOT_TOON`，挂绳、挂环、双环金线都到 0.02。
+- 新测试 `tests/thread-knot-toon.test.mjs` 3 项。visual-direction.md 第 3 节补一行线状部件与颗粒纹样的最小尺寸。TODO 新增下一项「3D 青云梯 WebGL 对照」。
+
+改动文件：`src/ui/stage/scenes/thread.js`，`src/ui/stage/scenes/knot.js`，`tests/thread-knot-toon.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 756 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 4 张（开 WebGL，宣纸 `m/yinyuan` 与 `m/yinyuan@tab1`）。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：红线是一根清楚的饱和红粗绳，玉璧金边和圆钉清楚，倒影里也干净，同心结挂绳看得见。上一轮 2 张事业页图已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：做 TODO 新增的「3D 青云梯 WebGL 对照」（事业格局页），之后对照揭晓帧（红线「囍」与小红心、同心结「缘」章）有没有细碎元素。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
