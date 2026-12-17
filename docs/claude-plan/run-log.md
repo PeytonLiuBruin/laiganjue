@@ -3455,3 +3455,28 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 123 轮 · 2026-12-17 02:54 UTC 起（PST 12-16 18:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 7a07fb9（第 122 轮），主目录 HEAD 仍停在 3c52073、落后 49 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令。Mac 负载 1 分钟 2.7 到 4.0。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 7a07fb9，开 WebGL 只拍灵摆一页（nohup 后台）。
+
+完成的待办（1 项，上一轮计划）：
+- ✅ P2「3D 灵摆远处的『是』仍被紫晶半挡」：没有用转 45° 的办法，因为 `crystal/view.js` 里前后摆对应「是」、左右摆对应「否」，盘面一转字和摆动方向就对不上。改为缩短链长：`PENDULUM_CHAIN` 1.66 → 1.22，紫晶静止时底尖离盘面从约 0.04 抬到约 0.48，悬在盘面上方。先试了 1.3，截图里紫晶尖还顶着远端「是」的上沿，再收到 1.22 后完整露出。锚点高度提成 `PENDULUM_ANCHOR_Y` 常量。
+- 新测试 `tests/pendulum-far-label.test.mjs` 2 项：沿镜头视线把远端「是」投到紫晶所在平面，算出被挡比例不超过两成，并限制链长不短于 1.1。visual-direction.md 第 3 节补一行悬挂类器物的避让规则。
+
+改动文件：`src/ui/stage/scenes/pendulum.js`，`tests/pendulum-far-label.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 750 项全部通过，`npm run build` 通过，`tests/stage-frame.test.mjs` 仍通过。
+- 截图 393×852 与 430×932 共 4 张（开 WebGL）：宣纸与玄墨的 `m/crystal@tab1`。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：两种皮肤下四个字都完整可读，紫晶悬在盘面上方，链和曲臂比例正常，没有顶出舞台。上一轮 4 张图已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：开 WebGL 逐页对照其他 3D 器物（每轮 1 到 2 页，nohup 后台），找还有细线、细字的盘面贴图，有就记进 TODO 并动手。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

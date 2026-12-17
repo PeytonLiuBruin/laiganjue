@@ -15,6 +15,10 @@ export const PENDULUM_FACE = {
   label: { size: .17, radius: .34, fill: '#2e1a0b', halo: '#fff4d6', haloWidth: .03, on: '#e8463c', onStroke: '#5a1410' },
 };
 
+// 链长（锚点到紫晶中心）。锚点 y=1.2，盘面 y=-.838，紫晶放大 1.4 倍后底尖在中心下方约 .336
+export const PENDULUM_CHAIN = 1.22;
+export const PENDULUM_ANCHOR_Y = 1.2;
+
 export function drawBoard(c, w, highlight = null, glowOnly = false) {
   const F = PENDULUM_FACE, cx = w / 2;
   c.clearRect(0, 0, w, w);
@@ -68,7 +72,7 @@ export default {
     const face = new THREE.Mesh(new THREE.CircleGeometry(1.12, 96), faceMat); face.rotation.x = -Math.PI / 2; face.position.y = -.838; world.add(face);
     glow.add('label', { materials: [faceMat], color: '#ff6a2a', base: 0, peak: .6 }); // 峰值 1.1 会把红字冲成淡粉
     const bronze = MAT.bronze(), gold = MAT.gold();
-    const anchor = new THREE.Vector3(0, 1.2, 0);
+    const anchor = new THREE.Vector3(0, PENDULUM_ANCHOR_Y, 0);
     // 第 122 轮：曲臂根部 .055 加粗到 .072，原来在小屏上像一根细铁丝
     const arm = new THREE.Mesh(taperedTube([[1.02, -.84, -.62], [1.06, .2, -.62], [1.0, 1.0, -.5], [.6, 1.3, -.22], [0, 1.28, 0]], (t) => .072 - t * .03, { radial: 12, segments: 60, bark: .04, seed: 93 }), bronze);
     world.add(api.shadows(arm));
@@ -81,7 +85,7 @@ export default {
     const gem = new THREE.Mesh(new THREE.LatheGeometry([[0, -.24], [.1, .0], [.115, .04], [.07, .1], [0, .12]].map(([x, y]) => new THREE.Vector2(x, y)), 8), crystalMat);
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(.035, .05, .04, 16), gold); cap.position.y = .13;
     bob.add(gem, cap); api.shadows(bob, true, false);
-    const BOB_SCALE = 1.4; bob.scale.setScalar(BOB_SCALE); // 放大后底尖离木盘仍有约 0.04
+    const BOB_SCALE = 1.4; bob.scale.setScalar(BOB_SCALE); // 第 123 轮缩短链长后底尖离木盘约 0.48
     glow.add('gem', { object: bob, materials: [crystalMat], color: '#c9a6ff', size: .7, base: .05, peak: .9 });
 
     api.reeds({ spots: [[-2.6, api.water.y, -1.4], [2.7, api.water.y, -2.0]], perSpot: 12, height: 1.05 });
@@ -90,7 +94,9 @@ export default {
     api.particles('dust', { count: 22, box: [6, 3, 3], center: [0, .2, .3] });
     api.particles('motes', { count: 14, box: [3, 2.2, 2], center: [0, -.2, 0], glow: true, colors: ['#d9c6ff'] });
 
-    const L = 1.66, pos = new THREE.Vector3(), cur = { x: 0, y: 0 };
+    // 第 123 轮：链长 1.66 缩到 PENDULUM_CHAIN。原来静止时紫晶底尖离盘面只有约 0.04，镜头低俯角下正好压住远端「是」。
+    // 紫晶抬高约 0.44 悬在盘面上方，远端「是」完整露出。盘面「是 / 否」方位不动（前后摆是「是」、左右摆是「否」）
+    const L = PENDULUM_CHAIN, pos = new THREE.Vector3(), cur = { x: 0, y: 0 };
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1);
     let lastResult, mix = 0;
     const hero = api.gather();
