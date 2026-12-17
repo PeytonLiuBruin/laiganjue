@@ -11,6 +11,12 @@ function starGeometry(r = .16) {
 }
 
 export const LADDER_STAR = { radius: .24, sway: .45, glowPeak: .5 };
+// 第 126 轮 WebGL 对照：云原来是起伏 0.32、三层噪声的白色碎块，卡通着色后中段被暖光压成米灰，
+// 加上暖深棕描边，看着像一堆碎石。改为小幅单层起伏的圆胖云团，亮面纯白、暗面淡蓝（自发光垫底），
+// 深靛描边，和 2D 青云梯 CLOUD_2D、舞台背景云同色。
+export const LADDER_CLOUD = { fill: '#ffffff', shade: '#cdd6f6', edge: '#4b4a8c', shadeLift: .42, bump: .07, octaves: 1, detail: 4 };
+// 麻绳扎结的管径不细于第 125 轮定的线状部件下限 0.02，横档点亮后保持哑光（不再变金属发暗）
+export const LADDER_ROPE = { tube: .022, radius: .056 };
 
 export default {
   // 第 24 轮：揭晓时顶端金星随放大 1.08 顶到 ndc.y 0.99，相机后退并抬高看点，给过冲留余量（scripts/stage-frame.mjs 检查）
@@ -32,7 +38,7 @@ export default {
       world.add(api.shadows(rail));
     }
     const rungs = [], RUNGS = 7, ropeMat = MAT.matte('#e3c38a');
-    const binding = new THREE.TorusGeometry(.05, .012, 6, 16);
+    const binding = new THREE.TorusGeometry(LADDER_ROPE.radius, LADDER_ROPE.tube, 8, 18);
     for (let i = 0; i < RUNGS; i++) {
       const u = (i + .6) / (RUNGS + .4);
       const a = along(u).addScaledVector(side, -1.08), b = along(u).addScaledVector(side, 1.08);
@@ -45,12 +51,14 @@ export default {
       rungs.push({ holder, mat, center: a.clone().lerp(b, .5) });
     }
     // 云：顶端一团大云包住梯头，远处两团淡云
-    const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0 });
-    const cloud = new THREE.Mesh(cloudGeometry({ seed: 5, puffs: [[0, 0, 0, .42], [-.42, -.08, .05, .3], [.42, -.06, -.02, .33], [-.15, .22, -.05, .3], [.22, .2, .08, .28], [.7, -.12, .1, .22], [-.72, -.14, -.05, .2], [.05, -.1, .3, .3]], flatBottom: -.2 }), cloudMat);
+    const cloudMat = new THREE.MeshStandardMaterial({ color: LADDER_CLOUD.fill, roughness: 1, metalness: 0, emissive: LADDER_CLOUD.shade, emissiveIntensity: LADDER_CLOUD.shadeLift });
+    cloudMat.userData.outlineColor = LADDER_CLOUD.edge;
+    const puffy = { bump: LADDER_CLOUD.bump, octaves: LADDER_CLOUD.octaves };
+    const cloud = new THREE.Mesh(cloudGeometry({ seed: 5, puffs: [[0, 0, 0, .42], [-.42, -.08, .05, .3], [.42, -.06, -.02, .33], [-.15, .22, -.05, .3], [.22, .2, .08, .28], [.7, -.12, .1, .22], [-.72, -.14, -.05, .2], [.05, -.1, .3, .3]], flatBottom: -.2, detail: LADDER_CLOUD.detail, ...puffy }), cloudMat);
     cloud.position.copy(top).add(new THREE.Vector3(.02, .12, .06)); world.add(cloud);
     cloud.castShadow = true;
-    const far1 = new THREE.Mesh(cloudGeometry({ seed: 8, puffs: [[0, 0, 0, .5], [-.6, -.1, 0, .35], [.6, -.08, 0, .38]], detail: 2 }), cloudMat); far1.position.set(-2.6, 1.2, -4); far1.scale.setScalar(1.3); world.add(far1);
-    const far2 = new THREE.Mesh(cloudGeometry({ seed: 9, puffs: [[0, 0, 0, .45], [-.5, -.1, 0, .3], [.55, -.06, 0, .32]], detail: 2 }), cloudMat); far2.position.set(2.8, .7, -5.5); far2.scale.setScalar(1.5); world.add(far2);
+    const far1 = new THREE.Mesh(cloudGeometry({ seed: 8, puffs: [[0, 0, 0, .5], [-.6, -.1, 0, .35], [.6, -.08, 0, .38]], detail: 3, ...puffy }), cloudMat); far1.position.set(-2.6, 1.2, -4); far1.scale.setScalar(1.3); world.add(far1);
+    const far2 = new THREE.Mesh(cloudGeometry({ seed: 9, puffs: [[0, 0, 0, .45], [-.5, -.1, 0, .3], [.55, -.06, 0, .32]], detail: 3, ...puffy }), cloudMat); far2.position.set(2.8, .7, -5.5); far2.scale.setScalar(1.5); world.add(far2);
     // 揭晓：金星（指定发光）与「青云」金字
     // 第 24 轮：金星原来是金属 0.8、发光峰值 1.4、整圈自转，揭晓时多半侧对镜头，只剩一道发白的细条。
     // 改为不透明饱和金 #ffc93c 哑光（卡通着色负责分段明暗）、放大到 0.24、只左右摆 ±0.45 弧度，发光峰值压到 0.5
@@ -80,7 +88,7 @@ export default {
           const k = clamp(lit * RUNGS - i), hop = k > 0 && k < 1 ? Math.sin(k * Math.PI) * .05 : 0;
           r.holder.position.y = hop;
           r.mat.color.set('#a8703f').lerp(new THREE.Color('#f1b94a'), k);
-          r.mat.metalness = k * .75; r.mat.roughness = .7 - k * .4;
+          r.mat.metalness = 0; r.mat.roughness = .7;
           glow.set('rung' + i, (k > 0 && k < 1 ? .9 : k * .25));
         });
         cloud.position.y = top.y + .12 + Math.sin(t * .6) * .025;

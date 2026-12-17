@@ -220,14 +220,15 @@ export function petalGeometry({ length = .07, width = .055, cup = .5 } = {}) {
 }
 
 /** 体积云：几团被噪声推挤过的球合在一起，边缘不规则、底部略平。 */
-export function cloudGeometry({ seed = 7, puffs = [[0, 0, 0, .5]], flatBottom = -.08, detail = 3 } = {}) {
+// bump / octaves：表面起伏幅度与噪声层数。默认值是原来的写实碎云，青云梯第 126 轮改用小幅单层起伏的圆胖云团
+export function cloudGeometry({ seed = 7, puffs = [[0, 0, 0, .5]], flatBottom = -.08, detail = 3, bump = .32, octaves = 3 } = {}) {
   const nz = noise(seed), parts = [];
   for (const [x, y, z, r] of puffs) {
     const g0 = new THREE.IcosahedronGeometry(1, detail); g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
     const g = mergeVertices(g0), p = g.attributes.position, v = new THREE.Vector3();
     for (let i = 0; i < p.count; i++) {
       v.fromBufferAttribute(p, i).normalize();
-      const k = 1 + nz.fbm(v.x * 1.8 + x * 3, v.y * 1.8 + y * 3, v.z * 1.8 + z * 3, 3) * .32;
+      const k = 1 + nz.fbm(v.x * 1.8 + x * 3, v.y * 1.8 + y * 3, v.z * 1.8 + z * 3, octaves) * bump;
       let yy = y + v.y * r * k;
       if (yy < flatBottom) yy = flatBottom + (yy - flatBottom) * .25;
       p.setXYZ(i, x + v.x * r * k, yy, z + v.z * r * k);

@@ -93,6 +93,8 @@ const FLAT = new Set(['PlaneGeometry', 'CircleGeometry', 'ShapeGeometry', 'RingG
 const outlineCache = new WeakMap();
 
 function outlineColor(material) {
+  // 场景可以指定描边色（如青云梯的白云用和 2D 云同一种深靛 #4b4a8c，不落到暖深棕）
+  if (material?.userData?.outlineColor) return new THREE.Color(material.userData.outlineColor);
   const base = material?.color ? material.color.clone() : new THREE.Color('#ffffff');
   const hsl = {}; base.getHSL(hsl);
   // 本体色压暗做描边，浅色 / 贴图物体落到暖深棕
