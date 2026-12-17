@@ -65,17 +65,18 @@ export function tassel({ length = .42, spread = .07, strands = 34, color = '#d63
 }
 
 /** 文字贴图：圆角底牌上的竖排或横排字。 */
-export function textTexture(text, { w = 256, h = 256, size = 150, color = '#fff5df', bg = null, stroke = null, font = FONT, weight = 800, vertical = false } = {}) {
-  return canvasTexture(w, h, (c) => drawText(c, w, h, text, { size, color, bg, stroke, font, weight, vertical }));
+// strokeRatio：描边线宽占字号的比例，默认 0.12。揭晓字（「青云」「缘」）用 0.18 粗描边（第 127 轮）
+export function textTexture(text, { w = 256, h = 256, size = 150, color = '#fff5df', bg = null, stroke = null, strokeRatio = .12, font = FONT, weight = 800, vertical = false } = {}) {
+  return canvasTexture(w, h, (c) => drawText(c, w, h, text, { size, color, bg, stroke, strokeRatio, font, weight, vertical }));
 }
-export function drawText(c, w, h, text, { size = 150, color = '#fff5df', bg = null, stroke = null, font = FONT, weight = 800, vertical = false } = {}) {
+export function drawText(c, w, h, text, { size = 150, color = '#fff5df', bg = null, stroke = null, strokeRatio = .12, font = FONT, weight = 800, vertical = false } = {}) {
   c.clearRect(0, 0, w, h);
   if (bg) { c.fillStyle = bg; c.fillRect(0, 0, w, h); }
   c.font = `${weight} ${size}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle';
   const chars = vertical ? [...text] : [text];
   chars.forEach((ch, i) => {
     const y = vertical ? h / 2 + (i - (chars.length - 1) / 2) * size * 1.05 : h / 2 + size * .04;
-    if (stroke) { c.lineJoin = 'round'; c.lineWidth = size * .12; c.strokeStyle = stroke; c.strokeText(ch, w / 2, y); }
+    if (stroke) { c.lineJoin = 'round'; c.lineWidth = size * strokeRatio; c.strokeStyle = stroke; c.strokeText(ch, w / 2, y); }
     c.fillStyle = color; c.fillText(ch, w / 2, y);
   });
 }

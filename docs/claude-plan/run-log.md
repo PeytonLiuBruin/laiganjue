@@ -3559,3 +3559,31 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 127 轮 · 2026-12-17 14:54 UTC 起（PST 12-17 06:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 f9d5a5e（第 126 轮），主目录 HEAD 仍停在 3c52073、落后 53 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟 3 到 8.4。沿用 worktree `/Users/simpenguin/lgj-wt72`（已在 f9d5a5e），开 WebGL 拍揭晓帧（nohup 后台）。
+
+完成的待办（1 项，上一轮计划的「3D 揭晓帧对照」）：
+- `iphone-shots.mjs` 新增 @reveal：出结果后把当前标签看得见的舞台滚回画面，等 2.5 秒再拍。第一次用 `.has-stage` 选到了隐藏标签里的舞台，改成取高度大于 40 的 `.stage`。
+- 对照三页：青云梯金星没有描边，「青云」字带金属光泽、偏小、一半压在白云上。红线「囍」清楚，上飘的 4 颗小红心只有 0.045 浅粉，像几粒噪点。同心结「缘」章最差，直径 0.33 比双环的孔还小，金字压红漆再被光晕冲淡，放大看是一团发光糊字。
+- ✅ P2「3D 揭晓帧对照」：`knot.js` 新增 `KNOT_MEDAL`，金边 0.23、奶油哑光章面 0.19、字面 0.32，「缘」改饱和红 196 号配深色粗描边，光晕 0.5 缩到 0.36，字面发光 0.4 压到 0.18。`thread.js` 新增 `THREAD_HEARTS`，小红心 0.075 饱和玫红哑光。`ladder.js` 新增 `LADDER_WORDS`，「青云」哑光、放大到 1.04×0.52、粗描边，金星描边深棕。`common.js` 的 `textTexture` 加 strokeRatio 参数（默认 0.12 不变）。
+- 新测试 `tests/reveal-frame-toon.test.mjs` 4 项。visual-direction.md 第 3 节补一行揭晓字与章的做法。TODO 新增「3D 同心结整体在舞台里偏小」。
+
+改动文件：`scripts/iphone-shots.mjs`，`src/ui/stage/scenes/common.js`，`knot.js`，`thread.js`，`ladder.js`，`tests/reveal-frame-toon.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 764 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 6 张（开 WebGL，宣纸 `m/shiye@tab1-reveal`、`m/yinyuan@reveal`、`m/yinyuan@tab1-reveal`）。report.json 6 项都无横向溢出、无报错（删掉了指向旧图的 4 条记录）。过目：「缘」章奶油底红字清楚，小红心是看得见的玫红心形，「青云」字整块立在云前、描边清楚，金星有深棕边。上一轮 4 张事业页图已用 git rm 换掉。
+
+遗留问题：
+- 正缘页同心结整体只占舞台约五分之一宽，已记进 TODO（P2）。
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：做「3D 同心结整体在舞台里偏小」，相机拉近或结身放大，跑 stage-frame 检查后拍正缘页两种尺寸。之后用 @reveal 顺着看其他带揭晓元素的玩法页（星盘、官印、摇钱树）。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

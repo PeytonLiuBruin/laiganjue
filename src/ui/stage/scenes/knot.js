@@ -15,7 +15,11 @@ function blossom(scale = 1, color = '#ffd3dc') {
 // 第 27 轮：揭晓不再整只结泛白发粉。粉色补光换成弱暖金，光晕移到金章背后只露一圈金边，字面哑光并加深棕描边
 // 第 125 轮：挂绳 0.011 → 0.02、挂环管径 0.011 → 0.02、双环金线 0.0105 → 0.02，手机上不再是一根发丝
 export const KNOT_TOON = { cord: .02, loop: .02, inlay: .02 };
-export const KNOT_REVEAL = { text: '#ffc93c', textStroke: '#8a3a10', halo: '#ffc93c', haloSize: .5, haloZ: -.06, textPeak: .4, light: '#ffe2a0', lightPeak: .45 };
+// 第 127 轮揭晓帧对照：金章直径只有 0.33，比双环的孔还小，金字压在红漆上、再被光晕冲淡，手机上只剩一团发光的糊字。
+// 金章放大（金边 0.23、章面 0.19、字面 0.32），章面改哑光奶油色，字改饱和红配深色粗描边（同官印铭牌做法），
+// 光晕缩小、字面发光减弱，字不再被冲白
+export const KNOT_REVEAL = { text: '#d6302a', textStroke: '#3d0c08', halo: '#ffc93c', haloSize: .36, haloZ: -.06, textPeak: .18, light: '#ffe2a0', lightPeak: .45 };
+export const KNOT_MEDAL = { rim: .23, face: .19, label: .32, faceColor: '#fff1cf', font: 196, strokeRatio: .18 };
 
 export default {
   camera: { position: [0, .05, 7.3], target: [0, -.12, 0], fov: 31 },
@@ -57,13 +61,14 @@ export default {
     const tas = tassel({ length: .46, spread: .08, strands: 40, color: '#d23a31' }); tas.position.y = -.79; body.add(tas);
     api.shadows(pivot, true, false);
 
-    // 「缘」字金章：金边、红地、金字，只有字面发光
+    // 「缘」字金章：金边、奶油章面、红字深描边，只有字面发光
     const medal = new THREE.Group(); medal.position.set(0, 0, .16); medal.visible = false; body.add(medal);
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(.165, .165, .035, 48), gold); disc.rotation.x = Math.PI / 2; medal.add(disc);
-    const enamel = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .04, 48), MAT.lacquer('#b32a26')); enamel.rotation.x = Math.PI / 2; medal.add(enamel);
-    const tex = textTexture('缘', { size: 170, color: KNOT_REVEAL.text, stroke: KNOT_REVEAL.textStroke, weight: 900 });
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(KNOT_MEDAL.rim, KNOT_MEDAL.rim, .035, 48), gold); disc.rotation.x = Math.PI / 2; medal.add(disc);
+    const faceMat = new THREE.MeshStandardMaterial({ color: KNOT_MEDAL.faceColor, metalness: 0, roughness: 1 });
+    const enamel = new THREE.Mesh(new THREE.CylinderGeometry(KNOT_MEDAL.face, KNOT_MEDAL.face, .04, 48), faceMat); enamel.rotation.x = Math.PI / 2; medal.add(enamel);
+    const tex = textTexture('缘', { size: KNOT_MEDAL.font, color: KNOT_REVEAL.text, stroke: KNOT_REVEAL.textStroke, strokeRatio: KNOT_MEDAL.strokeRatio, weight: 900 });
     const textMat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, metalness: 0, roughness: 1, emissive: KNOT_REVEAL.halo, emissiveMap: tex, emissiveIntensity: 0 });
-    const label = new THREE.Mesh(new THREE.PlaneGeometry(.23, .23), textMat); label.position.z = .022; medal.add(label);
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(KNOT_MEDAL.label, KNOT_MEDAL.label), textMat); label.position.z = .022; medal.add(label);
     glow.add('medal', { object: medal, materials: [textMat], color: KNOT_REVEAL.halo, size: KNOT_REVEAL.haloSize, base: 0, peak: KNOT_REVEAL.textPeak, haloAt: [0, 0, KNOT_REVEAL.haloZ] });
     const warm = new THREE.PointLight(KNOT_REVEAL.light, 0, 2.2, 2); warm.position.set(0, -.1, .6); body.add(warm);
 

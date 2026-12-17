@@ -10,7 +10,10 @@ function starGeometry(r = .16) {
   const g = new THREE.ExtrudeGeometry(s, { depth: r * .18, bevelEnabled: true, bevelThickness: r * .12, bevelSize: r * .08, bevelSegments: 3 }); g.center(); return g;
 }
 
-export const LADDER_STAR = { radius: .24, sway: .45, glowPeak: .5 };
+export const LADDER_STAR = { radius: .24, sway: .45, glowPeak: .5, outline: '#8a3a10' };
+// 第 127 轮揭晓帧对照：「青云」金字是金属 0.3、光泽 0.4，压在白云前一半被云吃掉，393 宽下只有约 45pt 宽。
+// 改哑光、字面放大到 1.04×0.52、描边加粗，金星描边改成和字一样的深棕，不再是一块无边的黄
+export const LADDER_WORDS = { w: 1.04, h: .52, metalness: 0, roughness: 1, size: 180, stroke: '#7a2e0c', strokeRatio: .18 };
 // 第 126 轮 WebGL 对照：云原来是起伏 0.32、三层噪声的白色碎块，卡通着色后中段被暖光压成米灰，
 // 加上暖深棕描边，看着像一堆碎石。改为小幅单层起伏的圆胖云团，亮面纯白、暗面淡蓝（自发光垫底），
 // 深靛描边，和 2D 青云梯 CLOUD_2D、舞台背景云同色。
@@ -63,11 +66,12 @@ export default {
     // 第 24 轮：金星原来是金属 0.8、发光峰值 1.4、整圈自转，揭晓时多半侧对镜头，只剩一道发白的细条。
     // 改为不透明饱和金 #ffc93c 哑光（卡通着色负责分段明暗）、放大到 0.24、只左右摆 ±0.45 弧度，发光峰值压到 0.5
     const starMat = new THREE.MeshStandardMaterial({ color: '#ffc93c', metalness: 0, roughness: 1, emissive: '#ffb020', emissiveIntensity: 0 });
+    starMat.userData.outlineColor = LADDER_STAR.outline;
     const star = new THREE.Mesh(starGeometry(LADDER_STAR.radius), starMat); star.position.copy(top).add(new THREE.Vector3(.05, .74, .2)); star.visible = false; world.add(star);
     glow.add('star', { object: star, materials: [starMat], color: '#ffd27a', size: 1.0, base: .1, peak: LADDER_STAR.glowPeak });
-    const textMat = new THREE.MeshStandardMaterial({ map: textTexture('青云', { w: 512, h: 256, size: 170, color: '#ffc93c', stroke: '#8a3a10' }), transparent: true, metalness: .3, roughness: .4, emissive: '#ffcf70', emissiveIntensity: 0 });
+    const textMat = new THREE.MeshStandardMaterial({ map: textTexture('青云', { w: 512, h: 256, size: LADDER_WORDS.size, color: '#ffc93c', stroke: LADDER_WORDS.stroke, strokeRatio: LADDER_WORDS.strokeRatio, weight: 900 }), transparent: true, metalness: LADDER_WORDS.metalness, roughness: LADDER_WORDS.roughness, emissive: '#ffcf70', emissiveIntensity: 0 });
     textMat.emissiveMap = textMat.map;
-    const words = new THREE.Mesh(new THREE.PlaneGeometry(.9, .45), textMat); words.position.copy(top).add(new THREE.Vector3(.02, .1, .78)); words.visible = false; world.add(words);
+    const words = new THREE.Mesh(new THREE.PlaneGeometry(LADDER_WORDS.w, LADDER_WORDS.h), textMat); words.position.copy(top).add(new THREE.Vector3(.02, .1, .78)); words.visible = false; world.add(words);
     glow.add('words', { materials: [textMat], color: '#ffcf70', base: 0, peak: .35 });
 
     api.lilies({ pads: [[1.3, 1.1, .3], [1.9, .3, .22]] });

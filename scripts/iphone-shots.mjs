@@ -1,5 +1,5 @@
 // iPhone 视口截图：构建 dist → 起本地服务器 → 软件 WebGL 的无头 Chromium，按 393×852 与 430×932 两种尺寸截图。
-// 用法：node scripts/iphone-shots.mjs [--routes home,m/yinyuan,m/caiyun] [--out docs/claude-plan/screenshots] [--theme paper] [--clean] [--no-webgl] · 动作 @read @read2 @readfull @full @bottom @chipN-动作 @sheet @sheet2 @sheetend @sheetat-类名 @share @paywall @paywall-priced @nudge
+// 用法：node scripts/iphone-shots.mjs [--routes home,m/yinyuan,m/caiyun] [--out docs/claude-plan/screenshots] [--theme paper] [--clean] [--no-webgl] · 动作 @read @read2 @readfull @reveal @full @bottom @chipN-动作 @sheet @sheet2 @sheetend @sheetat-类名 @share @paywall @paywall-priced @nudge
 // --no-webgl：关掉 WebGL，玩法页退回 2D 器物。只检查 2D 界面（设置、付费卡、黄历等）时用，Mac 负载高时也能很快截完。
 // 每张图同时检查横向溢出，结果写到 <out>/report.json。非宣纸皮肤的文件名前加皮肤名（如 nebula-home-393x852.png）。
 import path from 'node:path';
@@ -86,7 +86,7 @@ for (const vp of VIEWPORTS) {
       await page.waitForFunction(() => document.querySelector('.view-module .stage-canvas[data-phase="revealed"]'), null, { timeout: 15_000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
-    if (action === 'read' || action === 'read2' || action === 'readfull') {
+    if (action === 'read' || action === 'read2' || action === 'readfull' || action === 'reveal') {
       // 多步玩法（灵签要先摇再取签）：一直点主按钮，直到结果条出现「展开解读」
       // 六爻要掷六次，卦成后主按钮本身变成「展开解读」
       // 风水本命卦、飞星这类标签页的主按钮直接打开详解抽屉、不出结果条：抽屉一打开就停，
@@ -101,6 +101,15 @@ for (const vp of VIEWPORTS) {
       await page.waitForTimeout(500);
       // read2：出结果后再往下滚大半屏，看排在结果条下面的小节（八字「五行分布」「今日与你」等）
       if (action === 'read2') { await page.evaluate(() => window.scrollBy({ top: innerHeight * 0.7, behavior: 'instant' })); await page.waitForTimeout(500); }
+      // reveal：出结果后把舞台滚回画面正中，等揭晓动画走完再拍，看揭晓后的器物（青云梯金星、红线「囍」、同心结「缘」章，第 127 轮）
+      if (action === 'reveal') {
+        // 有标签页的玩法（事业、姻缘）每个标签各有一个舞台，只取当前看得见的那个
+        await page.evaluate(() => {
+          const s = [...document.querySelectorAll('.view-module .stage')].find((e) => e.getBoundingClientRect().height > 40);
+          if (s) { s.scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy({ top: -90, behavior: 'instant' }); }
+        });
+        await page.waitForTimeout(2500);
+      }
     }
     // m/almanac@sheetat-al-chong：打开抽屉后把带这个 class 的元素滚到抽屉可见区顶部（第 114 轮）
     const atM = /^sheetat-([\w-]+)$/.exec(action || '');

@@ -21,6 +21,9 @@ import { taperedTube } from '../organic.js';
 // 第 125 轮：红线由 0.016 细线加粗到 0.034，玉璧金边管径 0.012 → 0.028，
 // 72 颗 0.014 小谷粒（手机上是一片噪点）改每面两圈共 19 颗 0.032 浅玉圆钉
 export const THREAD_TOON = { cord: .034, rim: .028, studR: .032, studColor: '#8be8b8', rings: [[.215, 8], [.33, 11]] };
+// 第 127 轮揭晓帧对照：上飘的 4 颗小红心只有 0.045、浅粉 #ff8fa0 带光泽，手机上是几粒淡粉色噪点。
+// 放大到 0.075、改饱和玫红哑光，和中间的大红心是一套
+export const THREAD_HEARTS = { count: 4, size: .075, color: '#ff4d6d' };
 
 function biGeometry() {
   const profile = [[.13, 0], [.14, -.032], [.4, -.045], [.43, -.02], [.43, .02], [.4, .045], [.14, .032], [.13, 0]].map(([x, y]) => new THREE.Vector2(x, y));
@@ -85,8 +88,8 @@ export default {
     const heart = new THREE.Mesh(heartGeometry(.11), new THREE.MeshPhysicalMaterial({ color: '#e33b43', roughness: .25, clearcoat: 1, clearcoatRoughness: .1, emissive: '#ff5a6a', emissiveIntensity: 0 }));
     heart.visible = false; world.add(heart);
     glow.add('heart', { object: heart, materials: [heart.material], color: '#ff6b7c', size: .9, base: .05, peak: .9 });
-    const smallHearts = Array.from({ length: 4 }, (_, i) => {
-      const m = new THREE.Mesh(heartGeometry(.045), new THREE.MeshStandardMaterial({ color: '#ff8fa0', roughness: .4, transparent: true, opacity: 0 }));
+    const smallHearts = Array.from({ length: THREAD_HEARTS.count }, (_, i) => {
+      const m = new THREE.Mesh(heartGeometry(THREAD_HEARTS.size), new THREE.MeshStandardMaterial({ color: THREAD_HEARTS.color, roughness: 1, metalness: 0, transparent: true, opacity: 0 }));
       m.userData.phase = i / 4; world.add(m); return m;
     });
     const xi = new THREE.Mesh(new THREE.PlaneGeometry(.62, .62), new THREE.MeshStandardMaterial({ map: xiTexture(), transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: 1 }));
