@@ -3,25 +3,50 @@
 import { THREE, MAT, plinth, damp, clamp } from './common.js';
 import { taperedTube, canvasTexture, FONT } from '../organic.js';
 
-function drawBoard(c, w, highlight = null, glowOnly = false) {
-  const cx = w / 2;
+// 第 122 轮：3D 盘面卡通化。原来是 72 道 1.2px 细刻度加四圈半透明细线，手机上糊成一圈毛边，
+// 「是」离圆心只有 0.3 盘径，静止时被紫晶挡住大半。改为外圈深色粗环加一圈金色带，刻度减为 12 道粗块，
+// 字加大、往外挪到 0.34 盘径，每个字先垫一圈奶油色粗描边再填深墨，木盘上读得更清楚。
+export const PENDULUM_FACE = {
+  outline: '#3a2410',
+  rimWidth: .018, // 外圈深色粗环，盘径比例
+  band: '#f2c14e', bandWidth: .022, // 外圈内侧金色带
+  rings: [[.22, .007], [.09, .009]], // 内圈两道，内移到字的内侧，不从字中间穿过
+  ticks: 12, tickLen: .045, tickWidth: .014,
+  label: { size: .17, radius: .34, fill: '#2e1a0b', halo: '#fff4d6', haloWidth: .03, on: '#e8463c', onStroke: '#5a1410' },
+};
+
+export function drawBoard(c, w, highlight = null, glowOnly = false) {
+  const F = PENDULUM_FACE, cx = w / 2;
   c.clearRect(0, 0, w, w);
+  c.lineCap = 'round'; c.lineJoin = 'round';
   if (!glowOnly) {
-    c.fillStyle = 'rgba(0,0,0,0)';
-    c.strokeStyle = 'rgba(60,32,12,.75)';
-    for (const [r, lw] of [[.47, 5], [.43, 2], [.28, 2], [.12, 3]]) { c.lineWidth = lw; c.beginPath(); c.arc(cx, cx, w * r, 0, Math.PI * 2); c.stroke(); }
-    c.lineWidth = 2; c.beginPath(); c.moveTo(cx, w * .07); c.lineTo(cx, w * .93); c.moveTo(w * .07, cx); c.lineTo(w * .93, cx); c.stroke();
-    for (let i = 0; i < 72; i++) { const a = i / 72 * Math.PI * 2; c.lineWidth = i % 6 ? 1.2 : 2.4; c.beginPath(); c.moveTo(cx + Math.cos(a) * w * .43, cx + Math.sin(a) * w * .43); c.lineTo(cx + Math.cos(a) * w * (i % 6 ? .45 : .465), cx + Math.sin(a) * w * (i % 6 ? .45 : .465)); c.stroke(); }
+    c.strokeStyle = F.band; c.lineWidth = w * F.bandWidth; c.beginPath(); c.arc(cx, cx, w * (.47 - F.rimWidth / 2 - F.bandWidth / 2), 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = F.outline;
+    c.lineWidth = w * F.rimWidth; c.beginPath(); c.arc(cx, cx, w * .47, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = w * .008; c.beginPath(); c.arc(cx, cx, w * (.47 - F.rimWidth / 2 - F.bandWidth), 0, Math.PI * 2); c.stroke();
+    for (const [r, lw] of F.rings) { c.lineWidth = w * lw; c.beginPath(); c.arc(cx, cx, w * r, 0, Math.PI * 2); c.stroke(); }
+    c.lineWidth = w * .006; c.beginPath(); c.moveTo(cx, w * .1); c.lineTo(cx, w * .9); c.moveTo(w * .1, cx); c.lineTo(w * .9, cx); c.stroke();
+    const r0 = .47 - F.rimWidth / 2 - F.bandWidth - .004;
+    c.lineWidth = w * F.tickWidth;
+    for (let i = 0; i < F.ticks; i++) {
+      if (i % 3 === 0) continue; // 十字线方向留空，免得和「是 / 否」挤在一起
+      const a = i / F.ticks * Math.PI * 2;
+      c.beginPath(); c.moveTo(cx + Math.cos(a) * w * r0, cx + Math.sin(a) * w * r0); c.lineTo(cx + Math.cos(a) * w * (r0 - F.tickLen), cx + Math.sin(a) * w * (r0 - F.tickLen)); c.stroke();
+    }
   }
-  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `900 ${w * .15}px ${FONT}`;
+  const L = F.label;
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `900 ${w * L.size}px ${FONT}`;
   const label = (t, x, y, kind) => {
     const on = highlight === kind;
     if (glowOnly && !on) return;
-    // 亮起的字加深色粗描边，发光叠上去后仍读得出（第 21 轮，原来发光会把红字冲成淡粉）
-    if (on && !glowOnly) { c.lineJoin = 'round'; c.lineWidth = w * .022; c.strokeStyle = '#5a1410'; c.strokeText(t, x, y); }
-    c.fillStyle = glowOnly ? '#ffffff' : on ? '#e8463c' : '#2e1a0b'; c.fillText(t, x, y);
+    if (!glowOnly) {
+      // 亮起的字用深红粗描边，发光叠上去后仍读得出（第 21 轮），平时垫奶油色描边
+      c.lineWidth = w * (on ? .026 : L.haloWidth); c.strokeStyle = on ? L.onStroke : L.halo; c.strokeText(t, x, y);
+    }
+    c.fillStyle = glowOnly ? '#ffffff' : on ? L.on : L.fill; c.fillText(t, x, y);
   };
-  label('是', cx, w * .2, 'yes'); label('是', cx, w * .8, 'yes'); label('否', w * .2, cx, 'no'); label('否', w * .8, cx, 'no');
+  const near = w * (.5 - L.radius), far = w * (.5 + L.radius);
+  label('是', cx, near, 'yes'); label('是', cx, far, 'yes'); label('否', near, cx, 'no'); label('否', far, cx, 'no');
 }
 
 export default {
@@ -44,7 +69,8 @@ export default {
     glow.add('label', { materials: [faceMat], color: '#ff6a2a', base: 0, peak: .6 }); // 峰值 1.1 会把红字冲成淡粉
     const bronze = MAT.bronze(), gold = MAT.gold();
     const anchor = new THREE.Vector3(0, 1.2, 0);
-    const arm = new THREE.Mesh(taperedTube([[1.02, -.84, -.62], [1.06, .2, -.62], [1.0, 1.0, -.5], [.6, 1.3, -.22], [0, 1.28, 0]], (t) => .055 - t * .025, { radial: 12, segments: 60, bark: .04, seed: 93 }), bronze);
+    // 第 122 轮：曲臂根部 .055 加粗到 .072，原来在小屏上像一根细铁丝
+    const arm = new THREE.Mesh(taperedTube([[1.02, -.84, -.62], [1.06, .2, -.62], [1.0, 1.0, -.5], [.6, 1.3, -.22], [0, 1.28, 0]], (t) => .072 - t * .03, { radial: 12, segments: 60, bark: .04, seed: 93 }), bronze);
     world.add(api.shadows(arm));
     const finial = new THREE.Mesh(new THREE.SphereGeometry(.05, 16, 12), gold); finial.position.set(0, 1.28, 0); world.add(finial);
     const LINKS = 30, linkGeo = new THREE.TorusGeometry(.022, .006, 6, 14);

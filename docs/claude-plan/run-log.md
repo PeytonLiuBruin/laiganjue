@@ -3430,3 +3430,28 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 122 轮 · 2026-12-16 23:54 UTC 起（PST 15:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 f15cbd3（第 121 轮），主目录 HEAD 仍停在 3c52073。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令。Mac 负载 1 分钟 2.5。沿用 worktree `/Users/simpenguin/lgj-wt72`（HEAD f15cbd3），这一轮开着 WebGL 拍灵摆一页。
+
+完成的待办（1 项，上一轮计划）：
+- ✅ P2「3D 灵摆盘面刻度细、字被紫晶挡」：开 WebGL 拍灵摆页对照，3D 盘面是 72 道 1.2px 细刻度加四圈半透明细线，手机上糊成毛边，远端「是」被紫晶挡住大半，青铜曲臂细得像铁丝。`scenes/pendulum.js` 新增 `PENDULUM_FACE`：外圈深色粗环加金色带，刻度减为 8 道粗块，内圈内移到字的内侧，「是 / 否」900 加大并外移，平时垫奶油色粗描边，亮起时仍是朱红配深红描边。曲臂根部加粗到 .072。水晶锥 3D 版第 21 轮已是饱和紫，不用改。
+- 新测试 `tests/pendulum-toon-3d-face.test.mjs` 4 项。visual-direction.md 第 3 节补一行，TODO 新增一项「3D 灵摆远处的『是』仍被紫晶半挡」。
+
+改动文件：`src/ui/stage/scenes/pendulum.js`，`tests/pendulum-toon-3d-face.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 748 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 4 张（开 WebGL）：宣纸与玄墨的 `m/crystal@tab1`。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：盘沿深色粗环和金色带在两种皮肤下都清楚，两个「否」和近处「是」是带奶油描边的粗黑字，不再有毛边刻度。远端「是」露出比原来多，仍被紫晶压住上半，记入 TODO。上一轮 4 张 `--no-webgl` 图已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：做「3D 灵摆远处的『是』仍被紫晶半挡」，先试盘面贴图转 45°。之后开 WebGL 逐页对照其他 3D 器物，找还有细线、细字的盘面贴图。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
