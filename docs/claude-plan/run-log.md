@@ -3480,3 +3480,29 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 124 轮 · 2026-12-17 05:54 UTC 起（PST 12-16 21:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 8a2fd7b（第 123 轮），主目录 HEAD 仍停在 3c52073、落后 50 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟 2.3 到 3.8。沿用 worktree `/Users/simpenguin/lgj-wt72`，切到 8a2fd7b，开 WebGL 拍财运财库与事业官印两页（nohup 后台，一次一页）。
+
+完成的待办（1 项，上一轮计划的 WebGL 逐页对照）：
+- 对照两页：3D 财库宝箱红漆、金包边、「财」锁片在手机尺寸下都清楚，不用改。3D 官印正面的「印」是半透明深绿 2px 细框加 700 字重淡绿字，在玉色上糊成一团，贴图 256×256 贴到 0.5×0.34 的面上字还被拉宽。
+- ✅ P2「3D 官印正面『印』字糊、细框发虚」：`seal.js` 新增 `SEAL_PLATE` 与 `drawSealPlate`，改成奶油底、深绿 14px 描边的贴纸铭牌，朱红 900「印」垫深红 18px 描边，贴图改 384×256 跟面一致。
+- 新测试 `tests/seal-toon-plate.test.mjs` 3 项。visual-direction.md 第 3 节补一行铭牌刻字的统一做法。
+
+改动文件：`src/ui/stage/scenes/seal.js`，`tests/seal-toon-plate.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 753 项全部通过，`npm run build` 通过。
+- 截图 393×852 与 430×932 共 2 张（开 WebGL，宣纸 `m/shiye`）。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：「印」在两种尺寸下都是清楚的朱红粗字，铭牌描边和金色上下边、红穗是一套卡通风格，倒影里也能看出铭牌。上一轮 4 张灵摆图已用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：继续 WebGL 逐页对照，下一批看姻缘页的红线（thread）与同心结（knot），再看事业格局的青云梯（ladder），有细线、淡字就记进 TODO 并动手。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

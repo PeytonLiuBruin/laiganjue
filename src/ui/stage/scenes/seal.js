@@ -23,6 +23,21 @@ function drawStamp(c, text) {
   c.globalCompositeOperation = 'source-over';
 }
 
+// 第 124 轮：印身正面原来是半透明深绿细框加 700 字重的淡绿「印」，在玉色上糊成一团看不清。
+// 改成卡通铭牌：奶油底、深绿粗描边，朱红 900「印」垫深红粗描边。贴图宽高比跟 0.5×0.34 的面一致，字不再被横向拉宽
+export const SEAL_PLATE = { w: 384, h: 256, fill: '#fff4d8', outline: '#14462d', outlineW: 14, radius: 30, glyph: '#e8463c', glyphStroke: '#7a1a14', glyphStrokeW: 18, font: 168 };
+export function drawSealPlate(c, w, h) {
+  const P = SEAL_PLATE, inset = P.outlineW / 2 + 4;
+  c.clearRect(0, 0, w, h);
+  c.beginPath();
+  if (c.roundRect) c.roundRect(inset, inset, w - inset * 2, h - inset * 2, P.radius); else c.rect(inset, inset, w - inset * 2, h - inset * 2);
+  c.fillStyle = P.fill; c.fill();
+  c.lineWidth = P.outlineW; c.strokeStyle = P.outline; c.stroke();
+  c.font = `900 ${P.font}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  c.lineWidth = P.glyphStrokeW; c.strokeStyle = P.glyphStroke; c.strokeText('印', w / 2, h / 2 + P.font * .04);
+  c.fillStyle = P.glyph; c.fillText('印', w / 2, h / 2 + P.font * .04);
+}
+
 export default {
   camera: { position: [0, 1.25, 6.9], target: [0, -.5, 0], fov: 30 },
   fog: [9, 26],
@@ -62,8 +77,8 @@ export default {
     const ringMat = ring.material;
     const knob = new THREE.Group(); knob.add(dais, dais2);
     seal.add(bodyM, baseBand, topBand, knob, ring);
-    const plateTex = canvasTexture(256, 256, (c) => { c.strokeStyle = 'rgba(20,70,45,.55)'; c.lineWidth = 6; c.strokeRect(22, 22, 212, 212); c.lineWidth = 2; c.strokeRect(38, 38, 180, 180); drawText(c, 256, 256, '印', { size: 120, color: 'rgba(20,70,45,.45)', weight: 700 }); });
-    const plate = new THREE.Mesh(new THREE.PlaneGeometry(.5, .34), new THREE.MeshStandardMaterial({ map: plateTex, transparent: true, roughness: .4 }));
+    const plateTex = canvasTexture(SEAL_PLATE.w, SEAL_PLATE.h, (c) => drawSealPlate(c, SEAL_PLATE.w, SEAL_PLATE.h));
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(.5, .34), new THREE.MeshStandardMaterial({ map: plateTex, transparent: true, roughness: .6 }));
     plate.position.set(0, .29, .302); seal.add(plate);
     const cordM = new THREE.Mesh(taperedTube([[0, .72, 0], [.12, .7, .1], [.3, .6, .2], [.36, .5, .24]], .013, { radial: 6, segments: 20 }), MAT.silk('#cf3a30'));
     seal.add(cordM);
