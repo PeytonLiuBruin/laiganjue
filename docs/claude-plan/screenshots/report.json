@@ -1,8 +1,8 @@
 [
   {
-    "route": "m/shiye@tab1",
+    "route": "m/crystal",
     "viewport": "393x852",
-    "file": "m-shiye-tab1-393x852.png",
+    "file": "m-crystal-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -11,9 +11,9 @@
     "errors": []
   },
   {
-    "route": "m/shiye@tab1",
+    "route": "m/crystal",
     "viewport": "430x932",
-    "file": "m-shiye-tab1-430x932.png",
+    "file": "m-crystal-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,
@@ -22,9 +22,9 @@
     "errors": []
   },
   {
-    "route": "m/caiyun@tab1-reveal",
+    "route": "m/crystal",
     "viewport": "393x852",
-    "file": "m-caiyun-tab1-reveal-393x852.png",
+    "file": "ink-m-crystal-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -33,31 +33,9 @@
     "errors": []
   },
   {
-    "route": "m/crystal@tab1",
-    "viewport": "393x852",
-    "file": "m-crystal-tab1-393x852.png",
-    "overflow": {
-      "scrollW": 393,
-      "w": 393,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/caiyun@tab1-reveal",
+    "route": "m/crystal",
     "viewport": "430x932",
-    "file": "m-caiyun-tab1-reveal-430x932.png",
-    "overflow": {
-      "scrollW": 430,
-      "w": 430,
-      "bad": []
-    },
-    "errors": []
-  },
-  {
-    "route": "m/crystal@tab1",
-    "viewport": "430x932",
-    "file": "m-crystal-tab1-430x932.png",
+    "file": "ink-m-crystal-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

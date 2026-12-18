@@ -141,6 +141,8 @@ export function addOutline(mesh) {
   const worldR = geo.boundingSphere.radius * scale;
   if (worldR < TOON.outline.minRadius) return null;
   let width = Math.min(TOON.outline.max, Math.max(TOON.outline.min, worldR * TOON.outline.ratio)) / scale;
+  // 场景可以指定描边宽度（世界单位）：矮胖的底座按包围球算出来只有约 1px，在深色皮肤里看不见
+  if (mat.userData.outlineWidth > 0) width = mat.userData.outlineWidth / scale;
   // 细长物体（丝线、流苏、链环）：描边不超过最细方向半径的 45%，否则整根会被描成黑线
   width = Math.min(width, thinness(geo) * .45);
   const hullGeo = hullGeometry(geo), hullMat = outlineMaterial(outlineColor(mat), width);

@@ -38,6 +38,20 @@ export const CRYSTAL_TOON = {
   outline: { color: '#3b2470', width: .045 },
   highlight: { color: '#ffffff', opacity: .92, x: -.27, y: .29, rx: .13, ry: .07, tilt: .6 },
   claw: { color: '#ffc93c', metalness: .2, roughness: .55, outlineColor: '#6b3f12' },
+  // 第 134 轮：底座原来是一整条平滑车削曲线，卡通三段明暗在弧面上连成渐变，像一滩紫色软胶，
+  // 描边按包围球只算出约 1px，在玄墨皮肤里看不见。改为四段硬边圆柱（底盘、金色腰带、收腰颈、托盘），
+  // 平顶面受光成一整块亮色，侧面落在中段，台阶处自然断开，描边加粗到 0.022 的深紫。
+  base: {
+    tiers: [
+      // [底半径, 顶半径, 高, 颜色]，自下而上叠放，总高 0.38（托圈落在石台顶面上方 0.38）
+      [.5, .46, .1, '#7b4ae6'],
+      [.44, .44, .04, 'gold'],
+      [.28, .2, .16, '#8a5cf0'],
+      [.24, .32, .08, '#a37bff'],
+    ],
+    outlineColor: '#2a1458', outlineWidth: .022,
+    ringTube: .042,
+  },
 };
 
 export default {
@@ -50,12 +64,18 @@ export default {
     world.add(plinth(api, { radius: .95, height: .48, seed: 81, top: -.98 }));
     // 第 21 轮：底座原来是青铜，卡通化后成了一大块发亮的橙色塑料。改为哑光紫底座配金色粗托爪，和紫色星雾呼应
     // 哑光：漆面硬高光在弧形底座上会连成一条亮带
-    const lacquer = MAT.matte('#8a5cf0'), CL = CRYSTAL_TOON.claw;
+    const CL = CRYSTAL_TOON.claw, BS = CRYSTAL_TOON.base;
     const gold = new THREE.MeshStandardMaterial({ color: CL.color, metalness: CL.metalness, roughness: CL.roughness });
     gold.userData.outlineColor = CL.outlineColor;
-    const base = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.42, 0], [.46, .04], [.4, .1], [.26, .14], [.2, .24], [.22, .3], [.3, .34], [.32, .38], [0, .38]].map(([x, y]) => new THREE.Vector2(x, y)), 64), lacquer);
-    base.position.y = -.98; world.add(api.shadows(base));
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.31, .02, 10, 64), gold); ring.rotation.x = Math.PI / 2; ring.position.y = -.6; world.add(ring);
+    // 第 134 轮：分段硬边底座（见 CRYSTAL_TOON.base），每段描边加粗、统一深紫
+    let y = -.98;
+    for (const [r0, r1, h, color] of BS.tiers) {
+      const mat = color === 'gold' ? new THREE.MeshStandardMaterial({ color: CL.color, metalness: CL.metalness, roughness: CL.roughness }) : MAT.matte(color);
+      mat.userData.outlineColor = BS.outlineColor; mat.userData.outlineWidth = BS.outlineWidth;
+      const tier = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, h, 48), mat);
+      tier.position.y = y + h / 2; y += h; world.add(api.shadows(tier));
+    }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.31, BS.ringTube, 12, 64), gold); ring.rotation.x = Math.PI / 2; ring.position.y = -.6; world.add(ring);
     const center = new THREE.Vector3(0, .02, 0), R = .66;
     for (let i = 0; i < 4; i++) {
       const a = i / 4 * Math.PI * 2 + Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
