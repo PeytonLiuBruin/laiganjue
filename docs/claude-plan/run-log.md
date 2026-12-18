@@ -3282,7 +3282,7 @@ Mac 上 `npm test` 435 项全部通过（含第 28 轮未提交的 3 项，负�
 改动文件：`src/styles/toon-paywall.css`，`src/styles/toon-settings.css`，`src/styles/toon-receipt.css`，`src/styles/toon-reading.css`，`tests/toon-chip-border-guard.test.mjs`（新），`tests/card-row-solid.test.mjs`（新），三个旧测试，`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
 
 检查结果：
-- worktree `npm test` 全部通过，`npm run build` 通过。
+- worktree `npm test` 787 项全部通过，`npm run build` 通过。
 - 截图 393×852 与 430×932 共 6 张（`--no-webgl`）：付费卡、设置、姻缘结果。`iphone-shots.mjs` 报告都 ok、无横向溢出、无报错。过目：权益三行、设置行和手势卡、速览四行的实线细而匀，和抽屉里的实线卡一套，文字没有截断。网页版付费卡价格显示「—」、开通按钮浅色不可点，是网页不卖的预期状态。上一轮的 4 张图已用 git rm 换掉。
 
 遗留问题：
@@ -3724,6 +3724,36 @@ worktree `/Users/simpenguin/lgj-wt72`（HEAD b7d331c）里有 23:54 那一轮留
 - 青云梯、灵摆两个 chip 页本轮没拍，已记进 TODO。
 
 下一轮计划：拍青云梯与灵摆复查翻正后的观感，之后做「财库揭晓时箱盖内侧细竖纹与元宝糊成一团」。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 133 轮 · 2026-12-18 17:54 UTC 起（PST 09:54，定时任务）
+
+开始状态：本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟约 3。.lock 是 idle，写入本轮时间。主目录 HEAD 停在 3c52073、落后远端 59 个提交，第 45、64 轮的未提交改动仍在（`git status` 与上一轮相同）。
+- 本轮按任务说明在主目录做了 pull：先把这些改动备份到 `.git/claude-backup/`（`uncommitted-2026-12-18.patch` 与未跟踪三个文件的 `untracked-2026-12-18.tgz`），再 `git stash push -u`、`git pull --rebase`（快进到 aac31db）、`git stash pop`，没有冲突。第 45、64 轮的改动原样留在主目录工作区，内容与 pull 前逐字相同，没有提交、没有丢弃。主目录以后可以正常 pull。
+- 实际改动仍在 worktree `/Users/simpenguin/lgj-wt72`（已在 aac31db，没有半成品），免得主目录 `TODO.md` 里第 45 轮那段未提交改动混进本轮提交。
+
+完成的待办（3 项）：
+- ✅ P2「青云梯与灵摆翻正绕向后的观感复查」：开 WebGL 拍 `m/shiye@tab1`、`m/crystal@tab1` 两种尺寸。梯杆和灵摆曲臂亮面在左上、描边在外，配色不刺眼，不需要回调。
+- ✅ P2「财库揭晓时箱盖内侧细竖纹与元宝糊成一团」：第一次改完（内衬平涂）再拍，两道竖纹还在，对位置后查到是箱盖金包边 `halfDome` 的两端半圆封口横在箱盖里。`halfDome` 加 `open` 参数，金包边改开口。内衬 MeshBasicMaterial 平涂深红 #c63a2c，金堆改朱红 #d8402e，元宝 0.8 倍、4 只两排、深棕 #5a2e0a 描边。`tests/toon-vault.test.mjs` 新增 4 项。
+- ✅ P2（本轮新发现并完成）「3D 灵摆盘面内圈与十字是发丝线」：内圈加粗到 1.4% 与 1.6% 盘径、外圈内侧细环 1.2%，十字 1.4% 且只画到内圈，不再穿过「是 / 否」。`tests/pendulum-toon-3d-face.test.mjs` 新增 1 项。
+
+改动文件：`src/ui/stage/scenes/vault.js`，`src/ui/stage/scenes/pendulum.js`，`tests/toon-vault.test.mjs`，`tests/pendulum-toon-3d-face.test.mjs`，`TODO.md`，`visual-direction.md`，截图，本记录。
+
+检查结果：
+- worktree `npm test` 787 项全部通过，`npm run build` 通过。
+- stage-frame 11 个舞台全部 < 0.9（财库揭晓顶 0.622，灵摆 0.883）。
+- 截图 393×852 与 430×932 共 6 张（开 WebGL，宣纸 `m/shiye@tab1`、`m/crystal@tab1`、`m/caiyun@tab1-reveal`，nohup 后台）。report.json 都无横向溢出、无报错。过目：开盖后箱盖内侧是一整片深红，没有竖纹，两只前排元宝在朱红箱口上轮廓清楚，光柱不再把元宝冲成一片黄。灵摆盘心十字与内圈和外圈粗环是一套画法。上一轮 6 张图用 git rm 换掉。
+
+遗留问题：
+- 主目录第 45、64 轮的未提交改动（落球盘、转盘、硬币、筊杯平面高光）和 lgj-wt66、lgj-wt67 里的改动仍在等 Peyton 决定。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 深色皮肤下财库开盖与水晶球描边环还没拍。
+
+下一轮计划：玄墨皮肤拍一次财库 @reveal 与水晶球，看深色下的平涂内衬与描边环。之后挑 P2 里剩下不依赖未提交改动的项继续做（「硬币页骰子、二选一模式与筊杯、星座页 @readfull 复查」）。
 
 待 Peyton 决定：
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。

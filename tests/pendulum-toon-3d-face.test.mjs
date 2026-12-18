@@ -67,3 +67,16 @@ test('亮起的字换朱红、深红描边，发光层只画亮起的字', () =>
   assert.ok(texts.every((t) => t.args[0] === '否'));
   assert.ok(!glow.ops.some((o) => o.op === 'stroke' || o.op === 'strokeText'));
 });
+
+test('第 133 轮：盘面所有线不细于 1.2% 盘径，十字不伸到字上', () => {
+  const { ctx, ops } = recordCtx();
+  drawBoard(ctx, W);
+  const strokes = ops.filter((o) => o.op === 'stroke');
+  assert.ok(strokes.every((s) => s.lineWidth >= W * .012), `最细一道 ${Math.min(...strokes.map((s) => s.lineWidth)).toFixed(1)}px`);
+  const inner = PENDULUM_FACE.label.radius - PENDULUM_FACE.label.size / 2;
+  assert.ok(PENDULUM_FACE.cross.len < inner, `十字半长 ${PENDULUM_FACE.cross.len} 伸到字内沿 ${inner}`);
+  // 十字线的端点都在内圈以内
+  const lines = ops.filter((o) => o.op === 'lineTo' || o.op === 'moveTo').map((o) => Math.hypot(o.args[0] - W / 2, o.args[1] - W / 2));
+  const crossEnds = lines.filter((d) => d <= W * .3);
+  assert.ok(crossEnds.every((d) => d <= W * PENDULUM_FACE.cross.len + .5));
+});

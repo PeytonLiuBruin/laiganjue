@@ -12,14 +12,24 @@ function lacquerPlanks() {
     for (const y of [h * .33, h * .66]) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
   });
 }
-function halfDome(radius, length, segments = 40) {
-  const g = new THREE.CylinderGeometry(radius, radius, length, segments, 1, false, -Math.PI / 2, Math.PI);
+// open：不要两端的半圆封口。箱盖上的金包边如果带封口，开盖后两片半圆封口横在箱盖里面，
+// 正对镜头只剩一条边，就是揭晓时箱盖内侧那两道细竖纹（第 133 轮）
+export function halfDome(radius, length, segments = 40, open = false) {
+  const g = new THREE.CylinderGeometry(radius, radius, length, segments, 1, open, -Math.PI / 2, Math.PI);
   g.rotateZ(Math.PI / 2); g.rotateX(-Math.PI / 2); return g;
 }
 
 // 第 26 轮：开库时箱内是近黑的深红丝绒，元宝是金属 1.0 的橙金，在卡通光照下发成橙粉色。
 // 改为朱红内衬、箱口一层亮金「金堆」，元宝换哑光饱和金，揭晓发光压低，金光不再把元宝冲白
-export const VAULT_TOON = { lining: '#d8402e', pile: '#ffc93c', ingot: '#f0a500', ingotGlow: '#ffb020', glowPeak: .18 };
+// 第 133 轮：揭晓时箱盖内侧有发丝细的竖纹（丝绒内衬走卡通三段明暗，40 段半圆柱一段一条色带），
+// 五只元宝每只 0.81 宽、挤在 1.48 宽的箱口，和亮金金堆同色系，在光柱里糊成一片黄。
+// 内衬改不受光的平涂深红，金堆改朱红底衬出元宝，元宝缩到 0.8 倍、减到 4 只两排排开，加深棕描边。
+export const VAULT_TOON = {
+  lining: '#c63a2c', pile: '#d8402e', ingot: '#f0a500', ingotGlow: '#ffb020', glowPeak: .18,
+  ingotScale: .8, ingotOutline: '#5a2e0a',
+  // [x, z, 朝向, 起跳延迟]：左右间距 0.76 大于元宝宽 0.65，前后两排错开
+  ingots: [[-.38, -.16, .3, 0], [.38, -.16, -.35, .2], [-.36, .22, -.2, .1], [.36, .22, .25, .05]],
+};
 
 export default {
   camera: { position: [0, 1.0, 7.2], target: [0, -.32, 0], fov: 30 },
@@ -31,7 +41,7 @@ export default {
     const chest = new THREE.Group(); chest.position.y = -.95; world.add(chest);
     const planks = lacquerPlanks();
     const lacquer = new THREE.MeshPhysicalMaterial({ map: planks, roughness: .3, clearcoat: .9, clearcoatRoughness: .2 });
-    const gold = MAT.gold(), velvet = MAT.matte(VAULT_TOON.lining);
+    const gold = MAT.gold();
     const body = new THREE.Mesh(new RoundedBoxGeometry(1.6, .68, .96, 4, .04), lacquer); body.position.y = .36; chest.add(body);
     const inside = new THREE.Mesh(new THREE.PlaneGeometry(1.48, .84), MAT.matte(VAULT_TOON.pile)); inside.rotation.x = -Math.PI / 2; inside.position.y = .705; chest.add(inside);
     const bandGeo = new RoundedBoxGeometry(.15, .7, 1.0, 3, .03);
@@ -45,19 +55,22 @@ export default {
     lock.add(new THREE.Mesh(new RoundedBoxGeometry(.32, .28, .06, 3, .03), gold));
     const cai = new THREE.Mesh(new THREE.PlaneGeometry(.2, .2), new THREE.MeshStandardMaterial({ map: textTexture('财', { size: 180, color: '#8a4d12' }), transparent: true, metalness: .6, roughness: .35 }));
     cai.position.z = .032; lock.add(cai);
-    // 拱盖：铰链在后沿，内衬深红丝绒
+    // 拱盖：铰链在后沿，内衬平涂深红
     const hinge = new THREE.Group(); hinge.position.set(0, .7, -.48); chest.add(hinge);
     const lid = new THREE.Group(); lid.position.z = .48; hinge.add(lid);
     lid.add(new THREE.Mesh(halfDome(.48, 1.6), new THREE.MeshPhysicalMaterial({ color: '#b8302a', roughness: .34, clearcoat: .6, clearcoatRoughness: .3 })));
-    const lining = new THREE.Mesh(halfDome(.455, 1.56), velvet); lining.material = velvet.clone(); lining.material.side = THREE.BackSide; lid.add(lining);
-    for (const x of [-.62, .62]) { const b = new THREE.Mesh(halfDome(.5, .15, 32), gold); b.position.x = x; lid.add(b); }
+    // 平涂、不受光：卡通三段明暗在 40 段半圆柱的内壁上会画出一条条细色带
+    const lining = new THREE.Mesh(halfDome(.455, 1.56), new THREE.MeshBasicMaterial({ color: VAULT_TOON.lining, side: THREE.BackSide, fog: true }));
+    lining.userData.noOutline = true; lid.add(lining);
+    for (const x of [-.62, .62]) { const b = new THREE.Mesh(halfDome(.5, .15, 32, true), gold); b.position.x = x; lid.add(b); }
     const latch = new THREE.Mesh(new RoundedBoxGeometry(.2, .16, .05, 3, .02), gold); latch.position.set(0, -.04, .49); lid.add(latch);
     api.shadows(chest, true, true);
 
     // 元宝与金光（指定发光）
     const ingotMat = new THREE.MeshStandardMaterial({ color: VAULT_TOON.ingot, metalness: 0, roughness: .5, emissive: VAULT_TOON.ingotGlow, emissiveIntensity: 0 });
-    const ingotGeo = yuanbaoGeometry(1);
-    const ingots = [[-.42, -.12, .3, 0], [.4, -.14, -.4, .2], [0, .02, .1, .1], [-.18, .22, -.2, .15], [.22, .22, .25, .05]].map(([x, z, a, d]) => {
+    ingotMat.userData.outlineColor = VAULT_TOON.ingotOutline;
+    const ingotGeo = yuanbaoGeometry(VAULT_TOON.ingotScale);
+    const ingots = VAULT_TOON.ingots.map(([x, z, a, d]) => {
       const mesh = new THREE.Mesh(ingotGeo, ingotMat); mesh.rotation.y = a; mesh.castShadow = true; chest.add(mesh);
       return { mesh, home: new THREE.Vector3(x, .74, z), delay: d };
     });

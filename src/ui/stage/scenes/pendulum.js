@@ -10,7 +10,10 @@ export const PENDULUM_FACE = {
   outline: '#3a2410',
   rimWidth: .018, // 外圈深色粗环，盘径比例
   band: '#f2c14e', bandWidth: .022, // 外圈内侧金色带
-  rings: [[.22, .007], [.09, .009]], // 内圈两道，内移到字的内侧，不从字中间穿过
+  // 第 133 轮：内圈与十字原来 0.6% 到 0.9% 盘径，手机上是发丝线，和外圈粗环不是一套画法。
+  // 加粗到 1.2% 以上，十字只画到内圈为止，不再从「是 / 否」字中间穿过
+  rings: [[.22, .014], [.09, .016]], // 内圈两道，内移到字的内侧，不从字中间穿过
+  rimInner: .012, cross: { len: .22, width: .014 },
   ticks: 12, tickLen: .045, tickWidth: .014,
   label: { size: .17, radius: .34, fill: '#2e1a0b', halo: '#fff4d6', haloWidth: .03, on: '#e8463c', onStroke: '#5a1410' },
 };
@@ -27,9 +30,10 @@ export function drawBoard(c, w, highlight = null, glowOnly = false) {
     c.strokeStyle = F.band; c.lineWidth = w * F.bandWidth; c.beginPath(); c.arc(cx, cx, w * (.47 - F.rimWidth / 2 - F.bandWidth / 2), 0, Math.PI * 2); c.stroke();
     c.strokeStyle = F.outline;
     c.lineWidth = w * F.rimWidth; c.beginPath(); c.arc(cx, cx, w * .47, 0, Math.PI * 2); c.stroke();
-    c.lineWidth = w * .008; c.beginPath(); c.arc(cx, cx, w * (.47 - F.rimWidth / 2 - F.bandWidth), 0, Math.PI * 2); c.stroke();
+    c.lineWidth = w * F.rimInner; c.beginPath(); c.arc(cx, cx, w * (.47 - F.rimWidth / 2 - F.bandWidth), 0, Math.PI * 2); c.stroke();
     for (const [r, lw] of F.rings) { c.lineWidth = w * lw; c.beginPath(); c.arc(cx, cx, w * r, 0, Math.PI * 2); c.stroke(); }
-    c.lineWidth = w * .006; c.beginPath(); c.moveTo(cx, w * .1); c.lineTo(cx, w * .9); c.moveTo(w * .1, cx); c.lineTo(w * .9, cx); c.stroke();
+    const k = w * F.cross.len;
+    c.lineWidth = w * F.cross.width; c.beginPath(); c.moveTo(cx, cx - k); c.lineTo(cx, cx + k); c.moveTo(cx - k, cx); c.lineTo(cx + k, cx); c.stroke();
     const r0 = .47 - F.rimWidth / 2 - F.bandWidth - .004;
     c.lineWidth = w * F.tickWidth;
     for (let i = 0; i < F.ticks; i++) {
