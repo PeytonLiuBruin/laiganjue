@@ -24,13 +24,20 @@ export function canopyGeometry(clusters, opt = CANOPY) {
   return mergeGeometries(parts);
 }
 
-function coinFace() {
+// 第 130 轮：铜钱是这页的「财」，原来半径 .095 在 393 宽下只有约 12pt、12 枚挤在叶团里看不出。
+// 放大到半径 .14（约 20pt），减到 8 枚，钱面改平涂亮金加深棕粗描边与粗字，外壳描边也用深棕。
+export const COIN = { r: .14, hole: .036, depth: .026, count: 8, drop: .25, string: .17, ink: '#6b3f12', face: '#ffcf4a' };
+
+export function coinFace() {
   return canvasTexture(256, 256, (c, w) => {
-    const g = c.createRadialGradient(w * .4, w * .35, 10, w / 2, w / 2, w * .55); g.addColorStop(0, '#ffe7a6'); g.addColorStop(1, '#d9a040');
-    c.fillStyle = g; c.fillRect(0, 0, w, w);
-    c.strokeStyle = '#a8701f'; c.lineWidth = 10; c.beginPath(); c.arc(w / 2, w / 2, w * .44, 0, Math.PI * 2); c.stroke();
-    c.lineWidth = 8; c.strokeRect(w * .35, w * .35, w * .3, w * .3);
-    c.fillStyle = '#9a6418'; c.font = `900 52px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = COIN.face; c.fillRect(0, 0, w, w);
+    // 右下一道硬边月牙暗面，和 2D 器物的两段明暗一致，不用径向渐变
+    c.save(); c.beginPath(); c.arc(w / 2, w / 2, w * .44, 0, Math.PI * 2); c.clip();
+    c.fillStyle = '#f2a93a'; c.beginPath(); c.arc(w * .62, w * .62, w * .44, 0, Math.PI * 2); c.arc(w * .5, w * .5, w * .4, 0, Math.PI * 2, true); c.fill('evenodd');
+    c.restore();
+    c.strokeStyle = COIN.ink; c.lineWidth = 18; c.beginPath(); c.arc(w / 2, w / 2, w * .44, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = 12; c.strokeRect(w * .36, w * .36, w * .28, w * .28);
+    c.fillStyle = COIN.ink; c.font = `900 60px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
     [['招', .5, .2], ['进', .5, .8], ['财', .2, .5], ['宝', .8, .5]].forEach(([ch, x, y]) => c.fillText(ch, w * x, w * y));
   });
 }
@@ -70,17 +77,18 @@ export default {
 
     // 铜钱：正反面有钱文，侧边是金
     const face = coinFace();
-    const coinMats = [new THREE.MeshStandardMaterial({ map: face, metalness: .85, roughness: .32, emissive: '#ffcf70', emissiveMap: face, emissiveIntensity: 0 }), MAT.gold()];
-    const coinGeo = coinGeometry({ r: .095, hole: .026, depth: .018 });
+    const coinMats = [new THREE.MeshStandardMaterial({ map: face, metalness: .2, roughness: .6, emissive: '#ffcf70', emissiveMap: face, emissiveIntensity: 0 }), new THREE.MeshStandardMaterial({ color: '#f2a93a', metalness: .2, roughness: .6 })];
+    coinMats.forEach((m) => { m.userData.outlineColor = COIN.ink; });
+    const coinGeo = coinGeometry({ r: COIN.r, hole: COIN.hole, depth: COIN.depth });
     const stringMat = MAT.silk('#cf3a30');
-    const stringGeo = new THREE.CylinderGeometry(.005, .005, .14, 5); stringGeo.translate(0, -.07, 0);
+    const stringGeo = new THREE.CylinderGeometry(.009, .009, COIN.string, 6); stringGeo.translate(0, -COIN.string / 2, 0);
     const coins = [];
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < COIN.count; i++) {
       const [cx, cy, cz, cr] = clusters[i % clusters.length];
-      const a = i * 2.4 + .4, hang = new THREE.Vector3(cx + Math.cos(a) * cr * .75, cy - cr * .6, cz + .24 + Math.sin(a) * .08);
+      const a = i * 2.4 + .4, hang = new THREE.Vector3(cx + Math.cos(a) * cr * .75, cy - cr * .6, cz + .28 + Math.sin(a) * .08);
       const holder = new THREE.Group(); holder.position.copy(hang); tree.add(holder);
       const str = new THREE.Mesh(stringGeo, stringMat); holder.add(str);
-      const coin = new THREE.Mesh(coinGeo, coinMats); coin.position.y = -.2; coin.castShadow = true;
+      const coin = new THREE.Mesh(coinGeo, coinMats); coin.position.y = -COIN.drop; coin.castShadow = true;
       const falls = i % 3 === 0;
       if (falls) world.add(coin); else holder.add(coin);
       coins.push({ coin, holder, falls, phase: i * 1.3, ground: new THREE.Vector3((i % 5 - 2) * .14, -.97 + .43, .1 + (i % 2) * .1), str });
@@ -117,7 +125,7 @@ export default {
           c.holder.rotation.z = swing;
           const local = clamp(fallT * 1.4 - (i % 4) * .12);
           c.str.visible = local <= 0;
-          c.holder.localToWorld(tmp.set(0, -.2, 0));
+          c.holder.localToWorld(tmp.set(0, -COIN.drop, 0));
           if (local <= 0) { c.coin.position.copy(tmp); c.coin.rotation.set(0, Math.sin(t * .8 + c.phase) * .6, swing); return; }
           c.coin.position.lerpVectors(tmp, c.ground, ease(local));
           c.coin.position.y += Math.sin(local * Math.PI) * .32;
