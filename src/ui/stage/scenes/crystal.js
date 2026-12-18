@@ -40,17 +40,6 @@ export const CRYSTAL_TOON = {
   claw: { color: '#ffc93c', metalness: .2, roughness: .55, outlineColor: '#6b3f12' },
 };
 
-/**
- * taperedTube 的三角形绕向和它给的外法线相反：正面剔除后看到的是管子远侧内壁，按外法线算光就落进暗段，
- * 托爪整根发褐，描边外壳（按绕向重算法线）也朝里长、盖住本体。托爪在这里把绕向翻过来（第 131 轮）。
- */
-export function flipWinding(g) {
-  const ix = g.index.array;
-  for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; }
-  g.index.needsUpdate = true;
-  return g;
-}
-
 export default {
   camera: { position: [0, .45, 7.0], target: [0, -.1, 0], fov: 30 },
   fog: [9, 26],
@@ -70,7 +59,7 @@ export default {
     const center = new THREE.Vector3(0, .02, 0), R = .66;
     for (let i = 0; i < 4; i++) {
       const a = i / 4 * Math.PI * 2 + Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
-      const claw = new THREE.Mesh(flipWinding(taperedTube([[c * .28, -.6, s * .28], [c * .48, -.53, s * .48], [c * .62, -.4, s * .62], [c * .68, -.22, s * .68], [c * .64, -.12, s * .64]], (t) => .075 - t * .04, { radial: 10, segments: 24, bark: 0, seed: 90 + i })), gold);
+      const claw = new THREE.Mesh(taperedTube([[c * .28, -.6, s * .28], [c * .48, -.53, s * .48], [c * .62, -.4, s * .62], [c * .68, -.22, s * .68], [c * .64, -.12, s * .64]], (t) => .075 - t * .04, { radial: 10, segments: 24, bark: 0, seed: 90 + i }), gold);
       world.add(api.shadows(claw));
     }
     // 卡通玻璃：半透明浅蓝 + 硬高光 + 边缘光（由 toon.js 统一着色），不用透射（透射在卡通光照下会发黑）

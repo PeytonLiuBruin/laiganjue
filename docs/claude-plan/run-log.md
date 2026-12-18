@@ -3700,3 +3700,32 @@ worktree `/Users/simpenguin/lgj-wt72`（HEAD b7d331c）里有 23:54 那一轮留
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 132 轮 · 2026-12-18 14:54 UTC 起（PST 06:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 ebe5c9c（第 131 轮），主目录 HEAD 仍停在 3c52073。主目录第 45、64 轮的未提交改动照旧保留，TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟约 3 到 7。沿用 worktree `/Users/simpenguin/lgj-wt72`（已在 ebe5c9c，没有半成品）。
+
+完成的待办（1 项，加一项新待办）：
+- ✅ P2「其余 3D 场景的 taperedTube 绕向也是反的」：`organic.js` 的 `taperedTube` 索引从 (a, b, a+1)(b, b+1, a+1) 改为 (a, a+1, b)(b, a+1, b+1)，正面和外法线同向。水晶球托爪去掉 `flipWinding`（函数一并删掉）。
+  - 新测试 `tests/tapered-tube-winding.test.mjs` 3 项：无树皮、带树皮、细绳三种管的正面朝外比例与法线背离管轴比例都 > 0.95。在旧代码上跑，正面朝外是 0，带树皮的管法线朝外也是 0，说明树干、梯杆、同心结树枝原来的法线整根朝里。
+  - `tests/crystal-ball-toon.test.mjs` 最后一项改为检查托爪不再用 `flipWinding`。
+- 新增 TODO「青云梯与灵摆翻正绕向后的观感复查」（P2）。visual-direction.md 补第 132 轮手写几何体绕向规则。
+
+改动文件：`src/ui/stage/organic.js`，`src/ui/stage/scenes/crystal.js`，`tests/tapered-tube-winding.test.mjs`（新），`tests/crystal-ball-toon.test.mjs`，`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 782 项全部通过，`npm run build` 通过。
+- stage-frame 11 个舞台全部 < 0.9（最高灵摆 0.883、青云梯 0.876），和上一轮一样，几何翻正不影响取景。
+- 截图 393×852 与 430×932 共 6 张（开 WebGL，宣纸 `m/caiyun`、`m/yinyuan`、`m/shiye`，nohup 后台跑）。report.json 6 项都无横向溢出、无报错。过目：摇钱树树干是暖棕色带深色描边、不再发黑，同心结上方树枝有清楚的明暗和描边，官印红穗挂绳正常。上一轮的水晶球 4 张图用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 青云梯、灵摆两个 chip 页本轮没拍，已记进 TODO。
+
+下一轮计划：拍青云梯与灵摆复查翻正后的观感，之后做「财库揭晓时箱盖内侧细竖纹与元宝糊成一团」。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

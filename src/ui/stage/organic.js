@@ -150,9 +150,11 @@ export function taperedTube(points, radius, { radial = 10, segments = 48, bark =
       verts.push(P.x + N.x * r, P.y + N.y * r, P.z + N.z * r); norms.push(N.x, N.y, N.z); uvs.push(j / radial, t * 4);
     }
   }
+  // 绕向与外法线一致（第 132 轮翻正）：原来 (a, b, a+1) 的正面朝里，正面剔除后看到的是管子远侧内壁，
+  // 带树皮的管按绕向重算的法线整根朝里，描边外壳也往里长。
   for (let i = 0; i < segments; i++) for (let j = 0; j < radial; j++) {
     const a = i * (radial + 1) + j, b = a + radial + 1;
-    idx.push(a, b, a + 1, b, b + 1, a + 1);
+    idx.push(a, a + 1, b, b, a + 1, b + 1);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as THREE from 'three';
-import { CRYSTAL_TOON, flipWinding } from '../src/ui/stage/scenes/crystal.js';
+import { CRYSTAL_TOON } from '../src/ui/stage/scenes/crystal.js';
 
 const lum = (hex) => { const c = new THREE.Color(hex); const h = {}; c.getHSL(h); return h; };
 
@@ -37,21 +37,7 @@ test('场景里描边环与高光每次渲染前转向当前相机', async () =>
   assert.doesNotMatch(src, /gold = MAT\.gold\(\)/);
 });
 
-test('taperedTube 原绕向朝里，flipWinding 后三角形正面和外法线同向', async () => {
-  const { taperedTube } = await import('../src/ui/stage/organic.js');
-  const pts = [[.28, -.6, 0], [.48, -.53, 0], [.62, -.4, 0], [.68, -.22, 0], [.64, -.12, 0]];
-  const agree = (g) => {
-    const p = g.attributes.position, n = g.attributes.normal, ix = g.index.array; let ok = 0, all = 0;
-    const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3();
-    for (let i = 0; i < ix.length; i += 3) {
-      A.fromBufferAttribute(p, ix[i]); B.fromBufferAttribute(p, ix[i + 1]); C.fromBufferAttribute(p, ix[i + 2]);
-      const f = new THREE.Vector3().subVectors(B, A).cross(new THREE.Vector3().subVectors(C, A));
-      if (f.lengthSq() < 1e-12) continue;
-      N.fromBufferAttribute(n, ix[i]); all++; if (f.dot(N) > 0) ok++;
-    }
-    return ok / all;
-  };
-  const g = taperedTube(pts, (t) => .075 - t * .04, { radial: 10, segments: 24 });
-  assert.ok(agree(g) < .1, 'original agree ' + agree(g));
-  assert.ok(agree(flipWinding(g)) > .9);
+test('托爪直接用 taperedTube，绕向已在 organic.js 统一翻正（第 132 轮）', async () => {
+  const src = await readFile(new URL('../src/ui/stage/scenes/crystal.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /flipWinding/);
 });
