@@ -27,6 +27,30 @@ const NebulaShader = {
     }`,
 };
 
+/**
+ * 第 131 轮卡通化参数（visual-direction.md 第 2 节「水晶球」）：
+ * 原来球是 0.5 透明的浅紫玻璃、没有描边（透明材质不走 toon.js 的外壳描边），在浅蓝天空前几乎看不见，
+ * 托爪是金属度 1 的金色，暗面发橄榄绿。改为：饱和一档的薰衣草紫玻璃、一圈始终朝向镜头的深紫描边环、
+ * 左上一块白色硬高光，托爪改哑光亮金配深棕描边（同第 130 轮摇钱树铜钱）。
+ */
+export const CRYSTAL_TOON = {
+  glass: { color: '#cbb6ff', opacity: .62 },
+  outline: { color: '#3b2470', width: .045 },
+  highlight: { color: '#ffffff', opacity: .92, x: -.27, y: .29, rx: .13, ry: .07, tilt: .6 },
+  claw: { color: '#ffc93c', metalness: .2, roughness: .55, outlineColor: '#6b3f12' },
+};
+
+/**
+ * taperedTube 的三角形绕向和它给的外法线相反：正面剔除后看到的是管子远侧内壁，按外法线算光就落进暗段，
+ * 托爪整根发褐，描边外壳（按绕向重算法线）也朝里长、盖住本体。托爪在这里把绕向翻过来（第 131 轮）。
+ */
+export function flipWinding(g) {
+  const ix = g.index.array;
+  for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; }
+  g.index.needsUpdate = true;
+  return g;
+}
+
 export default {
   camera: { position: [0, .45, 7.0], target: [0, -.1, 0], fov: 30 },
   fog: [9, 26],
@@ -37,20 +61,36 @@ export default {
     world.add(plinth(api, { radius: .95, height: .48, seed: 81, top: -.98 }));
     // 第 21 轮：底座原来是青铜，卡通化后成了一大块发亮的橙色塑料。改为哑光紫底座配金色粗托爪，和紫色星雾呼应
     // 哑光：漆面硬高光在弧形底座上会连成一条亮带
-    const lacquer = MAT.matte('#8a5cf0'), gold = MAT.gold();
+    const lacquer = MAT.matte('#8a5cf0'), CL = CRYSTAL_TOON.claw;
+    const gold = new THREE.MeshStandardMaterial({ color: CL.color, metalness: CL.metalness, roughness: CL.roughness });
+    gold.userData.outlineColor = CL.outlineColor;
     const base = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.42, 0], [.46, .04], [.4, .1], [.26, .14], [.2, .24], [.22, .3], [.3, .34], [.32, .38], [0, .38]].map(([x, y]) => new THREE.Vector2(x, y)), 64), lacquer);
     base.position.y = -.98; world.add(api.shadows(base));
     const ring = new THREE.Mesh(new THREE.TorusGeometry(.31, .02, 10, 64), gold); ring.rotation.x = Math.PI / 2; ring.position.y = -.6; world.add(ring);
     const center = new THREE.Vector3(0, .02, 0), R = .66;
     for (let i = 0; i < 4; i++) {
       const a = i / 4 * Math.PI * 2 + Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
-      const claw = new THREE.Mesh(taperedTube([[c * .28, -.6, s * .28], [c * .48, -.53, s * .48], [c * .62, -.4, s * .62], [c * .68, -.22, s * .68], [c * .64, -.12, s * .64]], (t) => .075 - t * .04, { radial: 10, segments: 24, bark: 0, seed: 90 + i }), gold);
+      const claw = new THREE.Mesh(flipWinding(taperedTube([[c * .28, -.6, s * .28], [c * .48, -.53, s * .48], [c * .62, -.4, s * .62], [c * .68, -.22, s * .68], [c * .64, -.12, s * .64]], (t) => .075 - t * .04, { radial: 10, segments: 24, bark: 0, seed: 90 + i })), gold);
       world.add(api.shadows(claw));
     }
     // 卡通玻璃：半透明浅蓝 + 硬高光 + 边缘光（由 toon.js 统一着色），不用透射（透射在卡通光照下会发黑）
-    const glass = new THREE.MeshPhysicalMaterial({ color: '#e2d8ff', roughness: .1, metalness: 0, clearcoat: 1, transparent: true, opacity: .5 });
+    const glass = new THREE.MeshPhysicalMaterial({ color: CRYSTAL_TOON.glass.color, roughness: .1, metalness: 0, clearcoat: 1, transparent: true, opacity: CRYSTAL_TOON.glass.opacity });
     glass.depthWrite = false;
     const ball = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 40), glass); ball.position.copy(center); ball.castShadow = true; world.add(ball);
+    // 描边环与硬高光：挂在一个每次渲染前转向当前相机的小组里（倒影相机也一样），透明球也有一圈清楚的轮廓
+    const face = new THREE.Group(); face.position.copy(center); world.add(face);
+    const OL = CRYSTAL_TOON.outline, HL = CRYSTAL_TOON.highlight;
+    const ringMat = new THREE.MeshBasicMaterial({ color: OL.color, fog: true, side: THREE.DoubleSide });
+    ringMat.userData.outline = true;
+    const rim = new THREE.Mesh(new THREE.RingGeometry(R * .985, R + OL.width, 96, 1), ringMat);
+    rim.userData.outline = true; rim.renderOrder = 3; rim.raycast = () => {};
+    const hiMat = new THREE.MeshBasicMaterial({ color: HL.color, transparent: true, opacity: HL.opacity, depthWrite: false, fog: true });
+    hiMat.userData.outline = true;
+    const hi = new THREE.Mesh(new THREE.CircleGeometry(1, 32), hiMat);
+    hi.scale.set(HL.rx, HL.ry, 1); hi.rotation.z = HL.tilt; hi.position.set(HL.x, HL.y, R * .9); hi.renderOrder = 4; hi.userData.outline = true; hi.raycast = () => {};
+    face.add(rim, hi);
+    const faceCamera = (r, s, cam) => { face.quaternion.copy(cam.quaternion); face.updateMatrixWorld(true); };
+    rim.onBeforeRender = faceCamera; hi.onBeforeRender = faceCamera;
     const nebulaMat = new THREE.ShaderMaterial({ ...NebulaShader, uniforms: THREE.UniformsUtils.clone(NebulaShader.uniforms), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     nebulaMat.userData.glow = true;
     const nebula = new THREE.Mesh(new THREE.SphereGeometry(R * .9, 48, 32), nebulaMat); nebula.position.copy(center); nebula.renderOrder = 2; world.add(nebula);

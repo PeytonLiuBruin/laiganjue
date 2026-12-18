@@ -3670,3 +3670,33 @@ worktree `/Users/simpenguin/lgj-wt72`（HEAD b7d331c）里有 23:54 那一轮留
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 131 轮 · 2026-12-18 11:54 UTC 起（PST 03:54，定时任务）
+
+开始状态：主目录分支正确，`git fetch` 后远端在 dabdfa3（第 130 轮），主目录 HEAD 仍停在 3c52073、落后 57 个提交。主目录第 45、64 轮的未提交改动照旧保留（`git status` 与上一轮相同），TODO 里没有看到「同意提交」，所以主目录没有 pull。.lock 是 idle，写入本轮时间。本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟 2.3 到 7。沿用 worktree `/Users/simpenguin/lgj-wt72`（已在 dabdfa3，没有半成品）。
+
+完成的待办（1 项，加两项新发现记进 TODO）：
+- ✅ P2「3D 财库、风水罗盘、水晶球主角占比与细节对照」：开 WebGL 拍三页静止与 @reveal（393 与 430 共 12 张，nohup 后台）。财库箱子约占舞台宽四成、罗盘约七成，不需要改。水晶球的球是 0.5 透明浅紫、没有描边，几乎融进天空，托爪整根发褐。
+  - 查到托爪发褐的原因：`taperedTube` 的三角形绕向和它给的外法线相反，正面剔除后看到的是管子远侧内壁，按外法线算光落进暗段，toon.js 的描边外壳按绕向重算法线也朝里长、盖住本体。先试过加自发光提亮，没有效果，才找到这个原因。
+  - `crystal.js` 新增 `CRYSTAL_TOON` 与 `flipWinding`：玻璃 #cbb6ff 0.62，球外一圈每次渲染前转向当前相机的 #3b2470 描边环，左上白色硬高光椭圆，托爪哑光亮金 #ffc93c 配深棕描边并翻正绕向。
+  - 新测试 `tests/crystal-ball-toon.test.mjs` 6 项（玻璃、描边环、高光位置、托爪哑光、转向相机，以及 taperedTube 原绕向朝里、翻转后朝外）。
+- 新增 TODO「其余 3D 场景的 taperedTube 绕向也是反的」（P2）与「财库揭晓时箱盖内侧细竖纹与元宝糊成一团」（P2）。visual-direction.md 第 2 节补水晶球 3D 一行。
+
+改动文件：`src/ui/stage/scenes/crystal.js`，`tests/crystal-ball-toon.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 779 项全部通过，`npm run build` 通过。
+- stage-frame `crystal.ball`：顶 0.544，揭晓顶 0.506，左右 ±0.403。
+- 截图 393×852 与 430×932 共 4 张（开 WebGL，宣纸 `m/crystal`、`m/crystal@reveal`）。report.json 都无横向溢出、无报错。过目：球有一圈清楚的深紫轮廓和左上白色高光，托爪是亮金色带深棕描边，揭晓字压在球上仍清楚。上一轮的财运页 4 张图用 git rm 换掉。
+
+遗留问题：
+- 第 45、64、66、68 轮的未提交改动都在等 Peyton 决定，主目录因此一直没法 pull。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 深色皮肤下的水晶球描边环还没拍，下一轮顺带看。
+
+下一轮计划：做「其余 3D 场景的 taperedTube 绕向也是反的」，在 `organic.js` 统一翻正，逐页开 WebGL 拍一次（一次一页，nohup 后台），之后做财库揭晓箱盖与元宝。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
