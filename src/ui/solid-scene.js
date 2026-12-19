@@ -6,7 +6,7 @@ import {createDiceShake} from '../modules/coin/dice-shake.js';
 const VIEW=[0,-.6,.8], LIGHT=[-.35,-.45,.82];
 // 卡通画风（visual-direction.md 第 2 节）：饱和本色、三段明暗、一块硬高光、本色加深的外轮廓。
 // gloss：金属 0.55、其余 0.12，对应 3D 舞台的 toon.js。
-const COLORS={ivory:[255,250,238],edge:[240,228,204],brass:[255,201,60],'gold-edge':[230,152,34],wood:[214,52,44],cut:[244,108,74]};
+const COLORS={ivory:[255,250,238],edge:[240,228,204],brass:[255,201,60],'gold-edge':[230,152,34],wood:[214,52,44],cut:[244,108,74],'cut-hi':[255,196,160],'cut-lo':[226,84,58]};
 const GLOSS={brass:.55,'gold-edge':.4};
 const SHADOW_TINT=[72,54,128], WARM=[255,244,214];
 const unit=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);};

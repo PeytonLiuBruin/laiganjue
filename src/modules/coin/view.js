@@ -731,7 +731,7 @@ export function mount(container, ctx) {
       list.map((f, i) => h('span', { class: ['cn-dot', f === HEADS ? 'h' : f === EDGE ? 'e' : 't', latest && i === list.length - 1 && 'latest'], attrs: { title: FACES[f].name } })),
     );
     if (!legend) return dots;
-    return h('div', { class: 'cn-dots-wrap' }, dots, h('div', { class: 'cn-dots-legend', attrs: { 'aria-hidden': 'true' } }, '● 正　○ 反'));
+    return h('div', { class: 'cn-dots-wrap' }, dots, h('div', { class: 'cn-dots-legend', attrs: { 'aria-hidden': 'true' } }, h('span', { class: 'cn-dot h' }), '正', h('span', { class: 'cn-dot t' }), '反'));
   }
 
   /** 抽屉里的小骰子：与舞台上一样的象牙白骰、深色点 */

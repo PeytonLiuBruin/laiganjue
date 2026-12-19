@@ -3877,3 +3877,18 @@ worktree `/Users/simpenguin/lgj-wt72`（HEAD b7d331c）里有 23:54 那一轮留
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 137 轮补充 · 2026-12-19 06:52 UTC（Peyton 在会话里回复）
+
+Peyton 回复「同意提交，其余按你的提议做」。
+- 提交第 45 轮（落球盘、转盘、硬币页卡通化）与第 64 轮（筊杯平面高光）留在主目录的改动。提交前在主目录跑 `npm test` 814 项全部通过，`npm run build` 通过。
+- 第 66、68 轮：采用 lgj-wt67 里的 `scripts/paywall-shot.sh`（含第 66 轮的 Swift 包路径修复，加上负载高于 8 跳过、跑完关模拟器）与 `tests/paywall-shot-guard.test.mjs`。worktree 里 cap sync 写出的 Package.swift 与 capacitor.settings.gradle 是本机路径，没有提交。lgj-wt66 的文档改动第 67 轮已重做，不再搬。
+- 截图（宣纸）`m/plinko@read`、`m/wheel@read`、`m/coin@read`、`m/jiaobei@read` 两种尺寸共 8 张，无报错。转盘 393 宽 report 标出 `wh-halo`、`wh-rotor`，页面 scrollW 等于视口宽，是转动中的方形外框越出卡片、被卡片裁掉，不会横向滚动，不改。筊杯 2D 回退画法右侧杯的明暗台阶仍在，TODO 里那一项现在可以做了。上一轮 2 张图用 git rm 换掉。
+
+记下的决定：
+- AppUITests 由定时任务跑，1 分钟负载高于 8 就留到下一轮，一轮只跑一台模拟器。
+- 年度订阅配 3 天免费试用（在 App Store Connect 里配置仍由 Peyton 操作），商店截图第 7 张（皮肤）使用。
+
+下一轮计划：负载低时先在 iPhone 17 模拟器跑 AppUITests，再做「筊杯 2D 回退画法弧面明暗呈台阶状」，之后按原计划巡查财运页与灵摆的薄片描边。
+
+待 Peyton 决定：首发地区含不含中国大陆（备案号），上架清单里标 👤 的账号操作，同前几轮。

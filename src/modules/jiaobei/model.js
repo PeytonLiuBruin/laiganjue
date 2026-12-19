@@ -16,7 +16,7 @@ export function createBlockMesh(segments = 36, bands = 12) {
     for (const flat of [false, true]) {
       const p = [point(i, j, flat), point(i + 1, j, flat), point(i + 1, j + 1, flat), point(i, j + 1, flat)];
       if (flat) p.reverse();
-      faces.push({ points: p, flat, grain: Math.sin(i * 0.78 + j * 0.31) * 0.025 });
+      faces.push({ points: p, flat, grain: Math.sin(i * 0.78 + j * 0.31) * 0.025, u: (i + 0.5) / segments, v: (j + 0.5) / bands });
     }
   }
   // The cut face sits above the curved back: these narrow rim faces make the

@@ -413,6 +413,8 @@ export function mount(container, ctx) {
       `<svg class="wh-svg" viewBox="0 0 400 400" aria-hidden="true">` +
         `<circle class="wh-rim" cx="${C}" cy="${C}" r="${R_RIM}"/>` +
         `<circle class="wh-rim-in" cx="${C}" cy="${C}" r="${R_RIM_IN}"/>` +
+        // 实心底盘：半透明扇区与落定后变淡的扇区都叠在它上面，不再透出舞台的天空和云
+        `<circle class="wh-base" cx="${C}" cy="${C}" r="${R_SEG}"/>` +
         `<g class="wh-segs">${segs}</g><g class="wh-labels">${labels}</g><g class="wh-dots">${dots}</g></svg>`,
     );
   }

@@ -1,0 +1,148 @@
+/* 落球盘、转盘、硬币三个小玩法卡通化（第 45 轮）。
+   第 44 轮用 @readfull 长图看到这三页还是宣纸版的细线淡色：落球盘外框 1px 灰线、底下选项格常规字重、
+   选中格是平涂红块；转盘扇区半透明，落定后没选中的扇区降到 42% 透明度，整只盘透出背后的天空和云，像褪了色；
+   硬币页「正 0 · 反 1 · 共 1 抛  清零」是灰色细字配虚下划线，「最近几抛」只有一个小空心圈。
+   统一为 2px 深色描边、硬厚边、圆体粗字，和 toon-buttons.css、toon-history.css 同一套。 */
+
+/* —— 落球盘 —— */
+.m-plinko .pl-kicker {
+  font: 800 13px var(--font-round, var(--font-sans));
+  letter-spacing: .04em;
+  color: var(--text-2);
+}
+.m-plinko .pl-machine {
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--edge-color);
+}
+.m-plinko .pl-slots { gap: 5px; margin-bottom: 16px; }
+/* 选项格顶上一道色条，和画布里同一格的色带同色（SLOT_TINTS 循环 6 色） */
+.m-plinko .pl-slot { --slot-tint: #ff8a7a; }
+.m-plinko .pl-slot:nth-child(6n+2) { --slot-tint: #ffcf4a; }
+.m-plinko .pl-slot:nth-child(6n+3) { --slot-tint: #5fd39a; }
+.m-plinko .pl-slot:nth-child(6n+4) { --slot-tint: #6fb6ff; }
+.m-plinko .pl-slot:nth-child(6n+5) { --slot-tint: #a98bff; }
+.m-plinko .pl-slot:nth-child(6n+6) { --slot-tint: #ffa95c; }
+:is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula']) .m-plinko .pl-slot { --slot-tint: #8a3a4a; }
+:is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula']) .m-plinko .pl-slot:nth-child(6n+2) { --slot-tint: #8a6a1c; }
+:is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula']) .m-plinko .pl-slot:nth-child(6n+3) { --slot-tint: #2f7552; }
+:is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula']) .m-plinko .pl-slot:nth-child(6n+4) { --slot-tint: #2f5f96; }
+:is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula']) .m-plinko .pl-slot:nth-child(6n+5) { --slot-tint: #5e4aa0; }
+:is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula']) .m-plinko .pl-slot:nth-child(6n+6) { --slot-tint: #8f5428; }
+.m-plinko .pl-slot {
+  border: 2px solid var(--line-strong);
+  border-top: 5px solid var(--slot-tint);
+  border-radius: 8px 8px 14px 14px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--edge-color);
+  color: var(--text);
+  font: 800 14px/1.5 var(--font-round, var(--font-sans));
+  letter-spacing: .02em;
+}
+.m-plinko .pl-slot.selected {
+  background: var(--accent);
+  border-color: var(--accent-3);
+  border-top-color: var(--accent-3);
+  color: var(--accent-ink);
+  text-shadow: var(--btn-outline, none);
+  box-shadow: 0 3px 0 var(--accent-3);
+}
+@media (max-width: 375px) { .m-plinko .pl-slot { font-size: 13px; } }
+
+/* —— 转盘 —— */
+.m-wheel { --wh-ink: #2b2240; }
+:is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula']) .m-wheel { --wh-ink: #0d0a16; }
+.m-wheel .wh-base { fill: var(--surface); }
+.m-wheel .wh-rim { stroke: var(--wh-ink); stroke-width: 7; }
+.m-wheel .wh-rim-in { stroke: var(--accent); stroke-width: 4; }
+.m-wheel .wh-seg { stroke: var(--wh-ink); stroke-width: 2.4; }
+.m-wheel .wh-dot { fill: #fff; }
+.m-wheel .wh-dot.minor { fill: #fff; opacity: .75; }
+.m-wheel .wh-label { font-family: var(--font-round, var(--font-sans)); font-weight: 900; }
+.m-wheel .wh-label.dim { font-weight: 700; }
+/* 落定：没选中的扇区淡一点（底下是实心底盘，淡下去是变浅，不会透出天空），字保持清楚；
+   选中的扇区放大并加粗描边、一道硬投影 */
+.m-wheel .wh-svg.revealed .wh-seg:not(.hit) { opacity: .62; }
+.m-wheel .wh-svg.revealed .wh-label:not(.hit) { opacity: .78; }
+.m-wheel .wh-seg.hit {
+  stroke: var(--wh-ink);
+  stroke-width: 4.5;
+  filter: drop-shadow(0 3px 0 rgba(43, 34, 64, .4));
+}
+.m-wheel .wh-bezel,
+[data-theme='paper'] .m-wheel .wh-bezel,
+[data-theme='celadon'] .m-wheel .wh-bezel {
+  background: none;
+  box-shadow: 0 7px 0 rgba(43, 34, 64, .22);
+}
+:is([data-theme='ink'], [data-theme='cinnabar'], [data-theme='nebula']) .m-wheel .wh-bezel { box-shadow: 0 7px 0 rgba(0, 0, 0, .45); }
+.m-wheel .wh-cap {
+  border: 3px solid var(--wh-ink);
+  background: radial-gradient(circle at 35% 30%, var(--accent-2), var(--accent) 52%);
+  box-shadow: 0 4px 0 var(--wh-ink), inset 0 3px 0 rgba(255, 255, 255, .35);
+}
+.m-wheel .wh-cap-ring { border: 2px solid var(--accent-ink); opacity: .45; }
+.m-wheel .wh-cap-text { font-family: var(--font-round, var(--font-sans)); }
+.m-wheel .wh-flap-body { stroke: var(--wh-ink); stroke-width: 2.2; }
+.m-wheel .wh-flapper svg,
+[data-theme='paper'] .m-wheel .wh-flapper svg,
+[data-theme='celadon'] .m-wheel .wh-flapper svg { filter: drop-shadow(0 3px 0 rgba(43, 34, 64, .35)); }
+
+/* —— 硬币：统计行与最近几抛 —— */
+.m-coin .cn-record { opacity: 1; margin-top: 18px; }
+/* 有内容时才成卡（:has 不支持的旧系统退回原来的平铺排版） */
+.m-coin .cn-record:has(> :not([hidden])) {
+  padding: 10px 14px 14px;
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--edge-color);
+}
+.m-coin .cn-record .t-kicker {
+  font: 800 12px var(--font-round, var(--font-sans));
+  letter-spacing: .04em;
+  color: var(--text-2);
+}
+.m-coin .cn-stats {
+  gap: 12px;
+  font: 800 14px var(--font-round, var(--font-sans));
+  letter-spacing: .02em;
+  color: var(--text-2);
+}
+.m-coin .cn-reset {
+  padding: 0 16px;
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--edge-color);
+  color: var(--text);
+  font: 800 13px var(--font-round, var(--font-sans));
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+.m-coin .cn-reset:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge-color); background: var(--surface); }
+.m-coin .cn-reset:disabled { box-shadow: none; border-style: dashed; }
+.m-coin .cn-stats:not([hidden]) + .cn-history { padding-top: 8px; border-top: 2px dashed var(--line); }
+.m-coin .cn-dots { gap: 8px; }
+.m-coin .cn-dot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent-3);
+  background: var(--surface);
+  box-shadow: 0 2px 0 var(--edge-color);
+  opacity: 1;
+}
+.m-coin .cn-dot.h { background: var(--accent); }
+.m-coin .cn-dot.e { background: linear-gradient(90deg, var(--accent) 50%, var(--surface) 50%); }
+.m-coin .cn-dot.latest { box-shadow: 0 2px 0 var(--edge-color), 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+/* 图例用和上面同样式的小圆点（原来是灰色「● 正 ○ 反」字符，和红色实心点对不上） */
+.m-coin .cn-dots-legend .cn-dot { width: 12px; height: 12px; box-shadow: none; }
+.m-coin .cn-dots-legend .cn-dot:not(:first-child) { margin-left: 10px; }
+.m-coin .cn-dots-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 12px var(--font-round, var(--font-sans));
+  letter-spacing: .04em;
+  color: var(--text-2);
+}

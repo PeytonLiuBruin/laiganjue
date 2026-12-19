@@ -29,6 +29,10 @@ if [ "${MIRROR:-1}" != 0 ]; then
   mkdir -p "$SRC_MIRROR"
   rsync -a --delete --exclude 'xcuserdata' ios/ "$SRC_MIRROR/ios/"
   ln -sfn "$PWD/node_modules" "$SRC_MIRROR/node_modules"
+  # 在 git worktree 里 node_modules 常是软链接，cap sync 会按真实路径写出 ../../../../laiganjue/node_modules，
+  # 搬进镜像后相对路径就指错了。镜像里把 Swift 包路径统一改成 node_modules 的绝对真实路径（项目里的文件不动）。
+  NM_REAL=$(cd node_modules && pwd -P)
+  sed -i '' -E "s#path: \"[^\"]*node_modules/#path: \"$NM_REAL/#" "$SRC_MIRROR/ios/App/CapApp-SPM/Package.swift"
   PROJ="$SRC_MIRROR/ios/App/App.xcodeproj"
 fi
 
@@ -37,6 +41,12 @@ for DEV in "${DEVICES[@]}"; do
   SLUG=$(echo "$DEV" | tr 'A-Z ' 'a-z-')
   RES="$WORK/$SLUG.xcresult"
   echo "▶ $DEV"
+  # 模拟器加 xcodebuild 很吃 CPU，Mac 已经很忙时再开会把整机拖垮（第 66 轮负载升到 150 后中断）。
+  # 1 分钟负载高于 MAX_LOAD（默认 8）就跳过这台，MAX_LOAD=0 不检查。
+  LOAD1=$(sysctl -n vm.loadavg 2>/dev/null | awk '{print int($2)}')
+  if [ "${MAX_LOAD:-8}" != 0 ] && [ "${LOAD1:-0}" -gt "${MAX_LOAD:-8}" ]; then
+    echo "  跳过：1 分钟负载 $LOAD1 高于 ${MAX_LOAD:-8}" >&2; SKIPPED=1; continue
+  fi
   # 先卸载 App，让「深链排在首次引导后面」这一项跑在全新安装上（FRESH=0 跳过）
   if [ "${FRESH:-1}" != 0 ]; then
     # 负载很高时 simctl 可能一直不返回（第 36 轮卡了 11 分钟），各给 120 秒，超时就带着旧安装继续
@@ -80,4 +90,9 @@ for test in json.load(open(os.path.join(src, 'manifest.json'))):
 print(f'  导出 {n} 张截图')
 if n == 0: sys.exit('  没有截图，测试失败了')
 PY
+  # 跑完关掉这台模拟器，免得下一台开起来时两台一起占 CPU（KEEP_SIM=1 保留）
+  [ "${KEEP_SIM:-0}" = 1 ] || perl -e 'alarm 60; exec @ARGV' xcrun simctl shutdown "$DEV" >/dev/null 2>&1 || true
 done
+# 有机型因负载高被跳过时以 2 退出，调用方能分清「没跑」和「跑了且通过」
+[ "${SKIPPED:-0}" = 1 ] && exit 2
+exit 0

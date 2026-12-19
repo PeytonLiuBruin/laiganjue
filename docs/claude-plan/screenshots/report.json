@@ -1,8 +1,8 @@
 [
   {
-    "route": "m/shiye",
+    "route": "m/plinko@read",
     "viewport": "393x852",
-    "file": "m-shiye-393x852.png",
+    "file": "m-plinko-read-393x852.png",
     "overflow": {
       "scrollW": 393,
       "w": 393,
@@ -11,9 +11,81 @@
     "errors": []
   },
   {
-    "route": "m/shiye",
+    "route": "m/wheel@read",
+    "viewport": "393x852",
+    "file": "m-wheel-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": [
+        "chip",
+        "wh-halo",
+        "wh-rotor"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/coin@read",
+    "viewport": "393x852",
+    "file": "m-coin-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/jiaobei@read",
+    "viewport": "393x852",
+    "file": "m-jiaobei-read-393x852.png",
+    "overflow": {
+      "scrollW": 393,
+      "w": 393,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/plinko@read",
     "viewport": "430x932",
-    "file": "m-shiye-430x932.png",
+    "file": "m-plinko-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/wheel@read",
+    "viewport": "430x932",
+    "file": "m-wheel-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": [
+        "chip"
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "m/coin@read",
+    "viewport": "430x932",
+    "file": "m-coin-read-430x932.png",
+    "overflow": {
+      "scrollW": 430,
+      "w": 430,
+      "bad": []
+    },
+    "errors": []
+  },
+  {
+    "route": "m/jiaobei@read",
+    "viewport": "430x932",
+    "file": "m-jiaobei-read-430x932.png",
     "overflow": {
       "scrollW": 430,
       "w": 430,

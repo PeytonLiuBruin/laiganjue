@@ -34,13 +34,13 @@
 
 | # | 事项 | 现成材料 |
 | --- | --- | --- |
-| 5 | 订阅组「来感觉 Pro」：`laiganjue.pro.monthly`、`laiganjue.pro.yearly`（3 天免费试用） | 价格建议见 monetization.md 第 3 节 👤 |
+| 5 | 订阅组「来感觉 Pro」：`laiganjue.pro.monthly`、`laiganjue.pro.yearly`（3 天免费试用，第 137 轮 Peyton 同意按提议配） | 价格建议见 monetization.md 第 3 节 👤 |
 | 6 | 其余内购：`laiganjue.pro.lifetime`、`laiganjue.reading.pack5`、`laiganjue.skin.cinnabar` / `nebula` / `celadon` | 同上，每个产品要一张审核截图，可用 `bash scripts/paywall-shot.sh` 导出的付费卡与皮肤卡截图 👤 |
 | 7 | 名称、副标题、描述、关键词、宣传文本（中英） | store-listing.md 第 1 到 4 节 👤 审 |
 | 8 | 分类：娱乐，次分类生活 | store-listing.md 第 5 节 |
 | 9 | 年龄分级问卷 | store-listing.md 第 8 节逐题建议，结论 13+ 👤 |
 | 10 | App 隐私「营养标签」：选「不收集数据」 | 购买由 Apple 处理，App 不联网收集任何东西 👤 |
-| 11 | 6.9 寸截图 7 张（1290×2796） | `docs/claude-plan/store/`，第 53 与 58 轮按现在的界面重拍完，第 63 轮加第 7 张皮肤展示（用不用由 Peyton 定），6.5 寸 7 张（1242×2688）同目录，上传由 Peyton 做 👤 |
+| 11 | 6.9 寸截图 7 张（1290×2796） | `docs/claude-plan/store/`，第 53 与 58 轮按现在的界面重拍完，第 63 轮加第 7 张皮肤展示（第 137 轮 Peyton 同意按提议使用），6.5 寸 7 张（1242×2688）同目录，上传由 Peyton 做 👤 |
 | 12 | 审核备注 | store-listing.md 第 6 节，直接粘贴 |
 | 13 | 内购产品勾选「随此版本提交」 | 第一个版本必须和内购一起送审 👤 |
 
