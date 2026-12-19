@@ -3788,3 +3788,34 @@ worktree `/Users/simpenguin/lgj-wt72`（HEAD b7d331c）里有 23:54 那一轮留
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 135 轮 · 2026-12-18 23:54 UTC 起（PST 15:54，定时任务）
+
+开始状态：本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟约 3 到 5。.lock 是 idle，写入本轮时间。主目录 HEAD 在 f547b2c、落后远端 1 个提交，第 45、64 轮的未提交改动仍在。
+- 先把这些改动备份到 `.git/claude-backup/uncommitted-2026-12-18-r135.patch` 与 `untracked-2026-12-18-r135.tgz`，再 `git stash push -u`、`git pull --rebase`（快进到 5cf4577）、`git stash pop`，没有冲突。改动原样留在主目录工作区，没有提交、没有丢弃。
+- 实际改动仍在 worktree `/Users/simpenguin/lgj-wt72`（已在 5cf4577，没有半成品）。
+
+完成的待办（3 项）：
+- ✅ P2「巡查签筒、塔罗、卢恩、六爻、星座五页的器物」：开 WebGL 拍五页两种尺寸。塔罗牌背、卢恩皮袋与绒布、六爻铜钱都达标，签筒与星仪各有一处问题，当轮做完。
+- ✅ P2（本轮新发现并完成）「3D 星仪刻度是环上的红色碎点」：刻度小方块只露出环管 0.004，改成套在环外的朱红圆柱箍（半径 0.072、长 0.075），每环 12 道。`tests/toon-sky.test.mjs` 相应改写。
+- ✅ P2（本轮新发现并完成）「灵签筒外轮廓只有约 1px，签挤成一团，下金箍看不见」：`painter.mesh` 新增 `edge`（外轮廓倍数）、面上的 `seam`（轮廓色面边）和 `bias`（排序偏移）。签筒外轮廓 2.4 倍，签条每面描 1.1px 深色边，金箍高 8 并带排序偏移 20，下箍整圈露出来了。新测试 `tests/stick-toon-outline.test.mjs` 5 项，`tests/lathe-banded-2d.test.mjs` 的源码匹配放宽到带 edge。
+- 新增 TODO「灵签掉出的签与下金箍的前后关系复查」（P2）。visual-direction.md 补星仪刻度箍与灵签筒两行。
+
+改动文件：`src/ui/models/painter.js`，`src/ui/stick-scene.js`，`src/ui/stage/scenes/sky.js`，`tests/stick-toon-outline.test.mjs`（新），`tests/toon-sky.test.mjs`，`tests/lathe-banded-2d.test.mjs`，`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 798 项全部通过，`npm run build` 通过。
+- stage-frame 11 个舞台全部 < 0.9（星仪顶 0.800，最高灵摆 0.883），套箍不影响取景。
+- 截图 393×852 与 430×932 共 8 张（开 WebGL，宣纸与玄墨的 `m/qian`、`m/zodiac`）。report.json 无报错，星座页的 `chip` 标记是横滑星座行，和以前一样。过目：星仪三道金环上一圈圈朱红箍清楚，像玩具零件，玄墨里也醒目。签筒有一圈约 3px 深色外轮廓，筒里的签一根根分得开，上下两道金箍都完整。上一轮 6 张图用 git rm 换掉。
+
+遗留问题：
+- 主目录第 45、64 轮的未提交改动（落球盘、转盘、硬币、筊杯平面高光）和 lgj-wt66、lgj-wt67 里的改动仍在等 Peyton 决定。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 签落地后与下金箍的前后关系没截到图，已记进 TODO。
+
+下一轮计划：给 iphone-shots 加停在签落地的动作复查掉出的签，再巡查御神签、黄历、八字三页的器物与 2D 回退画法里其他主角器物的外轮廓（同样可能只有 1.3px）。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

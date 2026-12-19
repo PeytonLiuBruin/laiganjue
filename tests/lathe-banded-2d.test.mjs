@@ -59,5 +59,5 @@ test('banded 面描边 1.4 盖住接缝，普通面仍是 0.7', () => {
 
 test('灵签筒、御神签筒整体用 banded（签筒与签条同一次深度排序）', () => {
   const src = readFileSync(new URL('../src/ui/stick-scene.js', import.meta.url), 'utf8');
-  assert.match(src, /p\.mesh\(faces, \{ banded: true \}\)/);
+  assert.match(src, /p\.mesh\(faces, \{ banded: true(, edge: STICK_TOON\.edge)? \}\)/);
 });

@@ -8,6 +8,8 @@ const wood = '#d8402e', lacquer = '#e8463c', bamboo = '#f6d68a', bamboo2 = '#ecb
 export const STICK_IN = { w: 5.8, d: 3.8, tip: 18 };
 export const STICK_FREE = { w: 12, d: 9, tip: 26 };
 // 签号胶囊：白底、深墨描边、下沉厚边、圆体 900 朱红字（visual-direction.md 第 3 节）。
+// 第 135 轮：签筒外轮廓只露 1.3px、筒里几十根签挤成一团。外轮廓加到 2.4 倍（约 3px），签条每个面用深色细线分开，金箍加高。
+export const STICK_TOON = { edge: 2.4, seam: 1.1, ring: 8, ringBias: 20 };
 export const LABEL_CHIP = { size: 16, padX: 10, h: 28, line: 2, edge: 3, ink: '#2b2240', fill: '#ffffff', text: '#d8402e' };
 const meshes = new Map();
 function tubeMesh(half, closed) {
@@ -19,7 +21,8 @@ function tubeMesh(half, closed) {
   const profile = closed ? [[4,-half],[radius,-half],[radius,half],[0,half]]
     : [[0,-half],[radius,-half],[radius,half],[radius-4,half],[radius-4,-half+5],[0,-half+5]];
   const body = lathe(profile, closed ? lacquer : wood, n);
-  const rings = [-half + 9, half - 13].flatMap(y => lathe([[radius+1.2,y],[radius+1.2,y+6]], gold, n));
+  // 金箍带排序偏移，前半圈总画在筒身前面（原来下箍按面中心排到筒身后，只露两头）
+  const R = STICK_TOON.ring, rings = [-half + 8, half - 7 - R].flatMap(y => lathe([[radius+1.2,y],[radius+1.2,y+R]], gold, n)).map(f => ({ ...f, bias: STICK_TOON.ringBias }));
   const inside = closed ? [] : lathe([[radius-4,-half+5],[radius-4,half-1]], '#7a1a14', n);
   const mesh = [...body, ...inside, ...rings]; meshes.set(key, mesh); return mesh;
 }
@@ -49,10 +52,10 @@ export function paintStickScene(c, width, height, sim, label = '') {
     const fat = b === sim.selected && b.free, dim = fat ? STICK_FREE : STICK_IN;
     const stick = box(dim.w, b.length, dim.d, b.id % 3 ? bamboo : bamboo2);
     const tip = transformed(box(dim.w + .2, dim.tip, dim.d + .2), [0,0,0,1], [0,b.length/2-dim.tip/2,0]).map(f => ({...f,color:red}));
-    faces.push(...transformed([...stick, ...tip], q, position));
+    faces.push(...transformed([...stick, ...tip], q, position).map(f => ({ ...f, seam: STICK_TOON.seam })));
   }
   // 第 119 轮：签筒 40 条竖面逐面渐变在右侧拉出竖纹，签筒与签条同一次深度排序，整体改硬边三段明暗。
-  p.mesh(faces, { banded: true });
+  p.mesh(faces, { banded: true, edge: STICK_TOON.edge });
   const labelPos = add(rotate([0,0,sim.kind === 'omikuji' ? 34 : 42.5], tq), tp);
   const u = rotate([1,0,0], tq), v = rotate([0,1,0], tq);
   const title = sim.kind === 'omikuji' ? ['御','神','签'] : ['灵','签'];

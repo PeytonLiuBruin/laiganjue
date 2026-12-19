@@ -16,7 +16,7 @@ const BRANCHES = [...'子丑寅卯辰巳午未申酉戌亥'];
 // 第 27 轮：十二支原来是浅灰细字，手机上看不见。改成奶油圆章配深棕粗字，当前生肖的那枚染金放大
 // 星仪卡通化（第 69 轮）：青铜浑仪在卡通光照下是一团橙褐色，36 道细刻度在手机上糊成锯齿。
 // 三道环改哑光亮金加粗，奶油色内沿，刻度减到 12 道并放大成朱红块，子午环朱红，底座青绿。
-export const SKY_TOON = { ring: '#ffc93c', ringTube: .046, trim: '#fff4d8', tick: '#d8402e', ticks: 12, tickSize: [.034, .1, .034], meridian: '#d8402e', meridianTube: .05, stand: '#22a88f' };
+export const SKY_TOON = { ring: '#ffc93c', ringTube: .046, trim: '#fff4d8', tick: '#d8402e', ticks: 12, collar: [.072, .075], meridian: '#d8402e', meridianTube: .05, stand: '#22a88f' };
 export const SKY_BRANCH = { badge: '#fff4d8', ring: '#3a2410', text: '#3a2410', on: '#ffc93c', size: .2, onSize: .26, px: 128, font: 78 };
 function branchTexture(ch) {
   const { px, badge, ring, text, font } = SKY_BRANCH;
@@ -43,13 +43,14 @@ export default {
     const center = new THREE.Vector3(0, .12, 0);
     const rig = new THREE.Group(); rig.position.copy(center); world.add(rig);
     const ringGeo = new THREE.TorusGeometry(1.0, T.ringTube, 12, 160), trimGeo = new THREE.TorusGeometry(1.0 - T.ringTube, .012, 6, 160);
-    const tickGeo = new THREE.BoxGeometry(...T.tickSize);
+    // 第 135 轮：刻度由埋在环管里的小方块（只露出 0.004，手机上是红色碎点）改成套在环上的朱红箍，半径比环管粗 0.026、沿环切向 0.075 长
+    const tickGeo = new THREE.CylinderGeometry(T.collar[0], T.collar[0], T.collar[1], 18);
     const rings = [[.42, 0, 0], [0, 1.02, 0], [1.1, .3, 0]].map(([x, y, z], i) => {
       const g = new THREE.Group(); g.rotation.set(x, y, z);
       const r = new THREE.Mesh(ringGeo, ringMat); g.add(r);
       const trim = new THREE.Mesh(trimGeo, trimMat); g.add(trim);
       const ticks = new THREE.InstancedMesh(tickGeo, tickMat, T.ticks), m = new THREE.Matrix4();
-      for (let k = 0; k < T.ticks; k++) { const a = k / T.ticks * Math.PI * 2; m.makeRotationZ(a - Math.PI / 2); m.setPosition(Math.cos(a) * 1.0, Math.sin(a) * 1.0, 0); ticks.setMatrixAt(k, m); }
+      for (let k = 0; k < T.ticks; k++) { const a = k / T.ticks * Math.PI * 2; m.makeRotationZ(a); m.setPosition(Math.cos(a) * 1.0, Math.sin(a) * 1.0, 0); ticks.setMatrixAt(k, m); }
       g.add(ticks); rig.add(g); return g;
     });
     api.shadows(rig, true, false);

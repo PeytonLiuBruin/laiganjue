@@ -65,12 +65,15 @@ export function createPainter(c, width, height, { pitch=.12, yaw=0, palette=DEFA
   function path(points, close=true) {
     c.beginPath(); points.forEach((p,i) => i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1])); if(close)c.closePath();
   }
-  function mesh(faces, { outlined = toon, banded = false } = {}) {
-    const visible=faces.map(f=>({...f, n:view(f.normal), depth:f.points.reduce((s,p)=>s+view(p)[2],0)/f.points.length})).filter(f=>f.n[2]>.001).sort((a,b)=>a.depth-b.depth);
+  // edge：外轮廓线宽倍数（第 135 轮，主角器物用 2 倍以上，默认 1 只露出约 1.3px）。
+  // 面带 seam: 宽度 时，面边改用轮廓色描（签条这类挤在一起的细长物体靠它分开）。
+  // 面带 bias 时排序深度加上它：贴在筒身外的箍按面中心排序会排到筒身后面（俯角下越低越远），下箍整圈看不见。
+  function mesh(faces, { outlined = toon, banded = false, edge = 1 } = {}) {
+    const visible=faces.map(f=>({...f, n:view(f.normal), depth:f.points.reduce((s,p)=>s+view(p)[2],0)/f.points.length+(f.bias||0)})).filter(f=>f.n[2]>.001).sort((a,b)=>a.depth-b.depth);
     const shapes = visible.map(f => f.points.map(project));
     if (outlined) {
       // 先以粗线铺一层轮廓色，再画各面，最后只剩外轮廓露在外面。
-      c.save(); c.lineWidth = ow; c.lineJoin = 'round';
+      c.save(); c.lineWidth = ow * edge; c.lineJoin = 'round';
       visible.forEach((f, i) => { c.fillStyle = c.strokeStyle = edgeColor(f.color); path(shapes[i]); c.fill(); c.stroke(); });
       c.restore();
     }
@@ -78,7 +81,10 @@ export function createPainter(c, width, height, { pitch=.12, yaw=0, palette=DEFA
       path(shapes[i]);
       if (toon) c.fillStyle = banded ? bandColor(f.color, f.n) : shadeColor(f.color, f.n);
       else { const lit=.60+Math.max(0,dot(f.n,[-.35,.5,.79]))*.45; c.fillStyle=css(rgb(f.color).map(v=>v*lit)); }
-      c.fill(); c.strokeStyle=c.fillStyle; c.lineWidth=banded ? 1.4 : .7; c.lineJoin='round'; c.stroke();
+      c.fill(); c.lineJoin='round';
+      if (toon && f.seam > 0) { c.strokeStyle=edgeColor(f.color); c.lineWidth=f.seam; }
+      else { c.strokeStyle=c.fillStyle; c.lineWidth=banded ? 1.4 : .7; }
+      c.stroke();
     });
   }
   /** 线条：绳索、木杆、枝干。粗线带轮廓，shine 时沿上缘加一道细高光。 */

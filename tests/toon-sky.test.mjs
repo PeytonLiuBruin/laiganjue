@@ -14,7 +14,9 @@ test('环是饱和亮金（色相 35° 到 55°，饱和度 ≥ 85%，明度 ≥
 
 test('刻度不超过 12 道且足够粗（原来 36 道 0.012 宽，手机上糊成锯齿）', () => {
   assert.ok(SKY_TOON.ticks <= 12);
-  assert.ok(SKY_TOON.tickSize[0] >= .03);
+  // 第 135 轮：刻度是套在环管外的箍，半径至少比环管粗 0.02，长度够在手机上看成一段色块
+  assert.ok(SKY_TOON.collar[0] >= SKY_TOON.ringTube + .02);
+  assert.ok(SKY_TOON.collar[1] >= .06);
 });
 
 test('环管径 ≥ 0.045，子午环与底座和环的颜色不同，层次分得开', () => {
