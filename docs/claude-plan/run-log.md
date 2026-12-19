@@ -3849,3 +3849,31 @@ worktree `/Users/simpenguin/lgj-wt72`（HEAD b7d331c）里有 23:54 那一轮留
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 137 轮 · 2026-12-19 05:54 UTC 起（PST 12-18 21:54，定时任务）
+
+开始状态：本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟约 4 到 9。.lock 是 idle，写入本轮时间。主目录 HEAD 在 87aa0c4、落后远端 1 个提交，第 45、64 轮的未提交改动仍在。
+- 先把 diff 与未跟踪文件备份到 `.git/claude-backup/uncommitted-2026-12-18-r137.patch` 与 `untracked-2026-12-18-r137.tgz`，再 `git stash push -u`、`git pull --rebase`（快进到 26f1808）、`git stash pop`，没有冲突。改动原样留在主目录工作区，没有提交、没有丢弃。
+- 实际改动在 worktree `/Users/simpenguin/lgj-wt72`（已在 26f1808，没有半成品）。
+
+完成的待办（2 项）：
+- ✅ P2「巡查风水、姻缘、事业三页（含 @tab1）的器物描边」：罗盘、同心结、玉印、青云梯与白云都达标，官印下的宣纸和木轴偏弱。八字页、风水页右边缘的半片荷叶是水面边缘的自然裁切，不改。
+- ✅ P2（本轮新发现并完成）「3D 事业页宣纸没有轮廓、木轴描边约 1.5px」：宣纸从双面平面改成 0.02 厚纸板，新增 `SEAL_TOON` 给宣纸、木轴、轴头金珠指定深色描边。`toon.js` 的 `addOutline` 新增材质 `userData.outlineSlab`，薄板不受最细方向上限。新测试 `tests/seal-toon-outline.test.mjs` 3 项。
+
+改动文件：`src/ui/stage/scenes/seal.js`，`src/ui/stage/toon.js`，`tests/seal-toon-outline.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 804 项全部通过，`npm run build` 通过。
+- 截图（开 WebGL，宣纸）`m/shiye` 393×852 与 430×932 两张，report.json 无横向溢出、无报错。过目：宣纸四周一圈深棕边，和草地分得开，木轴是深褐粗轮廓，金珠有棕边，玉印不受影响。上一轮 6 张图用 git rm 换掉。
+- 纸板顶面仍在原来平面的高度，落印的朱文贴片位置不变。没有改相机与器物尺寸，本轮没有重跑 stage-frame。
+
+遗留问题：
+- 主目录第 45、64 轮的未提交改动和 lgj-wt66、lgj-wt67 里的改动仍在等 Peyton 决定。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+
+下一轮计划：巡查财运页（含 @tab1 财库）、水晶球的灵摆、首页，找同类「平面没有描边」的薄片（布、纸、垫子），按 `SEAL_TOON` 的做法改成薄板。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

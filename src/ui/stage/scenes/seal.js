@@ -40,6 +40,16 @@ export function drawSealPlate(c, w, h) {
 
 // 第 129 轮：原来相机 (1.25, 6.9) 看 −0.5，印台只占舞台下半，上方四成是空水面，玉印只有舞台宽约一成。
 // 相机拉近压低，整组放大约 1.23 倍，落印抬到最高时印钮仍在 ndc.y 0.9 以内
+// 第 137 轮：宣纸、木轴、轴头金珠原来按包围球自动描边（纸是平面没有描边，木轴约 1.5px 且和深棕本体分不开）。
+// 每类指定深色描边与宽度。纸板很薄，slab 让描边不受「最细方向半径 45%」的上限（从上往下看只露出外圈）
+export const SEAL_TOON = {
+  paperThickness: .02,
+  paper: { outlineColor: '#5a3a1c', outlineWidth: .022, slab: true },
+  rod: { outlineColor: '#2e160a', outlineWidth: .02 },
+  cap: { outlineColor: '#6b3f12', outlineWidth: .016 },
+};
+function ink(mat, spec) { mat.userData.outlineColor = spec.outlineColor; mat.userData.outlineWidth = spec.outlineWidth; if (spec.slab) mat.userData.outlineSlab = true; return mat; }
+
 export const SEAL_FRAME = { cameraY: 1.1, cameraZ: 5.6, targetY: -.55 };
 
 export default {
@@ -51,17 +61,19 @@ export default {
     const base = plinth(api, { radius: 1.5, height: .55, seed: 21, top: -.93, scaleZ: .72, moss: .5 });
     world.add(base);
     // 宣纸：两端微翘，木轴金头
-    const paperGeo = new THREE.PlaneGeometry(2.1, 1.22, 40, 4); paperGeo.rotateX(-Math.PI / 2);
+    // 第 137 轮：原来是一张双面平面，描边程序跳过平面，米色纸铺在草地上没有轮廓。改成 0.02 厚的纸板，按 SEAL_TOON.paper 描深棕边
+    const paperGeo = new THREE.BoxGeometry(2.1, SEAL_TOON.paperThickness, 1.22, 40, 1, 4); paperGeo.translate(0, -SEAL_TOON.paperThickness / 2, 0);
     const pp = paperGeo.attributes.position;
-    for (let i = 0; i < pp.count; i++) { const x = pp.getX(i); pp.setY(i, Math.max(0, Math.abs(x) - .85) ** 2 * .5); }
+    for (let i = 0; i < pp.count; i++) { const x = pp.getX(i); pp.setY(i, pp.getY(i) + Math.max(0, Math.abs(x) - .85) ** 2 * .5); }
     paperGeo.computeVertexNormals();
-    const paper = new THREE.Mesh(paperGeo, new THREE.MeshStandardMaterial({ map: paperTexture(), roughness: .95, side: THREE.DoubleSide }));
+    const paper = new THREE.Mesh(paperGeo, ink(new THREE.MeshStandardMaterial({ map: paperTexture(), roughness: .95 }), SEAL_TOON.paper));
     paper.position.y = -.885; paper.receiveShadow = true; world.add(paper);
     const rodGeo = new THREE.CylinderGeometry(.045, .045, 1.34, 20); rodGeo.rotateX(Math.PI / 2);
     const gold = MAT.gold();
+    const rodMat = ink(MAT.wood(null, '#7b4a2b'), SEAL_TOON.rod), capGold = ink(MAT.gold(), SEAL_TOON.cap), capGeo = new THREE.SphereGeometry(.055, 16, 12);
     for (const x of [-1.09, 1.09]) {
-      const rod = new THREE.Mesh(rodGeo, MAT.wood(null, '#7b4a2b')); rod.position.set(x, -.85, 0); world.add(api.shadows(rod));
-      for (const z of [-.69, .69]) { const capm = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 12), gold); capm.position.set(x, -.85, z); world.add(capm); }
+      const rod = new THREE.Mesh(rodGeo, rodMat); rod.position.set(x, -.85, 0); world.add(api.shadows(rod));
+      for (const z of [-.69, .69]) { const capm = new THREE.Mesh(capGeo, capGold); capm.position.set(x, -.85, z); world.add(capm); }
     }
     // 朱红印文：落印后渐显，不发光
     const stampTex = stampTexture();
