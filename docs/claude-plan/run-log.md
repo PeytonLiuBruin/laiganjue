@@ -3819,3 +3819,33 @@ worktree `/Users/simpenguin/lgj-wt72`（HEAD b7d331c）里有 23:54 那一轮留
 - 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
 - AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
 - App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。
+
+## 第 136 轮 · 2026-12-19 02:54 UTC 起（PST 12-18 18:54，定时任务）
+
+开始状态：本次会话没有挂载文件夹，用 Desktop Commander 在 Mac 上执行命令，Mac 负载 1 分钟约 3.4。.lock 是 idle，写入本轮时间。主目录 HEAD 在 5cf4577、落后远端 1 个提交，第 45、64 轮的未提交改动仍在。
+- 先把 diff 备份到 `.git/claude-backup/uncommitted-r136.patch`，再 `git stash push -u`、`git pull --rebase`（快进到 87aa0c4）、`git stash pop`，没有冲突。改动原样留在主目录工作区，没有提交、没有丢弃。
+- 实际改动在 worktree `/Users/simpenguin/lgj-wt72`（已在 87aa0c4，没有半成品）。
+
+完成的待办（3 项）：
+- ✅ P2「灵签掉出的签与下金箍的前后关系复查」：`iphone-shots.mjs` 新增 `@drop` 动作（点一次主按钮，等按钮换字就截图）。签平躺在签筒右前方，整根露出，没有被金箍盖住，不需要改。
+- ✅ P2「巡查御神签、黄历、八字三页的器物」：御神签、黄历达标，八字命牌描边偏细。
+- ✅ P2（本轮新发现并完成）「3D 八字命牌、金帽、供台、香炉描边只有约 1.5pt」：新增 `PILLARS_TOON` 指定四类材质的深色描边与宽度，命牌 0.028。新测试 `tests/pillars-toon-outline.test.mjs` 3 项。
+
+改动文件：`src/ui/stage/scenes/pillars.js`，`scripts/iphone-shots.mjs`，`tests/pillars-toon-outline.test.mjs`（新），`TODO.md`，`visual-direction.md`，截图，本记录。没有动主目录有未提交改动的文件。
+
+检查结果：
+- worktree `npm test` 801 项全部通过，`npm run build` 通过。
+- 截图（开 WebGL，宣纸）：`m/qian@drop` 与 `m/bazi` 两种尺寸，加巡查用的 `m/omikuji`、`m/almanac` 393 宽，共 6 张。report.json 无横向溢出、无报错。过目：命牌四周一圈深红褐粗轮廓，金帽和香炉有深棕边，和改前放大对照差别明显，像玩具零件。上一轮 8 张图用 git rm 换掉。
+- 描边只加粗约 1pt，没有改相机与器物尺寸，本轮没有重跑 stage-frame。
+
+遗留问题：
+- 主目录第 45、64 轮的未提交改动和 lgj-wt66、lgj-wt67 里的改动仍在等 Peyton 决定。
+- 外部条件卡住的待办同前几轮（备案、Pages 发布、真机验证、小组件签名）。
+- 八字页右侧边缘有半片荷叶被舞台裁掉，影响小，下一轮看要不要挪位置。
+
+下一轮计划：巡查风水、姻缘、事业三页（含 @tab1）器物的描边宽度，按 `PILLARS_TOON` 的做法给自动描边偏细的主角器物指定宽度，顺带看八字页边缘那半片荷叶。
+
+待 Peyton 决定：
+- 第 45 轮（落球盘、转盘、硬币页卡通化）、第 64 轮（筊杯平面高光）、第 66 轮（lgj-wt66 里的 paywall-shot.sh 修复）、第 68 轮（lgj-wt67 里的 paywall-shot.sh 与守卫测试）的未提交改动是否由下一轮提交，在 TODO 对应项后面写上「同意提交」即可，也可以自己提交或丢弃。
+- AppUITests 要不要由定时任务跑，还是你在 Mac 空闲时自己跑一次 `bash scripts/paywall-shot.sh`。
+- App Store Connect 里年度订阅要不要配 3 天免费试用，商店截图第 7 张（皮肤）用不用，上架清单里标 👤 的各步，同前几轮。

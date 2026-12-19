@@ -67,6 +67,18 @@ export function drawTabletBack(c, w, h) {
   c.fillStyle = B.ink; c.fillText('命', w / 2, cy + 6);
 }
 
+/**
+ * 第 136 轮：四块命牌、供台和香炉的描边原来按包围球自动算，命牌只有约 1.5pt 的暗红细线，
+ * 金帽、供台几乎看不出轮廓，和其他舞台的粗深描边不是一套。这里给每类材质指定描边色与宽度（世界单位）。
+ */
+export const PILLARS_TOON = {
+  tablet: { outlineColor: '#4a1210', outlineWidth: .028 },
+  cap: { outlineColor: '#6b3f12', outlineWidth: .02 },
+  deck: { outlineColor: '#3a1c0c', outlineWidth: .026 },
+  censer: { outlineColor: '#4a2a0c', outlineWidth: .022 },
+};
+function ink(mat, spec) { mat.userData.outlineColor = spec.outlineColor; mat.userData.outlineWidth = spec.outlineWidth; return mat; }
+
 export default {
   camera: { position: [0, .55, 7.5], target: [0, -.2, 0], fov: 30 },
   fog: [9, 26],
@@ -75,12 +87,12 @@ export default {
   build(api) {
     const { world, glow } = api;
     world.add(plinth(api, { radius: 1.95, height: .5, seed: 111, top: -1.0, scaleZ: .5 }));
-    const wood = MAT.wood(woodTexture('#a85a30', 112), '#ffdcc0'), gold = MAT.gold();
+    const wood = ink(MAT.wood(woodTexture('#a85a30', 112), '#ffdcc0'), PILLARS_TOON.deck), gold = ink(MAT.gold(), PILLARS_TOON.cap);
     const deck = new THREE.Mesh(new RoundedBoxGeometry(3.0, .12, .72, 4, .04), wood); deck.position.y = -.94; world.add(api.shadows(deck));
     const trim = new THREE.Mesh(new RoundedBoxGeometry(3.04, .03, .76, 3, .012), gold); trim.position.y = -.875; world.add(trim);
     const tabletGeo = new RoundedBoxGeometry(.52, 1.5, .2, 4, .04);
     const capGeo = new RoundedBoxGeometry(.58, .07, .24, 3, .025);
-    const tabMat = MAT.lacquer('#e8463c'); // 朱漆牌身，牌面四周露出一圈红边
+    const tabMat = ink(MAT.lacquer('#e8463c'), PILLARS_TOON.tablet); // 朱漆牌身，牌面四周露出一圈红边
     const backMat = new THREE.MeshStandardMaterial({ map: canvasTexture(TABLET_TEX[0], TABLET_TEX[1], (c, w, h) => drawTabletBack(c, w, h)), roughness: .8 }); // 四块共用
     const tablets = [0, 1, 2, 3].map((i) => {
       const g = new THREE.Group(); world.add(g);
@@ -94,7 +106,7 @@ export default {
     });
 
     // 香炉与三炷香，香头微红发光
-    const censer = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.1, 0], [.12, .02], [.17, .07], [.19, .14], [.17, .18], [.19, .2], [.0, .2]].map(([x, y]) => new THREE.Vector2(x, y)), 48), MAT.bronze());
+    const censer = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.1, 0], [.12, .02], [.17, .07], [.19, .14], [.17, .18], [.19, .2], [.0, .2]].map(([x, y]) => new THREE.Vector2(x, y)), 48), ink(MAT.bronze(), PILLARS_TOON.censer));
     censer.position.set(0, -.88, .25); world.add(api.shadows(censer));
     const emberMat = new THREE.MeshStandardMaterial({ color: '#4a1a10', emissive: '#ff5a2a', emissiveIntensity: .9, roughness: .8 });
     const tips = [];

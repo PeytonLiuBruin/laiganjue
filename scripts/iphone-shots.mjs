@@ -1,5 +1,5 @@
 // iPhone 视口截图：构建 dist → 起本地服务器 → 软件 WebGL 的无头 Chromium，按 393×852 与 430×932 两种尺寸截图。
-// 用法：node scripts/iphone-shots.mjs [--routes home,m/yinyuan,m/caiyun] [--out docs/claude-plan/screenshots] [--theme paper] [--clean] [--no-webgl] · 动作 @read @read2 @readfull @reveal @full @bottom @chipN-动作 @sheet @sheet2 @sheetend @sheetat-类名 @share @paywall @paywall-priced @nudge
+// 用法：node scripts/iphone-shots.mjs [--routes home,m/yinyuan,m/caiyun] [--out docs/claude-plan/screenshots] [--theme paper] [--clean] [--no-webgl] · 动作 @drop @read @read2 @readfull @reveal @full @bottom @chipN-动作 @sheet @sheet2 @sheetend @sheetat-类名 @share @paywall @paywall-priced @nudge
 // --no-webgl：关掉 WebGL，玩法页退回 2D 器物。只检查 2D 界面（设置、付费卡、黄历等）时用，Mac 负载高时也能很快截完。
 // 每张图同时检查横向溢出，结果写到 <out>/report.json。非宣纸皮肤的文件名前加皮肤名（如 nebula-home-393x852.png）。
 import path from 'node:path';
@@ -80,6 +80,14 @@ for (const vp of VIEWPORTS) {
     }
     if (action === 'settings' || action === 'settings-end') { await page.click('.app-header [aria-label="设置"]'); await page.waitForTimeout(900); }
     if (action === 'settings-end') { await page.locator('.setting-legal').scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(500); }
+    if (action === 'drop') {
+      // m/qian@drop：只点一次主按钮，等摇签结束、主按钮换字（签已掉出、签诗卡还没弹）就截图，看掉出的签和下金箍（第 136 轮）
+      const primary = page.locator('.view-module [data-action="primary"]').first();
+      const before = await primary.textContent().catch(() => '');
+      await primary.click({ timeout: 3_000 }).catch(() => {});
+      await page.waitForFunction((t) => { const b = document.querySelector('.view-module [data-action="primary"]'); return b && b.textContent !== t; }, before, { timeout: 12_000 }).catch(() => {});
+      await page.waitForTimeout(900);
+    }
     if (action === 'stars') {
       // 点一次主按钮，舞台一进入揭晓就截图，用来检查揭晓放大与金星
       await page.locator('.view-module [data-action="primary"]').first().click().catch(() => {});
